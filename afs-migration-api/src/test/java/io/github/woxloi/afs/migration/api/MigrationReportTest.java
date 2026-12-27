@@ -375,7 +375,7 @@ public final class MigrationReportTest {
                                 Optional.empty()
                         )
                 ),
-                List.of()
+                List.of("Choose the user-provided weapon mapping")
         );
 
         Map<MigrationEvidenceStatus, Integer> counts = report.evidenceStatusCounts();
