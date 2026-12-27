@@ -17,11 +17,11 @@ See [Migration Evidence Record Format](evidence-format.md) for the canonical rec
 | Source plugin | Research inventory | Version scope | Field denominator | Direct | Transformed | Approximate | Unsupported | Requires user input | Unknown | Fixture status | Converter test status |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---|---|
 | CrackShot | [Initial module inventory](crackshot.md) | Unknown | Not established | Not established | Not established | Not established | Not established | Not established | Not established | Missing | Not started |
-| CrackShotPlus | Module inventory documented in [PR #14](https://github.com/woxlo1/AdvancedFirearmSystems/pull/14); not merged into main | Unknown | Not established | Not established | Not established | Not established | Not established | Not established | Not established | Missing | Not started |
-| WeaponMechanics | Module inventory documented in [PR #16](https://github.com/woxlo1/AdvancedFirearmSystems/pull/16); not merged into main | Unknown | Not established | Not established | Not established | Not established | Not established | Not established | Not established | Missing | Not started |
-| WeaponMechanicsPlus | Module inventory documented in [PR #18](https://github.com/woxlo1/AdvancedFirearmSystems/pull/18); not merged into main | Unknown | Not established | Not established | Not established | Not established | Not established | Not established | Not established | Missing | Not started |
+| CrackShotPlus | [Initial module inventory](crackshotplus.md) | Unknown | Not established | Not established | Not established | Not established | Not established | Not established | Not established | Missing | Not started |
+| WeaponMechanics | [Initial module inventory](weaponmechanics.md) | Unknown | Not established | Not established | Not established | Not established | Not established | Not established | Not established | Missing | Not started |
+| WeaponMechanicsPlus | [Initial module inventory](weaponmechanicsplus.md) | Unknown | Not established | Not established | Not established | Not established | Not established | Not established | Not established | Missing | Not started |
 
-The three pending PR links identify research that has been reviewed and CI-verified but is not yet part of main. Their contents must not be treated as merged project documentation until the PRs are merged.
+All four initial module inventories are now present in main. They remain research documents and do not establish field-level conversion coverage or runtime compatibility.
 
 ## Interpretation
 
