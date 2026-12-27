@@ -1,78 +1,76 @@
 # AdvancedFirearmSystems
 
-AdvancedFirearmSystems (AFS) is planned as a MIT-licensed Minecraft Paper firearm plugin with migration support for CrackShot, CrackShotPlus, WeaponMechanics, and WeaponMechanicsPlus.
+AdvancedFirearmSystems (AFS) is a planned MIT-licensed Minecraft Paper firearm plugin with migration research for CrackShot, CrackShotPlus, WeaponMechanics, and WeaponMechanicsPlus.
 
-This repository is currently at the documentation foundation stage. No runtime implementation, build system, converter, CI workflow, or Paper server verification has been committed.
+The repository now contains the project foundation and Paper-independent contracts. Gameplay behavior, Paper runtime verification, and source-plugin converters are not implemented.
 
 ## Project status
 
 ### Implemented
 
-- Initial project scope documentation.
-- Evidence categories for migration research.
-- An explicit platform support matrix.
-- Initial public-source research status for the four target plugins.
+- Gradle Kotlin DSL build with centralized project version, Java toolchain, and plugin artifact consistency checks.
+- Pull-request CI and a tag-triggered release-build workflow; the release workflow builds and uploads an artifact but does not create a GitHub Release.
+- Initial multi-module architecture and Paper dependency boundary.
+- Paper-independent firearm domain and immutable configuration model.
+- Paper-independent migration evidence and report contracts.
+- Paper-independent YAML configuration serialization with explicit malformed-input, unknown-field, and invalid-schema diagnostics.
+- Evidence-based platform and source-plugin research documents.
 
-### Planned
+### Current modules
 
-- Build and version-management foundation.
-- Core firearm and configuration models.
-- Migration API and diagnostic reports.
-- Independent converters for each source plugin.
-- Localized player-facing messages.
-- Automated tests and CI.
+- `afs-api`: public API-facing marker types.
+- `afs-core`: Paper-independent firearm domain, validation, schema version, and configuration model.
+- `afs-migration-api`: Paper-independent migration source, status, and report contracts.
+- `afs-storage`: Paper-independent YAML configuration codec.
+- `afs-platform-paper`: compile-only Paper platform boundary.
+- `afs-plugin`: Paper plugin entry point and distribution JAR assembly.
 
-### Experimental
+See [the architecture foundation](docs/architecture.md) for dependency direction and module boundaries.
 
-- None.
+### Planned or deferred
 
-### Unsupported
+- Paper runtime loading, reload behavior, commands, firing, ammunition, damage, and player state.
+- Schema migrations and persistent storage beyond the current YAML boundary.
+- Independent converters for the four source plugins.
+- Authorized source-plugin fixtures and converter-backed tests.
+- Localized player-facing messages and a Paper server runtime test.
 
-- Complete or lossless conversion from any source plugin.
-- Automatic compatibility claims for unverified Java, Minecraft, or Paper versions.
-- Runtime support for source-plugin internals or JAR decompilation.
+## Compatibility and evidence status
 
-### Untested
+No Java, Minecraft, or Paper combination is declared Supported by AFS. The current Java 21 and Paper API 1.21.11-R0.1-SNAPSHOT values are build candidates documented with their evidence; they are not runtime compatibility claims.
 
-- All AFS runtime behavior.
-- All Paper server behavior.
-- All converter behavior.
-- All declared platform combinations.
+See [the platform support matrix](docs/platform-support.md) and [the build and CI foundation](docs/build-and-ci.md) for the exact status, CI coverage, and verification limits.
 
-See [the platform support matrix](docs/platform-support.md) for the current evidence-backed status.
+Source-plugin documentation is research evidence only. It does not establish AFS compatibility or lossless conversion. The project does not download or decompile source-plugin JARs.
+
+## Configuration
+
+- [AFS configuration schema contract](docs/configuration-schema.md)
+- [AFS YAML configuration format](docs/configuration-yaml.md)
+
+The current YAML boundary preserves schema version, firearm order, and firearm values. It does not load a Paper server, perform schema migrations, or define the complete gameplay configuration.
 
 ## Migration research
 
-The migration work is documentation-first. Each source plugin is tracked independently:
+The migration work is documentation-first and tracks each source plugin independently:
 
 - [Source research status](docs/migration/sources.md)
 - [Migration compatibility matrix](docs/migration/compatibility-matrix.md)
+- [Migration evidence record format](docs/migration/evidence-format.md)
+- [Migration fixture request](docs/migration/fixture-request.md)
 
-A configuration field will not be treated as directly convertible merely because its name appears similar to an AFS concept. Each mapping must record its source, confidence, conversion type, validation needs, fixture reference, and limitations.
+A field is not treated as directly convertible merely because its name resembles an AFS concept. Each mapping must record its source, version scope, evidence status, conversion type, validation needs, fixture reference, and limitations.
 
-## Evidence policy
+## Verification limits
 
-Research uses these categories:
+- CI currently validates the build candidate on Java 21 with the documented Paper API coordinate.
+- Unit tests exist for the Paper-independent domain, migration API, configuration model, and YAML codec.
+- No Paper server runtime test has been run.
+- No multi-version Paper matrix or source-plugin converter test is claimed.
+- No GitHub Release has been created.
 
-- **Confirmed**: directly supported by an accessible authoritative source or executed verification.
-- **Inferred**: reasoned from multiple sources but not directly verified.
-- **User-provided**: supplied by a user with permission to share it.
-- **Unknown**: not sufficiently verified.
-- **Unsupported**: intentionally outside the current implementation scope.
-
-Unverified platform versions, source-plugin behaviors, and server results remain explicitly marked as Unknown or Untested.
-
-## Verification status
-
-- Build: not available; no build system has been committed.
-- Unit tests: not run; no test suite exists yet.
-- GitHub Actions: not configured.
-- Paper server test: not run.
-- Release artifact: not available.
-- Complete migration coverage: not implemented.
-
-CI setup is intentionally tracked as a separate future issue.
+Unverified platform versions, source-plugin behavior, and server results remain explicitly marked Unknown or Untested.
 
 ## Contributions
 
-Development instructions and contribution policy will be added as the project foundation evolves. All developer-facing documentation, issue text, branch names, commit messages, and pull request text are written in English.
+Development instructions and contribution policy will be added as the project foundation evolves. Developer-facing documentation, issue text, branch names, commit messages, and pull request text are written in English.
