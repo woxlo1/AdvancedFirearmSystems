@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import io.github.woxloi.afs.migration.api.MigrationConversionStatus;
+import io.github.woxloi.afs.migration.api.MigrationConverter;
 import io.github.woxloi.afs.migration.api.MigrationEvidenceStatus;
 import io.github.woxloi.afs.migration.api.MigrationFixtureStatus;
 import io.github.woxloi.afs.migration.api.MigrationReport;
@@ -14,12 +15,12 @@ import org.junit.jupiter.api.Test;
 
 public final class CrackShotInventoryReportGeneratorTest {
     private final CrackShotDocumentParser parser = new CrackShotDocumentParser();
-    private final CrackShotInventoryReportGenerator generator =
+    private final MigrationConverter<CrackShotDocument> converter =
             new CrackShotInventoryReportGenerator("0.1.0-test", "0.1", "2026-12-27");
 
     @Test
     void emitsDeterministicLeafPathsAndPreservesUnknownStatus() {
-        MigrationReport report = generator.generate(parser.parse("""
+        MigrationReport report = converter.convert(parser.parse("""
                 Carbine:
                   Item_Information:
                     Item_Type: 258
@@ -48,7 +49,7 @@ public final class CrackShotInventoryReportGeneratorTest {
 
     @Test
     void retainsEmptyContainersAsInventoryEntries() {
-        MigrationReport report = generator.generate(parser.parse("""
+        MigrationReport report = converter.convert(parser.parse("""
                 Carbine:
                   Shooting: {}
                   Tags: []
@@ -64,7 +65,7 @@ public final class CrackShotInventoryReportGeneratorTest {
 
     @Test
     void supportsEmptyDocumentsWithoutClaimingConversion() {
-        MigrationReport report = generator.generate(parser.parse("{}"));
+        MigrationReport report = converter.convert(parser.parse("{}"));
 
         assertTrue(report.entries().isEmpty());
         assertFalse(report.isFullyConverted());
