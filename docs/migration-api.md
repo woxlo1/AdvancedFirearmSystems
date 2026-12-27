@@ -9,6 +9,7 @@ The afs-migration-api module contains Paper-independent contracts shared by futu
 - MigrationConversionStatus records Direct, Transformed, Approximate, Requires user input, Unsupported, or Unknown outcomes.
 - MigrationFixtureStatus records missing, synthetic, public, authorized user-provided, or rejected fixture state.
 - MigrationReportEntry records one ordered field-level evidence and conversion result.
+- MigrationReportEntry.retrievalDate uses an ISO-8601 calendar date in `YYYY-MM-DD` form.
 - MigrationReport records source metadata, converter version, AFS schema version, ordered entries, and required manual actions.
 - MigrationConverter defines the source-document-to-report boundary for future converters.
 
