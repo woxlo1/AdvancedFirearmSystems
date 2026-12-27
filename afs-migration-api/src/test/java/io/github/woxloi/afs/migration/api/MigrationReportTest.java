@@ -492,6 +492,41 @@ public final class MigrationReportTest {
     }
 
     @Test
+    void preservesEvidenceStatusDeclarationOrderForEmptyAndPopulatedReports() {
+        MigrationReport empty = new MigrationReport(
+                new MigrationSource("CrackShot", "Unknown"),
+                "0.1.0-alpha.1",
+                "0.1",
+                List.of(),
+                List.of()
+        );
+        MigrationReport populated = new MigrationReport(
+                new MigrationSource("CrackShot", "Unknown"),
+                "0.1.0-alpha.1",
+                "0.1",
+                List.of(
+                        entry(
+                                "Weapon.Unknown",
+                                MigrationEvidenceStatus.UNKNOWN,
+                                MigrationConversionStatus.UNKNOWN,
+                                Optional.empty()
+                        ),
+                        entry(
+                                "Weapon.Item",
+                                MigrationEvidenceStatus.CONFIRMED,
+                                MigrationConversionStatus.DIRECT,
+                                Optional.of("firearm.id")
+                        )
+                ),
+                List.of()
+        );
+        List<MigrationEvidenceStatus> expectedOrder = List.of(MigrationEvidenceStatus.values());
+
+        assertEquals(expectedOrder, List.copyOf(empty.evidenceStatusCounts().keySet()));
+        assertEquals(expectedOrder, List.copyOf(populated.evidenceStatusCounts().keySet()));
+    }
+
+    @Test
     void countsEveryEvidenceStatusAndReturnsImmutableMap() {
         MigrationReport report = new MigrationReport(
                 new MigrationSource("CrackShot", "Unknown"),
