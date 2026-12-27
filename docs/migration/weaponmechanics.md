@@ -184,6 +184,20 @@ The existing field-level records remain version scope **Unknown** because the re
 
 The release tag and dependency metadata do not establish Java, Minecraft, Paper, MechanicsCore runtime, AFS conversion, or Supported compatibility. No JAR or fixture was downloaded or committed.
 
+## Version-pinned v4.3.1 configuration evidence
+
+The following bounded inventory records field-name presence in official upstream default configuration examples at the exact [WeaponMechanics v4.3.1 source commit](https://github.com/WeaponMechanics/WeaponMechanics/commit/f9d2c4296e6b8d252ca00657861a7784dbd538f7). These files are upstream examples, not user-provided or authorized fixtures, and they are not a complete schema.
+
+| Upstream file | Pinned source | Field-name inventory | Evidence status | Conversion status | AFS target |
+| --- | --- | --- | --- | --- | --- |
+| `weapons/assault_rifles/AK_47.yml` | [AK_47.yml at v4.3.1 commit](https://github.com/WeaponMechanics/WeaponMechanics/blob/f9d2c4296e6b8d252ca00657861a7784dbd538f7/weaponmechanics-core/src/main/resources/WeaponMechanics/weapons/assault_rifles/AK_47.yml) | `Info.Weapon_Item.Type`, `Info.Weapon_Item.Name`, `Info.Weapon_Item.Lore`, `Info.Weapon_Item.Unbreakable`, `Info.Weapon_Item.Attributes`, `Skin.Default`, `Skin.Scope`, `Projectile`, `Shoot.Trigger`, `Shoot.Projectile_Speed`, `Shoot.Fully_Automatic_Shots_Per_Second`, `Shoot.Spread`, `Shoot.Recoil`, `Reload.Magazine_Size`, `Reload.Reload_Duration`, `Damage.Base_Damage`, `Damage.Armor_Damage`, `Damage.Dropoff`, `Scope.Zoom_Amount`, `Firearm_Action.Type` | Confirmed for field-name presence at this pinned source | Unknown | None identified |
+| `projectiles/Default_Projectiles.yml` | [Default_Projectiles.yml at v4.3.1 commit](https://github.com/WeaponMechanics/WeaponMechanics/blob/f9d2c4296e6b8d252ca00657861a7784dbd538f7/weaponmechanics-core/src/main/resources/WeaponMechanics/projectiles/Default_Projectiles.yml) | `Projectile_Settings.Type`, `Projectile_Settings.Minimum.Speed`, `Projectile_Settings.Gravity`, `Projectile_Settings.Drag.Base`, `Projectile_Settings.Drag.In_Water`, `Projectile_Settings.Drag.When_Raining_Or_Snowing`, `Through.Maximum_Through_Amount`, `Through.Blocks.Default_Speed_Multiplier`, `Through.Blocks.Whitelist`, `Through.Blocks.List`, `Through.Entities.Allow_Any`, `Through.Entities.Default_Speed_Multiplier` | Confirmed for field-name presence at this pinned source | Unknown | None identified |
+| `ammos/Default_Ammos.yml` | [Default_Ammos.yml at v4.3.1 commit](https://github.com/WeaponMechanics/WeaponMechanics/blob/f9d2c4296e6b8d252ca00657861a7784dbd538f7/weaponmechanics-core/src/main/resources/WeaponMechanics/ammos/Default_Ammos.yml) | `Rocket.Item_Ammo.Bullet_Item.Type`, `Rocket.Item_Ammo.Bullet_Item.Name`, `Rocket.Item_Ammo.Bullet_Item.Lore` | Confirmed for field-name presence at this pinned source | Unknown | None identified |
+
+Only the presence of the listed keys is recorded here. Accepted values, defaults, cross-file semantics, runtime behavior, and any AFS mapping remain Unknown. No source file contents, JARs, or private fixtures are copied into this repository.
+
+These records have version scope **v4.3.1** because each URL is pinned to the exact upstream commit. They do not change the existing field catalog's Unknown version scope, establish a complete v4.3.1 schema, or create a Supported compatibility claim.
+
 ## Version and platform notes
 
 The reviewed public release page identifies a current listing of WeaponMechanics 4.3.1 and states platform/version requirements on that page. Those statements are time-sensitive source claims, not AFS support decisions.
