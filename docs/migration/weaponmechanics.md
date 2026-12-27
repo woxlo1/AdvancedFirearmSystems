@@ -83,6 +83,97 @@ These statements matter for migration limits:
 
 This table is an initial inventory, not complete field coverage. Confirmed identifies a documented module or behavior, not every accepted value or runtime edge case.
 
+## Field-level evidence catalog
+
+The following records are a small, incomplete catalog from the public WeaponMechanics documentation. The reviewed pages do not establish one exact source release for the records, so the source version scope remains **Unknown**. These records are research evidence only and do not establish AFS compatibility.
+
+### Root weapon title
+
+- **Key path:** Root mapping key.
+- **Type and accepted values:** String using letters, digits, and underscores according to the public guide; the complete historical rule set is not independently versioned here.
+- **Meaning:** Unique weapon identity and command target; file name is not the identity.
+- **Source reference:** [Weapon Modules](https://cjcrafter.gitbook.io/weaponmechanics/weapon-modules).
+- **Retrieval date:** 2026-12-27.
+- **Evidence status:** Confirmed.
+- **AFS equivalent:** Candidate `FirearmId`, pending explicit normalization policy.
+- **Conversion status:** Requires user input.
+- **Validation:** Preserve the original title and reject or request approval for case or unsupported-character normalization.
+- **Fixture status:** Missing; no third-party configuration is copied.
+- **Limitations:** Source version and real-world title edge cases are Unknown.
+- **Behavioral gaps:** Command, permission, and display-name behavior are not represented by `FirearmId`.
+
+### `Reload.Magazine_Size`
+
+- **Type and accepted values:** Integer amount; the public documentation describes it as the maximum loaded ammunition.
+- **Meaning:** Maximum ammunition loaded into the weapon.
+- **Source reference:** [WeaponMechanics Reload](https://github.com/WeaponMechanics/WeaponMechanicsWiki/blob/master/weapon-modules/reload/README.md).
+- **Retrieval date:** 2026-12-27.
+- **Evidence status:** Confirmed.
+- **AFS equivalent:** None identified; current AFS firearm capacity is not an ammunition schema.
+- **Conversion status:** Requires user input.
+- **Validation:** Exact defaults, bounds, and interaction with Ammo require a selected source version and fixture.
+- **Fixture status:** Missing.
+- **Limitations:** A numeric magazine size alone does not define ammo identity or reload state.
+- **Behavioral gaps:** Ammo consumption, inventory integration, and reload cancellation are not represented.
+
+### `Reload.Ammo_Per_Reload`
+
+- **Type and accepted values:** Integer amount; the public documentation states that it can load bullets individually and otherwise defaults to magazine size.
+- **Meaning:** Amount loaded during a reload operation.
+- **Source reference:** [WeaponMechanics Reload](https://github.com/WeaponMechanics/WeaponMechanicsWiki/blob/master/weapon-modules/reload/README.md).
+- **Retrieval date:** 2026-12-27.
+- **Evidence status:** Confirmed.
+- **AFS equivalent:** None identified.
+- **Conversion status:** Unknown.
+- **Validation:** Defaulting and partial-reload behavior require version-specific verification.
+- **Fixture status:** Missing.
+- **Limitations:** AFS does not define per-reload ammunition behavior.
+- **Behavioral gaps:** Ammo item type, player inventory effects, and reload timing are not represented.
+
+### `Reload.Reload_Duration`
+
+- **Type and accepted values:** Integer duration in ticks according to the public documentation.
+- **Meaning:** Time required to reload the magazine.
+- **Source reference:** [WeaponMechanics Reload](https://github.com/WeaponMechanics/WeaponMechanicsWiki/blob/master/weapon-modules/reload/README.md).
+- **Retrieval date:** 2026-12-27.
+- **Evidence status:** Confirmed for the documented field meaning.
+- **AFS equivalent:** None identified.
+- **Conversion status:** Unknown.
+- **Validation:** Tick timing and state-transition behavior require an AFS reload contract and a versioned fixture.
+- **Fixture status:** Missing.
+- **Limitations:** Documentation evidence does not prove behavior for all historical releases.
+- **Behavioral gaps:** Start/finish mechanics, cancellation, and shoot delay are not represented.
+
+### `Reload.Auto_Reload_When_Empty`
+
+- **Type and accepted values:** Boolean; the public documentation states that it defaults to `true`.
+- **Meaning:** Whether an empty weapon automatically reloads when the player tries to shoot.
+- **Source reference:** [WeaponMechanics Reload](https://github.com/WeaponMechanics/WeaponMechanicsWiki/blob/master/weapon-modules/reload/README.md).
+- **Retrieval date:** 2026-12-27.
+- **Evidence status:** Confirmed for the documented default and meaning.
+- **AFS equivalent:** None identified.
+- **Conversion status:** Unknown.
+- **Validation:** Default and interaction with trigger/ammunition settings require version-specific tests.
+- **Fixture status:** Missing.
+- **Limitations:** AFS has no reload or empty-magazine runtime behavior.
+- **Behavioral gaps:** Player input, ammo availability, and reload failure behavior are not represented.
+
+### `Reload.Unload_Ammo_On_Reload`
+
+- **Type and accepted values:** Boolean according to the documented field shape; the complete accepted/default behavior remains version-scoped Unknown.
+- **Meaning:** Whether remaining ammunition is unloaded when reloading.
+- **Source reference:** [WeaponMechanics Reload](https://github.com/WeaponMechanics/WeaponMechanicsWiki/blob/master/weapon-modules/reload/README.md).
+- **Retrieval date:** 2026-12-27.
+- **Evidence status:** Confirmed for the documented field meaning.
+- **AFS equivalent:** None identified.
+- **Conversion status:** Unknown.
+- **Validation:** Requires fixture-backed verification of remaining-ammo and Ammo-module behavior.
+- **Fixture status:** Missing.
+- **Limitations:** Documentation alone does not establish lossless conversion semantics.
+- **Behavioral gaps:** Inventory refund, ammo consumption, and cancellation behavior are not represented.
+
+These records do not change the platform or migration compatibility matrices into Supported claims. The field denominator remains incomplete and fixture coverage remains missing.
+
 ## Version and platform notes
 
 The reviewed public release page identifies a current listing of WeaponMechanics 4.3.1 and states platform/version requirements on that page. Those statements are time-sensitive source claims, not AFS support decisions.
