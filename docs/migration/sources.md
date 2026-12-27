@@ -40,7 +40,7 @@ The public guide documents the weapons folder and weapon modules including item 
 
 ### Version evidence
 
-- Plugin version: **Unknown**. The public 2.0.2 value is a planning candidate from an inactive or unavailable listing only; it is not applied as the field inventory scope or a runtime result.
+- Plugin version: **Unknown**. The public CrackShot listing shows 0.98.12 as a planning candidate only; it is not an exact artifact, release-pinned schema, runtime result, or AFS compatibility claim.
 - Minecraft/Paper support range for the version to be migrated: **Unknown**.
 - The public guide is evidence for documented configuration concepts, not a version-specific schema. The 0.98.12 candidate is not applied to the field-level catalog; those records remain Unknown until an authoritative release-pinned source or an authorized version-specific fixture is available.
 
