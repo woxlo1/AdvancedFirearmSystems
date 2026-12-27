@@ -29,3 +29,9 @@ Malformed YAML and invalid document structure have separate failure categories. 
 ## Deferred work
 
 Future converter work must define version-specific field evidence, source fixtures, AFS mappings, validation, unsupported behavior, and behavioral gaps before producing conversion output. Unknown source fields must remain available to migration reporting rather than being silently dropped.
+
+## Inventory report
+
+`CrackShotInventoryReportGenerator` emits one `MigrationReportEntry` for each scalar field, list item, and empty container path. The report records the observed value type, but keeps evidence and conversion status as `Unknown`, leaves `afsPath` empty, marks the fixture as `Missing`, and adds a manual action requesting an exact source version and an authorized or public fixture.
+
+An inventory report is therefore a structured record of what was observed in an input document. It is not a compatibility result, a complete field inventory for a release, or converted AFS configuration.
