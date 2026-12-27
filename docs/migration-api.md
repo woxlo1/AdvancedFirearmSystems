@@ -13,7 +13,7 @@ The afs-migration-api module contains Paper-independent contracts shared by futu
 - MigrationReport records source metadata, converter version, AFS schema version, ordered entries, and required manual actions.
 - MigrationConverter defines the source-document-to-report boundary for future converters.
 
-The report preserves unknown and unsupported outcomes. It does not silently drop source fields. Entry and action lists are defensively copied and retain insertion order.
+The report preserves unknown and unsupported outcomes. It does not silently drop source fields. Entry and action lists are defensively copied and retain insertion order. Source paths must be unique within one report; duplicate paths are rejected by exact string comparison, and path syntax normalization is outside this API contract.
 
 ## Entry status invariants
 

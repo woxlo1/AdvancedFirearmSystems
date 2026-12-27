@@ -76,6 +76,43 @@ public final class MigrationReportTest {
     }
 
     @Test
+    void rejectsDuplicateSourcePaths() {
+        MigrationReportEntry first = entry("Weapon.Item", MigrationConversionStatus.DIRECT);
+
+        IllegalArgumentException identical = assertThrows(
+                IllegalArgumentException.class,
+                () -> new MigrationReport(
+                        new MigrationSource("CrackShot", "0.98"),
+                        "0.1.0-alpha.1",
+                        "0.1",
+                        List.of(first, first),
+                        List.of()
+                )
+        );
+        assertEquals(
+                "entries must contain unique sourcePath values: Weapon.Item",
+                identical.getMessage()
+        );
+
+        MigrationReportEntry conflicting = entry(
+                "Weapon.Item",
+                MigrationEvidenceStatus.UNKNOWN,
+                MigrationConversionStatus.UNKNOWN,
+                Optional.empty()
+        );
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> new MigrationReport(
+                        new MigrationSource("CrackShot", "0.98"),
+                        "0.1.0-alpha.1",
+                        "0.1",
+                        List.of(first, conflicting),
+                        List.of()
+                )
+        );
+    }
+
+    @Test
     void copiesReportCollections() {
         List<MigrationReportEntry> entries = new ArrayList<>();
         entries.add(entry("Info.Item_Type", MigrationConversionStatus.DIRECT));
