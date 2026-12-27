@@ -111,6 +111,44 @@ public final class AfsConfigurationYamlCodecTest {
     }
 
     @Test
+    void acceptsMaximumJavaIntMagazineCapacity() {
+        AfsConfiguration configuration = codec.read("""
+                schemaVersion: '0.1'
+                firearms:
+                  - id: carbine
+                    fireRatePerSecond: 10
+                    magazineCapacity: 2147483647
+                """);
+
+        assertEquals(
+                Integer.MAX_VALUE,
+                configuration.firearms().getFirst().magazineCapacity()
+        );
+    }
+
+    @Test
+    void rejectsNonPositiveFractionalAndOutOfRangeMagazineCapacity() {
+        for (String capacity : List.of("0", "-1", "12.5", "4294967297")) {
+            ConfigurationReadException exception = assertThrows(
+                    ConfigurationReadException.class,
+                    () -> codec.read("""
+                            schemaVersion: '0.1'
+                            firearms:
+                              - id: carbine
+                                fireRatePerSecond: 10
+                                magazineCapacity: %s
+                            """.formatted(capacity))
+            );
+
+            assertEquals(ConfigurationReadFailureKind.INVALID_SCHEMA, exception.kind());
+            assertEquals(
+                    "root.firearms[0].magazineCapacity must be a positive integer within the Java int range",
+                    exception.getMessage()
+            );
+        }
+    }
+
+    @Test
     void rejectsUnknownFirearmFields() {
         ConfigurationReadException exception = assertThrows(
                 ConfigurationReadException.class,
