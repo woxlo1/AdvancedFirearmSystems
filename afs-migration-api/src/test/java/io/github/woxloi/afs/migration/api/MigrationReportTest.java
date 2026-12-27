@@ -436,6 +436,31 @@ public final class MigrationReportTest {
     }
 
     @Test
+    void preservesConversionStatusDeclarationOrderForEmptyAndPopulatedReports() {
+        MigrationReport empty = new MigrationReport(
+                new MigrationSource("CrackShot", "Unknown"),
+                "0.1.0-alpha.1",
+                "0.1",
+                List.of(),
+                List.of()
+        );
+        MigrationReport populated = new MigrationReport(
+                new MigrationSource("CrackShot", "Unknown"),
+                "0.1.0-alpha.1",
+                "0.1",
+                List.of(
+                        entry("Weapon.Unknown", MigrationConversionStatus.UNKNOWN),
+                        entry("Weapon.Direct", MigrationConversionStatus.DIRECT)
+                ),
+                List.of()
+        );
+        List<MigrationConversionStatus> expectedOrder = List.of(MigrationConversionStatus.values());
+
+        assertEquals(expectedOrder, List.copyOf(empty.conversionStatusCounts().keySet()));
+        assertEquals(expectedOrder, List.copyOf(populated.conversionStatusCounts().keySet()));
+    }
+
+    @Test
     void countsEveryConversionStatusAndReturnsImmutableMap() {
         MigrationReport report = new MigrationReport(
                 new MigrationSource("CrackShot", "Unknown"),
