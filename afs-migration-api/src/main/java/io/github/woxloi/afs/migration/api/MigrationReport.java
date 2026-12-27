@@ -2,9 +2,11 @@ package io.github.woxloi.afs.migration.api;
 
 import java.util.Collections;
 import java.util.EnumMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 
 /**
  * Immutable report produced by a migration operation.
@@ -27,6 +29,7 @@ public record MigrationReport(
         requireText(converterVersion, "converterVersion");
         requireText(afsSchemaVersion, "afsSchemaVersion");
         entries = List.copyOf(Objects.requireNonNull(entries, "entries"));
+        requireUniqueSourcePaths(entries);
         requiredManualActions = copyTextList(requiredManualActions, "requiredManualActions");
     }
 
@@ -80,6 +83,17 @@ public record MigrationReport(
             counts.put(status, counts.get(status) + 1);
         }
         return Collections.unmodifiableMap(counts);
+    }
+
+    private static void requireUniqueSourcePaths(List<MigrationReportEntry> entries) {
+        Set<String> sourcePaths = new HashSet<>();
+        for (MigrationReportEntry entry : entries) {
+            if (!sourcePaths.add(entry.sourcePath())) {
+                throw new IllegalArgumentException(
+                        "entries must contain unique sourcePath values: " + entry.sourcePath()
+                );
+            }
+        }
     }
 
     private static List<String> copyTextList(List<String> values, String name) {
