@@ -23,7 +23,7 @@ public record MigrationSource(
             "n/a"
     );
     private static final Pattern EXPLICIT_VERSION_SCOPE_PATTERN = Pattern.compile(
-            "\\\\d+(?:\\\\.\\\\d+)*(?:\\\\.x)?(?:-\\\\d+(?:\\\\.\\\\d+)*(?:\\\\.x)?)?",
+            "\\d+(?:\\.\\d+)*(?:\\.x)?(?:-\\d+(?:\\.\\d+)*(?:\\.x)?)?",
             Pattern.CASE_INSENSITIVE
     );
 
