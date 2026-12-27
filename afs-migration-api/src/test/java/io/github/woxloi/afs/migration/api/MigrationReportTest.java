@@ -39,6 +39,29 @@ public final class MigrationReportTest {
     }
 
     @Test
+    void doesNotTreatUnknownVersionAsFullyConverted() {
+        MigrationReport report = new MigrationReport(
+                new MigrationSource("WeaponMechanics", "Unknown"),
+                "0.1.0-alpha.1",
+                "0.1",
+                List.of(
+                        entry("Info.Item_Type", MigrationConversionStatus.DIRECT),
+                        entry("Shoot.Projectile_Speed", MigrationConversionStatus.TRANSFORMED)
+                ),
+                List.of()
+        );
+
+        assertFalse(report.isFullyConverted());
+        assertFalse(report.source().hasExplicitVersionScope());
+    }
+
+    @Test
+    void recognizesExplicitVersionScope() {
+        assertTrue(new MigrationSource("WeaponMechanics", "4.3.1").hasExplicitVersionScope());
+        assertTrue(new MigrationSource("CrackShot", "0.98.x").hasExplicitVersionScope());
+    }
+
+    @Test
     void reportsManualActionsAsNotFullyConverted() {
         MigrationReport report = new MigrationReport(
                 new MigrationSource("CrackShot", "Unknown"),
