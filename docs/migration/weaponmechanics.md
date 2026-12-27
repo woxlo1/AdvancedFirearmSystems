@@ -176,6 +176,14 @@ The following records are a small, incomplete catalog from the public WeaponMech
 
 These records do not change the platform or migration compatibility matrices into Supported claims. The field denominator remains incomplete and fixture coverage remains missing.
 
+## Version-scoped upstream release evidence
+
+The upstream `v4.3.1` release is a confirmed release identity and a planning scope for future field research. Tagged build metadata identifies declared MechanicsCore and PacketEvents dependency versions in the [version catalog](https://github.com/WeaponMechanics/WeaponMechanics/blob/v4.3.1/gradle/libs.versions.toml) and [WeaponMechanics build configuration](https://github.com/WeaponMechanics/WeaponMechanics/blob/v4.3.1/weaponmechanics-build/build.gradle.kts). This is dependency metadata only; it is not runtime validation.
+
+The existing field-level records remain version scope **Unknown** because the reviewed documentation pages are not pinned to the `v4.3.1` schema. A future v4.3.1 inventory must re-check each key path, accepted value, default, and behavior against version-specific evidence or an authorized fixture.
+
+The release tag and dependency metadata do not establish Java, Minecraft, Paper, MechanicsCore runtime, AFS conversion, or Supported compatibility. No JAR or fixture was downloaded or committed.
+
 ## Version and platform notes
 
 The reviewed public release page identifies a current listing of WeaponMechanics 4.3.1 and states platform/version requirements on that page. Those statements are time-sensitive source claims, not AFS support decisions.
