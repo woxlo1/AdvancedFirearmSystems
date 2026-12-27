@@ -19,9 +19,12 @@ See [Migration Evidence Record Format](evidence-format.md) for the canonical rec
 | CrackShot | [Initial module inventory](crackshot.md) | Unknown | Not established | Not established | Not established | Not established | Not established | Not established | Not established | Missing | Not started |
 | CrackShotPlus | [Initial module inventory](crackshotplus.md) | Unknown | Not established | Not established | Not established | Not established | Not established | Not established | Not established | Missing | Not started |
 | WeaponMechanics | [Initial module inventory](weaponmechanics.md) | Unknown | Not established | Not established | Not established | Not established | Not established | Not established | Not established | Missing | Not started |
+| WeaponMechanics | [Pinned v4.3.1 configuration evidence](weaponmechanics.md#version-pinned-v431-configuration-evidence) | v4.3.1 | 35 | 0 | 0 | 0 | 0 | 0 | 35 | Missing | Not started |
 | WeaponMechanicsPlus | [Initial module inventory](weaponmechanicsplus.md) | Unknown | Not established | Not established | Not established | Not established | Not established | Not established | Not established | Missing | Not started |
 
 All four initial module inventories are now present in main. They remain research documents and do not establish field-level conversion coverage or runtime compatibility.
+
+The pinned WeaponMechanics v4.3.1 inventory contains exactly 35 field-level records. They confirm source key-path presence at a commit-pinned source only; all conversion statuses are Unknown and all fixture statuses are Missing. The inventory is incomplete and does not establish runtime compatibility, Java/Minecraft/Paper support, or a Supported status.
 
 ## Public version candidates
 
