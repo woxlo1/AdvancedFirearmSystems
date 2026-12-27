@@ -10,6 +10,7 @@ The afs-migration-api module contains Paper-independent contracts shared by futu
 - MigrationFixtureStatus records missing, synthetic, public, authorized user-provided, or rejected fixture state.
 - MigrationReportEntry records one ordered field-level evidence and conversion result.
 - MigrationReport records source metadata, converter version, AFS schema version, ordered entries, and required manual actions.
+- MigrationConverter defines the source-document-to-report boundary for future converters.
 
 The report preserves unknown and unsupported outcomes. It does not silently drop source fields. Entry and action lists are defensively copied and retain insertion order.
 
@@ -18,6 +19,12 @@ The report preserves unknown and unsupported outcomes. It does not silently drop
 The API rejects a `Direct`, `Transformed`, or `Approximate` entry without a non-empty `afsPath`, because each resolved conversion must identify its AFS target. An `Unsupported` evidence status must use the `Unsupported` conversion status. `Unknown` and `Requires user input` entries may omit `afsPath` so incomplete research remains representable. These invariants describe report consistency; they do not declare runtime or source-plugin compatibility.
 
 A report is fully converted only when it contains at least one entry, every entry is `Direct` or `Transformed`, and no required manual action remains. An empty report is not evidence of conversion completeness.
+
+## Converter SPI boundary
+
+`MigrationConverter<S>` is a functional, Paper-independent contract. It accepts a source-document value supplied by the caller and returns a `MigrationReport`. The generic source type keeps YAML parsing, fixture loading, source-plugin dependencies, and file access outside the API module.
+
+The SPI does not select source-plugin versions, validate a complete AFS configuration, prove lossless conversion, or declare runtime compatibility. Implementations must preserve unresolved, unsupported, approximate, and user-input-required outcomes in the returned report.
 
 ## Deferred behavior
 
