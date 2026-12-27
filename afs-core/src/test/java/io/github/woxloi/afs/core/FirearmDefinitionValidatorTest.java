@@ -107,6 +107,11 @@ public final class FirearmDefinitionValidatorTest {
                 "id is required"
         );
 
+        ConfigurationValidationResult singleWarning =
+                new ConfigurationValidationResult(List.of(firstWarning));
+        assertTrue(singleWarning.isValid());
+        assertIterableEquals(List.of(firstWarning), singleWarning.diagnostics());
+
         ConfigurationValidationResult warningOnly =
                 new ConfigurationValidationResult(List.of(firstWarning, secondWarning));
         assertTrue(warningOnly.isValid());
