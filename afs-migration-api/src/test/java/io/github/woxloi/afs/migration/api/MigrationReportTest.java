@@ -122,6 +122,27 @@ public final class MigrationReportTest {
     }
 
     @Test
+    void validatesRetrievalDateAsIso8601CalendarDate() {
+        assertDoesNotThrow(() -> entryWithRetrievalDate("2026-12-27"));
+
+        IllegalArgumentException impossibleDate = assertThrows(
+                IllegalArgumentException.class,
+                () -> entryWithRetrievalDate("2026-02-29")
+        );
+        assertEquals(
+                "retrievalDate must be an ISO-8601 calendar date (YYYY-MM-DD)",
+                impossibleDate.getMessage()
+        );
+
+        for (String retrievalDate : List.of("27-12-2026", "2026-12-27T00:00:00Z", " ")) {
+            assertThrows(
+                    IllegalArgumentException.class,
+                    () -> entryWithRetrievalDate(retrievalDate)
+            );
+        }
+    }
+
+    @Test
     void exposesDeclaredStatusValues() {
         assertEquals(5, MigrationEvidenceStatus.values().length);
         assertEquals(6, MigrationConversionStatus.values().length);
@@ -336,6 +357,16 @@ public final class MigrationReportTest {
             MigrationConversionStatus conversionStatus,
             Optional<String> afsPath
     ) {
+        return entry(sourcePath, evidenceStatus, conversionStatus, afsPath, "2026-12-27");
+    }
+
+    private static MigrationReportEntry entry(
+            String sourcePath,
+            MigrationEvidenceStatus evidenceStatus,
+            MigrationConversionStatus conversionStatus,
+            Optional<String> afsPath,
+            String retrievalDate
+    ) {
         return new MigrationReportEntry(
                 sourcePath,
                 "String",
@@ -344,11 +375,21 @@ public final class MigrationReportTest {
                 conversionStatus,
                 afsPath,
                 "https://example.invalid/source",
-                "2026-12-27",
+                retrievalDate,
                 "Validate against the source schema",
                 MigrationFixtureStatus.MISSING,
                 "Version-specific behavior may differ",
                 "Advanced behavior is not represented"
+        );
+    }
+
+    private static MigrationReportEntry entryWithRetrievalDate(String retrievalDate) {
+        return entry(
+                "Weapon.Item",
+                MigrationEvidenceStatus.CONFIRMED,
+                MigrationConversionStatus.UNKNOWN,
+                Optional.empty(),
+                retrievalDate
         );
     }
 }
