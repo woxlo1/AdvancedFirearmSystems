@@ -21,6 +21,7 @@ The repository now contains the project foundation and Paper-independent contrac
 - `afs-api`: public API-facing marker types.
 - `afs-core`: Paper-independent firearm domain, validation, schema version, and configuration model.
 - `afs-migration-api`: Paper-independent migration source, status, and report contracts.
+- `afs-migration-crackshot`: Paper-independent CrackShot-style document inspection and research inventory; it does not implement conversion or compatibility support.
 - `afs-storage`: Paper-independent YAML configuration codec.
 - `afs-platform-paper`: compile-only Paper platform boundary.
 - `afs-plugin`: Paper plugin entry point and distribution JAR assembly.
