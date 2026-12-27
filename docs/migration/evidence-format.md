@@ -46,7 +46,7 @@ Use one record per source plugin, version scope, and field key path. A module-le
 | Type and accepted values | Confirmed type and accepted values, or Unknown. |
 | Meaning | Source meaning, or an explicit Unknown statement. |
 | Source reference | URL or authorized fixture identifier. |
-| Retrieval date | Date the source was reviewed. |
+| Retrieval date | ISO-8601 calendar date in `YYYY-MM-DD` form on which the source was reviewed. |
 | Evidence status | One status from the evidence vocabulary. |
 | AFS equivalent | Target field, target concept, or None identified. |
 | Conversion status | One status from the conversion vocabulary. |
