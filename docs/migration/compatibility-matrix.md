@@ -74,7 +74,7 @@ Each future field-level inventory entry must include:
 | Field | Requirement |
 |---|---|
 | Source plugin | Exact plugin name. |
-| Source version scope | Exact version or explicit version range, or Unknown with an open question. |
+| Source version scope | Numeric exact version, numeric explicit version range, or \`Unknown\` for unresolved research; \`Unknown\` is not an explicit version scope. Valid examples include \`4.3.1\`, \`0.98.x\`, \`4.x\`, and \`1.20-1.21\`. Malformed labels, non-version placeholders, and leading or trailing whitespace are invalid. See [Migration API Contract](../migration-api.md). |
 | Granularity | field or module; module rows are excluded from field denominators. |
 | Key path | Full configuration path. |
 | Type and values | Confirmed type and accepted values, or Unknown. |
