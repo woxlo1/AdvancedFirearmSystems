@@ -289,6 +289,32 @@ public final class MigrationReportTest {
     }
 
     @Test
+    void copiesRequiredManualActionsAndReturnsImmutableList() {
+        List<String> actions = new ArrayList<>(List.of(
+                "Review the source mapping",
+                "Confirm the target ammunition"
+        ));
+        MigrationReport report = new MigrationReport(
+                new MigrationSource("CrackShot", "0.98"),
+                "0.1.0-alpha.1",
+                "0.1",
+                List.of(entry("Ammo", MigrationConversionStatus.REQUIRES_USER_INPUT)),
+                actions
+        );
+
+        actions.clear();
+
+        assertEquals(
+                List.of("Review the source mapping", "Confirm the target ammunition"),
+                report.requiredManualActions()
+        );
+        assertThrows(
+                UnsupportedOperationException.class,
+                () -> report.requiredManualActions().add("Other action")
+        );
+    }
+
+    @Test
     void rejectsBlankSourceMetadata() {
         assertThrows(
                 IllegalArgumentException.class,
