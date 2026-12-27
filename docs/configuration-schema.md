@@ -19,15 +19,22 @@ The current firearm definition contains:
 
 This is an in-memory model contract. It is not a complete gameplay or server configuration schema.
 
-## Deferred serialization
+## YAML serialization boundary
 
-The current project does not yet:
+The `afs-storage` module implements a Paper-independent YAML codec for this model. See [the YAML configuration format](configuration-yaml.md) for the document shape and read-failure categories.
 
-- Parse YAML or another configuration format.
-- Serialize AfsConfiguration to a file.
+The codec currently:
+
+- Parses the documented YAML shape into `AfsConfiguration`.
+- Serializes `AfsConfiguration` with stable field ordering.
+- Preserves schemaVersion, firearm order, and firearm values.
+- Rejects duplicate firearm IDs, invalid numeric values, malformed YAML, and unknown fields with distinct diagnostics.
+
+The current project still does not:
+
 - Load or reload configuration from a Paper server.
 - Migrate between AFS schema versions.
 - Define ammunition, reload, player-state, localization, storage, or command configuration.
-- Validate a complete configuration document beyond the current domain model.
+- Validate a complete gameplay or server configuration beyond the current domain model and YAML shape.
 
-Future serialization and migration work must preserve schemaVersion, firearm order, duplicate-ID rejection, and the distinction between invalid input and unknown fields.
+Future serialization and migration work must preserve schemaVersion, firearm order, duplicate-ID rejection, and the distinction between invalid input and unknown fields. The YAML codec does not silently convert schema versions or claim runtime Paper compatibility.
