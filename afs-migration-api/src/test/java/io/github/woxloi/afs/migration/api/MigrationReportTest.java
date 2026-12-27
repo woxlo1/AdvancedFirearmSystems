@@ -39,6 +39,24 @@ public final class MigrationReportTest {
     }
 
     @Test
+    void treatsDirectAndTransformedEntriesAsFullyConverted() {
+        for (MigrationConversionStatus status : new MigrationConversionStatus[]{
+                MigrationConversionStatus.DIRECT,
+                MigrationConversionStatus.TRANSFORMED
+        }) {
+            MigrationReport report = new MigrationReport(
+                    new MigrationSource("CrackShot", "0.98"),
+                    "0.1.0-alpha.1",
+                    "0.1",
+                    List.of(entry("Weapon." + status, status)),
+                    List.of()
+            );
+
+            assertTrue(report.isFullyConverted(), "Expected complete status: " + status);
+        }
+    }
+
+    @Test
     void doesNotTreatUnknownVersionAsFullyConverted() {
         MigrationReport report = new MigrationReport(
                 new MigrationSource("WeaponMechanics", "Unknown"),
@@ -114,6 +132,58 @@ public final class MigrationReportTest {
 
         assertFalse(report.isFullyConverted());
         assertEquals(1, report.requiredManualActions().size());
+    }
+
+    @Test
+    void doesNotTreatUnresolvedConversionStatusesAsFullyConverted() {
+        MigrationReport approximate = new MigrationReport(
+                new MigrationSource("CrackShot", "0.98"),
+                "0.1.0-alpha.1",
+                "0.1",
+                List.of(entry("Weapon.Approximate", MigrationConversionStatus.APPROXIMATE)),
+                List.of()
+        );
+        MigrationReport unknown = new MigrationReport(
+                new MigrationSource("CrackShot", "0.98"),
+                "0.1.0-alpha.1",
+                "0.1",
+                List.of(entry(
+                        "Weapon.UnknownStatus",
+                        MigrationEvidenceStatus.UNKNOWN,
+                        MigrationConversionStatus.UNKNOWN,
+                        Optional.empty()
+                )),
+                List.of()
+        );
+        MigrationReport unsupported = new MigrationReport(
+                new MigrationSource("CrackShot", "0.98"),
+                "0.1.0-alpha.1",
+                "0.1",
+                List.of(entry(
+                        "Weapon.UnsupportedStatus",
+                        MigrationEvidenceStatus.UNSUPPORTED,
+                        MigrationConversionStatus.UNSUPPORTED,
+                        Optional.empty()
+                )),
+                List.of()
+        );
+        MigrationReport userInput = new MigrationReport(
+                new MigrationSource("CrackShot", "0.98"),
+                "0.1.0-alpha.1",
+                "0.1",
+                List.of(entry(
+                        "Weapon.UserInputStatus",
+                        MigrationEvidenceStatus.CONFIRMED,
+                        MigrationConversionStatus.REQUIRES_USER_INPUT,
+                        Optional.empty()
+                )),
+                List.of("Choose an AFS mapping")
+        );
+
+        assertFalse(approximate.isFullyConverted());
+        assertFalse(unknown.isFullyConverted());
+        assertFalse(unsupported.isFullyConverted());
+        assertFalse(userInput.isFullyConverted());
     }
 
     @Test
