@@ -1,6 +1,9 @@
 package io.github.woxloi.afs.migration.api;
 
+import java.util.Collections;
+import java.util.EnumMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 
 /**
@@ -40,6 +43,24 @@ public record MigrationReport(
                 entry.conversionStatus() == MigrationConversionStatus.DIRECT
                         || entry.conversionStatus() == MigrationConversionStatus.TRANSFORMED
         );
+    }
+
+    /**
+     * Counts report entries by conversion status, including statuses with zero entries.
+     *
+     * @return immutable counts in enum declaration order
+     */
+    public Map<MigrationConversionStatus, Integer> conversionStatusCounts() {
+        EnumMap<MigrationConversionStatus, Integer> counts =
+                new EnumMap<>(MigrationConversionStatus.class);
+        for (MigrationConversionStatus status : MigrationConversionStatus.values()) {
+            counts.put(status, 0);
+        }
+        for (MigrationReportEntry entry : entries) {
+            MigrationConversionStatus status = entry.conversionStatus();
+            counts.put(status, counts.get(status) + 1);
+        }
+        return Collections.unmodifiableMap(counts);
     }
 
     private static List<String> copyTextList(List<String> values, String name) {
