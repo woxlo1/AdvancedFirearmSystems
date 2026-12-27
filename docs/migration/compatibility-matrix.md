@@ -23,6 +23,19 @@ See [Migration Evidence Record Format](evidence-format.md) for the canonical rec
 
 All four initial module inventories are now present in main. They remain research documents and do not establish field-level conversion coverage or runtime compatibility.
 
+## Public version candidates
+
+The following candidates are planning inputs recorded from public release or distribution evidence. They are not Supported, Verified, or fixture-backed entries:
+
+| Source plugin | Candidate | Evidence class | Compatibility state |
+| --- | --- | --- | --- |
+| CrackShot | 0.98.12 | Public distribution listing | Unknown; exact artifact, platform behavior, and fixture remain unverified |
+| CrackShotPlus | 1.108 | Public distribution listing; upstream documentation archived | Unknown; dependency pairing, provenance, platform behavior, and paired fixture remain unverified |
+| WeaponMechanics | 4.3.1 | Upstream GitHub release | Unknown; dependency pairing, schema, platform behavior, and fixture remain unverified |
+| WeaponMechanicsPlus | 2.0.2 | Public inactive/unavailable distribution listing | Unknown; upstream release provenance, dependency pairing, platform behavior, and paired fixture remain unverified |
+
+Candidate values must not be used to change the matrix's Unknown, Missing, or Not started states. See [source-plugin research status](sources.md) for the source links and unresolved checks.
+
 ## Interpretation
 
 - **Direct** means the source value has an evidence-backed equivalent with no semantic change.

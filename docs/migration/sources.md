@@ -14,6 +14,19 @@ This document records public-source evidence only. It is not a compatibility pro
 
 A source link confirms that documentation was found. It does not confirm that a setting is supported by AFS or that a conversion is lossless.
 
+## Public version candidates
+
+The following values are planning candidates found in public listings or upstream release history on 2026-12-27. They are not AFS support declarations, compatibility results, or fixture-backed versions. The four source-plugin inventories remain separate.
+
+| Source plugin | Candidate version | Evidence source | Evidence classification | What remains unverified |
+| --- | --- | --- | --- | --- |
+| CrackShot | 0.98.12 | [public Spigot resource page](https://www.spigotmc.org/resources/crackshot-guns.48301/) | Public distribution listing; version value is visible, but no AFS or Paper verification | Exact artifact identity, source schema for this release, Java/Minecraft/Paper behavior, and sanitized fixture |
+| CrackShotPlus | 1.108 | [public CrackShotPlus distribution listing](https://www.spigotmc.org/resources/%E2%96%91-crackshotplus-%E2%96%91-1-8-8-1-19-%E2%96%91.430/) | Public listing; upstream project documentation is archived and the listing is not an AFS verification | Exact release provenance, matching CrackShot version, dependency behavior, platform behavior, and paired fixture |
+| WeaponMechanics | 4.3.1 | [upstream GitHub releases](https://github.com/WeaponMechanics/WeaponMechanics/releases) | Upstream release evidence | MechanicsCore pairing, exact configuration schema, Java/Minecraft/Paper runtime result, and sanitized fixture |
+| WeaponMechanicsPlus | 2.0.2 | [public Spigot resource page](https://www.spigotmc.org/resources/weaponmechanicsplus-guns-in-minecraft-1-21-4.113789/) | Public listing marked inactive/unavailable; no matching upstream release was verified | Exact artifact provenance, WeaponMechanics/MechanicsCore pairing, platform behavior, licensing/use permission, and paired fixture |
+
+A candidate version may guide evidence collection, but it must remain Unknown in compatibility and field inventories until the exact source version, dependency set, permission/licensing status, sanitized fixture, and runtime validation are recorded.
+
 ## CrackShot
 
 ### Public sources
