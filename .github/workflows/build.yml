@@ -1,0 +1,57 @@
+name: Build
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - "build/**"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build candidate (Java ${{ matrix.java }}, Paper API ${{ matrix.paper-api }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - java: "21"
+            paper-api: "1.21.11-R0.1-SNAPSHOT"
+            compatibility-status: "build-candidate-not-supported"
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v6
+
+      - name: Set up Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: "8.14.3"
+          cache-provider: basic
+
+      - name: Verify version consistency
+        run: gradle verifyVersionConsistency --no-daemon -PpaperApiVersion="${{ matrix.paper-api }}"
+
+      - name: Build distribution
+        run: gradle build --no-daemon -PpaperApiVersion="${{ matrix.paper-api }}"
+
+      - name: Run tests
+        run: gradle test --no-daemon -PpaperApiVersion="${{ matrix.paper-api }}"
+
+      - name: Report test implementation status
+        shell: bash
+        run: |
+          if find src/test -type f \( -name '*.java' -o -name '*.kt' \) -print -quit | grep -q .; then
+            echo "Test sources are present and the test task was executed."
+          else
+            echo "No test sources are implemented yet."
+          fi
