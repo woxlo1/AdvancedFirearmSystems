@@ -63,6 +63,82 @@ The version history is not a complete schema. It identifies version boundaries t
 
 This table is an initial inventory, not a complete field catalogue. Confirmed only confirms the source statement or module existence, not every accepted value or runtime edge case.
 
+## Field-level evidence catalog
+
+The following records are an intentionally small, incomplete field-level catalog. The public example source does not identify an exact CrackShot release in a way that AFS can verify, so every record keeps the source version scope **Unknown**. The observed field shape is evidence for research, not a compatibility fixture.
+
+### `Item_Information.Item_Type`
+
+- **Type and accepted values:** Numeric item-type value observed in the public example; the complete accepted range is Unknown.
+- **Meaning:** Item identity for the weapon's base item; version-specific semantics are not established.
+- **Source reference:** [public CrackShot example](https://github.com/no-lex/crackshot/blob/master/mg5/newweapons.yml) and [CrackShot Complete Guide](https://github.com/Shampaggon/CrackShot/wiki/The-Complete-Guide-to-CrackShot).
+- **Retrieval date:** 2026-12-27.
+- **Evidence status:** Confirmed for the observed example shape.
+- **AFS equivalent:** None identified.
+- **Conversion status:** Requires user input.
+- **Validation:** Not defined without an exact source version and item semantics.
+- **Fixture status:** Missing; the public file is referenced, not copied, and its license/use conditions are not adopted as an AFS fixture.
+- **Limitations:** Legacy item identity and modern material semantics may not be equivalent.
+- **Behavioral gaps:** Display name, lore, durability, data values, and item metadata are not represented.
+
+### `Shooting.Projectile_Type`
+
+- **Type and accepted values:** String projectile token observed as `snowball`; the complete accepted set is Unknown.
+- **Meaning:** Projectile type selected by the source weapon.
+- **Source reference:** [public CrackShot example](https://github.com/no-lex/crackshot/blob/master/mg5/newweapons.yml) and [CrackShot Complete Guide](https://github.com/Shampaggon/CrackShot/wiki/The-Complete-Guide-to-CrackShot).
+- **Retrieval date:** 2026-12-27.
+- **Evidence status:** Confirmed for the observed example shape.
+- **AFS equivalent:** None identified.
+- **Conversion status:** Unknown.
+- **Validation:** The value set and runtime behavior require version-specific documentation or an authorized fixture.
+- **Fixture status:** Missing.
+- **Limitations:** A source projectile token may include legacy or server-specific behavior not represented by an AFS field.
+- **Behavioral gaps:** Projectile subtype, speed, spread, hit behavior, and effects are not mapped.
+
+### `Fully_Automatic.Enable`
+
+- **Type and accepted values:** Boolean toggle observed as `true`/`false`.
+- **Meaning:** Enables the source's fully automatic firing module according to the public documentation.
+- **Source reference:** [public CrackShot example](https://github.com/no-lex/crackshot/blob/master/mg5/newweapons.yml) and [CrackShot Complete Guide](https://github.com/Shampaggon/CrackShot/wiki/The-Complete-Guide-to-CrackShot).
+- **Retrieval date:** 2026-12-27.
+- **Evidence status:** Confirmed for the observed example shape.
+- **AFS equivalent:** None identified.
+- **Conversion status:** Unknown.
+- **Validation:** Precedence with burstfire, delay, and trigger settings is not established for a selected version.
+- **Fixture status:** Missing.
+- **Limitations:** A boolean toggle alone does not establish firing cadence or input behavior.
+- **Behavioral gaps:** Trigger handling, delay rules, and interaction with other shooting modules remain unverified.
+
+### `Fully_Automatic.Fire_Rate`
+
+- **Type and accepted values:** Numeric value observed as `3`; units and accepted range are Unknown for the selected source version.
+- **Meaning:** A source firing-rate setting associated with the fully automatic module.
+- **Source reference:** [public CrackShot example](https://github.com/no-lex/crackshot/blob/master/mg5/newweapons.yml) and [CrackShot Complete Guide](https://github.com/Shampaggon/CrackShot/wiki/The-Complete-Guide-to-CrackShot).
+- **Retrieval date:** 2026-12-27.
+- **Evidence status:** Confirmed for the observed example shape; units are Unknown.
+- **AFS equivalent:** Candidate only; no mapping is selected.
+- **Conversion status:** Requires user input.
+- **Validation:** Do not convert until units, precedence, and version behavior are verified.
+- **Fixture status:** Missing.
+- **Limitations:** A numeric value cannot safely be treated as AFS `fireRatePerSecond` without unit evidence.
+- **Behavioral gaps:** Cooldown, delay, burst, and server tick behavior are not represented.
+
+### `Reload.Reload_Duration`
+
+- **Type and accepted values:** Integer value observed as `15`; unit and accepted range are Unknown.
+- **Meaning:** A source reload-duration setting.
+- **Source reference:** [public CrackShot example](https://github.com/no-lex/crackshot/blob/master/mg5/newweapons.yml) and [CrackShot Complete Guide](https://github.com/Shampaggon/CrackShot/wiki/The-Complete-Guide-to-CrackShot).
+- **Retrieval date:** 2026-12-27.
+- **Evidence status:** Confirmed for the observed example shape; unit semantics are Unknown.
+- **AFS equivalent:** None identified.
+- **Conversion status:** Unknown.
+- **Validation:** Requires a version-specific definition of duration units and reload state transitions.
+- **Fixture status:** Missing.
+- **Limitations:** AFS reload behavior is not implemented.
+- **Behavioral gaps:** Ammo consumption, cancellation, sounds, and player state are not represented.
+
+These records do not change the compatibility matrix into a Supported claim. They are field-level research records with incomplete denominator and missing fixture coverage.
+
 ## Candidate mapping rules
 
 No converter is implemented. These are design candidates only:
