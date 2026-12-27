@@ -2,6 +2,7 @@ package io.github.woxloi.afs.migration.api;
 
 import java.util.Locale;
 import java.util.Objects;
+import java.util.regex.Pattern;
 import java.util.Set;
 
 /**
@@ -21,6 +22,10 @@ public record MigrationSource(
             "pending",
             "n/a"
     );
+    private static final Pattern EXPLICIT_VERSION_SCOPE_PATTERN = Pattern.compile(
+            "\\\\d+(?:\\\\.\\\\d+)*(?:\\\\.x)?(?:-\\\\d+(?:\\\\.\\\\d+)*(?:\\\\.x)?)?",
+            Pattern.CASE_INSENSITIVE
+    );
 
     public MigrationSource {
         requireText(pluginId, "pluginId");
@@ -35,7 +40,7 @@ public record MigrationSource(
      * @return true when the version scope can identify a concrete version or range
      */
     public boolean hasExplicitVersionScope() {
-        return !"unknown".equalsIgnoreCase(versionScope.trim());
+        return EXPLICIT_VERSION_SCOPE_PATTERN.matcher(versionScope).matches();
     }
 
     private static void validateVersionScope(String value) {
@@ -47,6 +52,12 @@ public record MigrationSource(
         if (NON_VERSION_PLACEHOLDERS.contains(value.toLowerCase(Locale.ROOT))) {
             throw new IllegalArgumentException(
                     "versionScope must be an exact version, explicit range, or Unknown"
+            );
+        }
+        if (!"unknown".equalsIgnoreCase(value)
+                && !EXPLICIT_VERSION_SCOPE_PATTERN.matcher(value).matches()) {
+            throw new IllegalArgumentException(
+                    "versionScope must be an exact numeric version, an explicit numeric range, or Unknown"
             );
         }
     }
