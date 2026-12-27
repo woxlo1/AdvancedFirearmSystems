@@ -135,6 +135,24 @@ public final class MigrationReportTest {
     }
 
     @Test
+    void manualActionsKeepResolvedReportIncomplete() {
+        MigrationReport report = new MigrationReport(
+                new MigrationSource("CrackShot", "0.98"),
+                "0.1.0-alpha.1",
+                "0.1",
+                List.of(
+                        entry("Weapon.Direct", MigrationConversionStatus.DIRECT),
+                        entry("Weapon.Transformed", MigrationConversionStatus.TRANSFORMED)
+                ),
+                List.of("Review the administrator mapping")
+        );
+
+        assertTrue(report.source().hasExplicitVersionScope());
+        assertFalse(report.isFullyConverted());
+        assertEquals(1, report.requiredManualActions().size());
+    }
+
+    @Test
     void doesNotTreatUnresolvedConversionStatusesAsFullyConverted() {
         MigrationReport approximate = new MigrationReport(
                 new MigrationSource("CrackShot", "0.98"),
