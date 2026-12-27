@@ -88,8 +88,11 @@ Each future field-level inventory entry must include:
 
 ## Next research steps
 
+The `afs-migration-api` module already provides Paper-independent `MigrationSource`, evidence and conversion status, `MigrationReport`, and `MigrationConverter` contracts. These contracts preserve Unknown, Unsupported, Approximate, and user-input-required outcomes; they do not establish source-plugin or platform compatibility.
+
 1. Convert the module inventories into field-level records only when the source key path and version scope are known.
 2. Keep each source-plugin version scope separate where settings differ.
 3. Request only the minimal sanitized fixtures needed for unknown or version-specific behavior.
-4. Define the migration API after the evidence format and AFS configuration schema exist.
-5. Add converter tests only after the migration API and schema exist.
+4. Align selected field records with the implemented migration API and AFS configuration schema as those records become evidence-complete.
+5. Implement source-specific converters only for declared version scopes with sufficient evidence and an explicit unresolved-field policy.
+6. Add converter tests only after the selected schema, converter scope, and permitted fixtures are available.
