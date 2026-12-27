@@ -67,7 +67,7 @@ This table is an initial inventory, not a complete field catalogue. Confirmed on
 
 ## Field-level evidence catalog
 
-The following records are an intentionally small, incomplete field-level catalog. The public example source does not identify an exact CrackShot release in a way that AFS can verify, so every record keeps the source version scope **Unknown**. The observed field shape is evidence for research, not a compatibility fixture.
+The following records are an intentionally small, incomplete field-level catalog. They are based on public example files whose exact CrackShot release is not identified in a way that AFS can verify, so every record keeps the source version scope **Unknown**. The public 0.98.12 candidate listed in the source status document is planning input only and must not be inherited by these records. The observed field shapes are research evidence, not evidence for the 0.98.12 schema or a compatibility fixture. An explicit CrackShot version scope requires an authoritative release-pinned source or an authorized version-specific fixture.
 
 ### `Item_Information.Item_Type`
 
