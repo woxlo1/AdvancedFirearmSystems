@@ -75,6 +75,13 @@ public record MigrationReportEntry(
                     "UNSUPPORTED evidence requires UNSUPPORTED conversion status"
             );
         }
+        if (evidenceStatus == MigrationEvidenceStatus.UNKNOWN
+                && conversionStatus != MigrationConversionStatus.UNKNOWN
+                && conversionStatus != MigrationConversionStatus.REQUIRES_USER_INPUT) {
+            throw new IllegalArgumentException(
+                    "UNKNOWN evidence only permits UNKNOWN or REQUIRES_USER_INPUT conversion status"
+            );
+        }
     }
 
     private static boolean requiresAfsPath(MigrationConversionStatus conversionStatus) {
