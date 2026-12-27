@@ -1,0 +1,7 @@
+name: AdvancedFirearmSystems
+version: '${version}'
+main: io.github.woxloi.afs.plugin.AdvancedFirearmSystemsPlugin
+api-version: '1.21'
+description: A Paper firearm plugin foundation.
+authors:
+  - woxlo1
