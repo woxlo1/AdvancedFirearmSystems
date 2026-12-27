@@ -23,8 +23,15 @@ Source review date: 2026-12-27.
 | https://www.spigotmc.org/wiki/the-complete-guide-to-crackshotplus/ | CrackShotPlus guide on SpigotMC | Public documentation; no third-party code or assets copied. | Reviewed |
 | https://github-wiki-see.page/m/DeeCaaD/CrackShotPlus_V2/wiki/The-complete-guide-to-CrackShotPlus | Public mirror of the CrackShotPlus V2 wiki | Community-hosted mirror; label as mirror evidence. | Search extract reviewed |
 | https://www.spigotmc.org/wiki/crackshotplus-wiki/ | CrackShotPlus wiki landing page | Public index page linking the project wiki. | Reviewed |
+| https://www.spigotmc.org/resources/%E2%96%91-crackshotplus-%E2%96%91-1-8-8-1-19-%E2%96%91.430/ | CrackShotPlus distribution listing | Public listing; the displayed 1.108 value is a planning candidate only, not artifact or compatibility evidence. | Reviewed |
 
 No CrackShotPlus JAR was downloaded, decompiled, or inspected.
+
+## Candidate version boundary
+
+The [public CrackShotPlus distribution listing](https://www.spigotmc.org/resources/%E2%96%91-crackshotplus-%E2%96%91-1-8-8-1-19-%E2%96%91.430/) displays version 1.108. This is a planning candidate based only on that listing; it is not an exact artifact verification, release-pinned schema, or runtime compatibility result.
+
+The candidate must not be treated as a verified target without exact release provenance and an authorized paired CrackShot/CrackShotPlus fixture. The field and feature inventory remains `Unknown` where evidence is absent, and Java, Minecraft, Paper, licensing, and runtime support remain unresolved.
 
 ## Confirmed dependency and identity behavior
 
