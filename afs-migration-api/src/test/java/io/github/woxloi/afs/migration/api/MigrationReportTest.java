@@ -76,6 +76,25 @@ public final class MigrationReportTest {
     }
 
     @Test
+    void rejectsUserInputWithoutManualActions() {
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> new MigrationReport(
+                        new MigrationSource("CrackShot", "0.98"),
+                        "0.1.0-alpha.1",
+                        "0.1",
+                        List.of(entry("Ammo", MigrationConversionStatus.REQUIRES_USER_INPUT)),
+                        List.of()
+                )
+        );
+
+        assertEquals(
+                "REQUIRES_USER_INPUT entries require at least one requiredManualActions item",
+                exception.getMessage()
+        );
+    }
+
+    @Test
     void rejectsDuplicateSourcePaths() {
         MigrationReportEntry first = entry("Weapon.Item", MigrationConversionStatus.DIRECT);
 
@@ -356,7 +375,7 @@ public final class MigrationReportTest {
                                 Optional.empty()
                         )
                 ),
-                List.of()
+                List.of("Choose the user-provided weapon mapping")
         );
 
         Map<MigrationEvidenceStatus, Integer> counts = report.evidenceStatusCounts();

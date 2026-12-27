@@ -31,6 +31,7 @@ public record MigrationReport(
         entries = List.copyOf(Objects.requireNonNull(entries, "entries"));
         requireUniqueSourcePaths(entries);
         requiredManualActions = copyTextList(requiredManualActions, "requiredManualActions");
+        requireManualActionsForUserInput(entries, requiredManualActions);
     }
 
     /**
@@ -93,6 +94,20 @@ public record MigrationReport(
                         "entries must contain unique sourcePath values: " + entry.sourcePath()
                 );
             }
+        }
+    }
+
+    private static void requireManualActionsForUserInput(
+            List<MigrationReportEntry> entries,
+            List<String> requiredManualActions
+    ) {
+        boolean requiresUserInput = entries.stream().anyMatch(entry ->
+                entry.conversionStatus() == MigrationConversionStatus.REQUIRES_USER_INPUT
+        );
+        if (requiresUserInput && requiredManualActions.isEmpty()) {
+            throw new IllegalArgumentException(
+                    "REQUIRES_USER_INPUT entries require at least one requiredManualActions item"
+            );
         }
     }
 

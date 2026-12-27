@@ -19,7 +19,7 @@ The report preserves unknown and unsupported outcomes. It does not silently drop
 
 The API rejects a `Direct`, `Transformed`, or `Approximate` entry without a non-empty `afsPath`, because each resolved conversion must identify its AFS target. An `Unsupported` evidence status must use the `Unsupported` conversion status. `Unknown` and `Requires user input` entries may omit `afsPath` so incomplete research remains representable. These invariants describe report consistency; they do not declare runtime or source-plugin compatibility. Unknown evidence may only remain Unknown or require user input; an AFS path alone does not establish source evidence or a resolved conversion.
 
-A report is fully converted only when its source has an explicit version scope, it contains at least one entry, every entry is `Direct` or `Transformed`, and no required manual action remains. The `Unknown` version scope is research-only and cannot establish conversion completeness. An empty report is not evidence of conversion completeness; full conversion is a report-integrity result, not a runtime compatibility claim.
+A report is fully converted only when its source has an explicit version scope, it contains at least one entry, every entry is `Direct` or `Transformed`, and no required manual action remains. The `Unknown` version scope is research-only and cannot establish conversion completeness. An empty report is not evidence of conversion completeness; full conversion is a report-integrity result, not a runtime compatibility claim. A report containing `Requires user input` entries must include at least one non-blank `requiredManualActions` item; those actions document pending choices and do not make the report fully converted.
 
 ## Converter SPI boundary
 
