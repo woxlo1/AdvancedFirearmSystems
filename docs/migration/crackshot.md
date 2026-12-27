@@ -2,6 +2,8 @@
 
 Status: research-only; no CrackShot converter is implemented.
 
+Fixture intake is governed by the [migration fixture request and review checklist](fixture-request.md) and [fixture intake template](fixture-intake-template.md).
+
 ## Evidence policy
 
 This inventory separates evidence from AFS design assumptions.

@@ -2,6 +2,8 @@
 
 This document defines how AFS requests, reviews, and stores migration fixtures. It does not request plugin JARs and does not authorize copying third-party code or assets.
 
+Use the [fixture intake template](fixture-intake-template.md) for every proposed fixture. The template is an intake aid; it is not permission to submit private material.
+
 ## Current status
 
 No authorized user-provided migration fixture is currently available or committed.
@@ -115,3 +117,18 @@ A fixture-backed test record must state:
 - Known behavior not covered by the fixture.
 
 Synthetic fixtures must remain labeled synthetic in test names, documentation, and reports.
+
+## Conversion admission checklist
+
+Before a source field is used in a converter mapping, the reviewer must confirm all of the following:
+
+1. The source plugin and exact version scope are recorded, or the unresolved version is explicitly marked Unknown.
+2. The full source path, type, accepted values, and documented meaning are recorded.
+3. The intended AFS target semantics are defined independently of the source field name.
+4. The conversion status is selected from the evidence vocabulary and is supported by a stated rule.
+5. Input and output validation rules are testable and have a failure result.
+6. Unknown fields, unsupported behavior, approximations, required user decisions, and behavioral gaps have separate report paths.
+7. Fixture origin, permission, sanitization, license/use notes, and limitations are complete when fixture evidence is claimed.
+8. No Java, Minecraft, Paper, or source-plugin compatibility claim is inferred from documentation or a compile-only result.
+
+If any check is incomplete, the field remains research-only with `Unknown`, `Requires user input`, or `Unsupported` conversion status. A field-name match is never sufficient for `Direct`, `Transformed`, or `Approximate` conversion.
