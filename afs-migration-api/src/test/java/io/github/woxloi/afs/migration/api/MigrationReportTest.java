@@ -59,6 +59,29 @@ public final class MigrationReportTest {
     void recognizesExplicitVersionScope() {
         assertTrue(new MigrationSource("WeaponMechanics", "4.3.1").hasExplicitVersionScope());
         assertTrue(new MigrationSource("CrackShot", "0.98.x").hasExplicitVersionScope());
+        assertTrue(new MigrationSource("CrackShot", "4.x").hasExplicitVersionScope());
+        assertTrue(new MigrationSource("CrackShot", "1.20-1.21").hasExplicitVersionScope());
+        assertFalse(new MigrationSource("CrackShot", "Unknown").hasExplicitVersionScope());
+        assertFalse(new MigrationSource("CrackShot", "UNKNOWN").hasExplicitVersionScope());
+    }
+
+    @Test
+    void rejectsNonVersionPlaceholders() {
+        for (String versionScope : List.of(
+                "latest",
+                "LATEST",
+                " current ",
+                "TBD",
+                "pending",
+                "N/A",
+                "n/a"
+        )) {
+            IllegalArgumentException exception = assertThrows(
+                    IllegalArgumentException.class,
+                    () -> new MigrationSource("CrackShot", versionScope)
+            );
+            assertTrue(exception.getMessage().contains("versionScope"));
+        }
     }
 
     @Test

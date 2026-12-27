@@ -4,7 +4,7 @@ The afs-migration-api module contains Paper-independent contracts shared by futu
 
 ## Implemented contracts
 
-- MigrationSource identifies a source plugin and explicit version scope.
+- MigrationSource identifies a source plugin and an exact version, explicit range, or `Unknown` scope; non-version placeholders such as `latest` and `TBD` are rejected.
 - MigrationEvidenceStatus records whether a source statement is Confirmed, Inferred, User-provided, Unknown, or Unsupported.
 - MigrationConversionStatus records Direct, Transformed, Approximate, Requires user input, Unsupported, or Unknown outcomes.
 - MigrationFixtureStatus records missing, synthetic, public, authorized user-provided, or rejected fixture state.
