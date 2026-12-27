@@ -56,6 +56,12 @@ The public Fire_Mode page describes firemodes as switching the held weapon to an
 
 The documentation warns that one weapon should not be placed in multiple Fire_Mode sections. This creates a graph-like relationship among several base weapon definitions rather than a single scalar firing-mode field.
 
+## Version evidence
+
+The public [WeaponMechanicsPlus distribution listing](https://www.spigotmc.org/resources/weaponmechanicsplus-guns-in-minecraft-1-21-4.113789/) exposes 2.0.2 as a planning candidate, but the listing is inactive or unavailable and does not verify an exact artifact, a release-pinned schema, or runtime compatibility.
+
+The existing WMP field and feature records remain version scope **Unknown**. The 2.0.2 candidate must not be inherited by those records without release-pinned WMP, WeaponMechanics, and MechanicsCore evidence or an authorized paired fixture. Dependency pairing, licensing and use permission, Java, Minecraft, Paper, and runtime behavior remain unresolved.
+
 ## Initial field and feature inventory
 
 | Source path or area | Meaning | Source evidence | AFS mapping status | Limitation |
