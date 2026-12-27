@@ -8,6 +8,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import org.junit.jupiter.api.Test;
 
@@ -169,6 +170,39 @@ public final class MigrationReportTest {
         );
 
         assertFalse(report.isFullyConverted());
+        assertEquals(MigrationConversionStatus.values().length, report.conversionStatusCounts().size());
+        assertTrue(report.conversionStatusCounts().values().stream().allMatch(count -> count == 0));
+    }
+
+    @Test
+    void countsEveryConversionStatusAndReturnsImmutableMap() {
+        MigrationReport report = new MigrationReport(
+                new MigrationSource("CrackShot", "Unknown"),
+                "0.1.0-alpha.1",
+                "0.1",
+                List.of(
+                        entry("Weapon.Item", MigrationConversionStatus.DIRECT),
+                        entry("Weapon.Shoot", MigrationConversionStatus.TRANSFORMED),
+                        entry("Weapon.Effect", MigrationConversionStatus.UNKNOWN),
+                        entry("Weapon.Region", MigrationConversionStatus.UNSUPPORTED)
+                ),
+                List.of()
+        );
+
+        Map<MigrationConversionStatus, Integer> counts = report.conversionStatusCounts();
+
+        assertEquals(1, counts.get(MigrationConversionStatus.DIRECT));
+        assertEquals(1, counts.get(MigrationConversionStatus.TRANSFORMED));
+        assertEquals(1, counts.get(MigrationConversionStatus.UNSUPPORTED));
+        assertEquals(0, counts.get(MigrationConversionStatus.APPROXIMATE));
+        assertEquals(
+                report.entries().size(),
+                counts.values().stream().mapToInt(Integer::intValue).sum()
+        );
+        assertThrows(
+                UnsupportedOperationException.class,
+                () -> counts.put(MigrationConversionStatus.DIRECT, 10)
+        );
     }
 
     private static MigrationReportEntry entry(
