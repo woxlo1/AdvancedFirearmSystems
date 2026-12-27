@@ -79,4 +79,4 @@ The workflow does not create, publish, or modify a GitHub Release. Release creat
 - No Paper server runtime test is included.
 - No multi-version API matrix is claimed.
 - No release tag or GitHub Release has been created.
-- AFS has one focused version-format unit test; broader runtime and migration tests do not exist yet.
+- No unit test sources are implemented yet; the CI workflow still executes the Gradle test task and reports this state.
