@@ -1,62 +1,73 @@
 # AFS Architecture Foundation
 
-This document describes the initial multi-module boundary. It is an architecture foundation, not a claim that gameplay or migration support is implemented.
+This document describes the current multi-module boundaries. It is an architecture description, not a claim that gameplay, source-plugin compatibility, or Paper runtime support is implemented.
 
-## Initial modules
+## Modules
 
-| Module | Responsibility | Paper dependency | Current contents |
-|---|---|---|---|
-| afs-api | Stable public API-facing types | No | Public API marker |
-| afs-core | Paper-independent domain and validation types | No | FirearmId value type |
-| afs-platform-paper | Paper events, item integration, and platform adapters | Yes, compile-only | PaperPlatformAdapter boundary |
-| afs-plugin | Plugin entry point, lifecycle wiring, descriptor, and distribution JAR | Yes, compile-only | JavaPlugin entry point and plugin.yml |
+| Module | Responsibility | Project dependencies | Platform dependency | Current contents |
+|---|---|---|---|---|
+| afs-api | Stable public API-facing types | None | None | Public API marker |
+| afs-core | Paper-independent firearm domain and validation types | `api(afs-api)` | None | Firearm domain, identifiers, schema, and validation |
+| afs-platform-paper | Paper events, item integration, and platform adapters | `api(afs-api)`, `implementation(afs-core)` | Paper API `compileOnly` | PaperPlatformAdapter boundary |
+| afs-plugin | Plugin entry point, lifecycle wiring, descriptor, and final distribution artifact | `implementation(afs-api)`, `implementation(afs-core)`, `implementation(afs-platform-paper)` | Paper API `compileOnly` for the `JavaPlugin` entry point | JavaPlugin entry point and plugin.yml |
+| afs-storage | Paper-independent AFS configuration YAML serialization | `api(afs-core)` | None | YAML codec and explicit read failures/diagnostics |
+| afs-migration-api | Paper-independent migration evidence, report, status, and converter contracts | None | None | MigrationReport, MigrationConverter, status counts, and invariants |
+| afs-migration-crackshot | Paper-independent CrackShot-style document inspection and research inventory | `api(afs-migration-api)` | None | Safe YAML parser and Unknown/Missing evidence inventory |
 
-The final server installation remains one distribution JAR produced by afs-plugin.
+The final server installation remains one distribution artifact owned by `afs-plugin`. Paper API is compile-only for both Paper-facing modules and is not packaged as a server dependency by this project boundary.
 
 ## Dependency direction
 
-The intended dependency direction is:
+The current dependency graph is:
 
     afs-api
        ^
        |
     afs-core
-       ^
-       |
-    afs-platform-paper
-       ^
-       |
-    afs-plugin
+       ^                 afs-migration-api
+       |                       ^
+    afs-storage              |
+                             |
+                     afs-migration-crackshot
+
+    afs-api <--- afs-platform-paper <--- afs-plugin
+       ^              ^
+       |              |
+    afs-core ---------+
 
 In Gradle terms:
 
-- afs-core depends on afs-api.
-- afs-platform-paper depends on afs-api and afs-core.
-- afs-plugin depends on afs-api, afs-core, and afs-platform-paper.
-- afs-core must not import Paper or Bukkit classes.
-- afs-platform-paper directly depends on the Paper API for platform adapters.
-- afs-plugin also directly depends on the Paper API with compileOnly for its JavaPlugin entry point and distribution assembly. The Paper API is not packaged into the final JAR.
+- `afs-core` exposes `afs-api` and must not import Paper or Bukkit classes.
+- `afs-storage` exposes `afs-core` and keeps SnakeYAML as an implementation dependency.
+- `afs-platform-paper` exposes `afs-api`, uses `afs-core`, and directly depends on the Paper API with `compileOnly`.
+- `afs-plugin` uses `afs-api`, `afs-core`, and `afs-platform-paper`. It also directly depends on the Paper API with `compileOnly` because its `JavaPlugin` entry point is compiled in this module. The Paper API is not packaged into the final artifact.
+- `afs-migration-api` has no runtime platform dependency.
+- `afs-migration-crackshot` exposes `afs-migration-api` and uses SnakeYAML only for its Paper-independent document parser.
+- The migration modules do not depend on Paper, Bukkit, source-plugin JARs, source-plugin runtime objects, or private fixtures.
 
-The root project is an aggregator. It owns shared version and Java toolchain properties, while afs-plugin owns the final plugin artifact and its version consistency check.
+The root project is an aggregator. It owns shared version and Java toolchain properties, while `afs-plugin` owns the final plugin artifact and its version consistency check.
+
+## Migration boundary
+
+`afs-migration-api` defines an evidence-preserving report and converter SPI. `afs-migration-crackshot` currently parses a CrackShot-style document and emits a research inventory through that SPI. Its entries remain Unknown with Missing fixtures and no AFS target mappings when exact version evidence is unavailable.
+
+This is document inspection and migration research, not a CrackShot compatibility converter. The migration reports do not establish lossless conversion, source-plugin support, or Java/Minecraft/Paper compatibility.
 
 ## Deferred modules
 
-The following planned modules are intentionally not created by this issue:
+The following planned modules are not currently created:
 
-- afs-storage: configuration loading, locale preferences, and persistent state.
-- afs-migration-api: shared converter types and diagnostic reports.
-- afs-migration-crackshot: CrackShot converter.
-- afs-migration-crackshotplus: CrackShotPlus converter.
-- afs-migration-weaponmechanics: WeaponMechanics converter.
-- afs-migration-weaponmechanicsplus: WeaponMechanicsPlus converter.
-- afs-testkit: reusable test fixtures and helpers.
+- `afs-migration-crackshotplus`: CrackShotPlus-specific inspection and conversion work.
+- `afs-migration-weaponmechanics`: WeaponMechanics-specific inspection and conversion work.
+- `afs-migration-weaponmechanicsplus`: WeaponMechanicsPlus-specific inspection and conversion work.
+- `afs-testkit`: reusable migration fixtures and test helpers.
 
-They will be introduced only when their dependency and acceptance criteria are defined.
+They will be introduced only when their dependency and acceptance criteria are defined. No source-plugin JARs, private fixtures, or third-party assets are part of these deferred boundaries.
 
 ## Current limitations
 
-- No firearm firing, ammunition, reload, damage, or player-state behavior is implemented.
-- No converter or migration report implementation is included.
-- No storage or localization implementation is included.
+- No firearm firing, ammunition, reload, damage, or player-state gameplay behavior is implemented.
+- No source-plugin compatibility converter is implemented.
+- AFS storage currently covers Paper-independent YAML serialization and diagnostics; persistent server state and localization are not implemented.
 - No Paper server runtime test is included.
-- The Java/Paper combination remains the build candidate documented by the build foundation; it is not a Supported compatibility declaration.
+- The Java/Paper combination remains a build candidate documented by the build foundation; it is not a Supported compatibility declaration.
