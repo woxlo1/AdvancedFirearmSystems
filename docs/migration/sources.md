@@ -104,8 +104,11 @@ The public developer documentation includes a Maven dependency example using ver
 ### Version evidence
 
 - Public dependency example: **4.1.0** — Confirmed as a documentation value.
+- Upstream release candidate: **4.3.1** — Confirmed by the [upstream v4.3.1 release](https://github.com/WeaponMechanics/WeaponMechanics/releases/tag/v4.3.1).
+- Tagged build metadata records declared dependency versions in the [v4.3.1 version catalog](https://github.com/WeaponMechanics/WeaponMechanics/blob/v4.3.1/gradle/libs.versions.toml) and [WeaponMechanics build configuration](https://github.com/WeaponMechanics/WeaponMechanics/blob/v4.3.1/weaponmechanics-build/build.gradle.kts). This is dependency evidence only.
 - AFS-supported WeaponMechanics version range: **Unknown**.
 - Java, Minecraft, and Paper support for the target migration version: **Unknown**.
+- Existing field-level records remain version scope **Unknown** until the reviewed schema is explicitly pinned to v4.3.1 or a fixture supplies that scope.
 
 ### Unknown or unverified
 
