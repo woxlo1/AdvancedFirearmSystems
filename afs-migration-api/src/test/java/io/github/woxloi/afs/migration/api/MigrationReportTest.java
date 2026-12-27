@@ -39,6 +39,24 @@ public final class MigrationReportTest {
     }
 
     @Test
+    void treatsDirectAndTransformedEntriesAsFullyConverted() {
+        for (MigrationConversionStatus status : new MigrationConversionStatus[]{
+                MigrationConversionStatus.DIRECT,
+                MigrationConversionStatus.TRANSFORMED
+        }) {
+            MigrationReport report = new MigrationReport(
+                    new MigrationSource("CrackShot", "0.98"),
+                    "0.1.0-alpha.1",
+                    "0.1",
+                    List.of(entry("Weapon." + status, status)),
+                    List.of()
+            );
+
+            assertTrue(report.isFullyConverted(), "Expected complete status: " + status);
+        }
+    }
+
+    @Test
     void doesNotTreatUnknownVersionAsFullyConverted() {
         MigrationReport report = new MigrationReport(
                 new MigrationSource("WeaponMechanics", "Unknown"),
