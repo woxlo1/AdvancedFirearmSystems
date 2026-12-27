@@ -1,6 +1,7 @@
 package io.github.woxloi.afs.migration.crackshot;
 
 import io.github.woxloi.afs.migration.api.MigrationConversionStatus;
+import io.github.woxloi.afs.migration.api.MigrationConverter;
 import io.github.woxloi.afs.migration.api.MigrationEvidenceStatus;
 import io.github.woxloi.afs.migration.api.MigrationFixtureStatus;
 import io.github.woxloi.afs.migration.api.MigrationReport;
@@ -15,7 +16,8 @@ import java.util.Optional;
 /**
  * Creates an evidence-aware field inventory without converting source values.
  */
-public final class CrackShotInventoryReportGenerator {
+public final class CrackShotInventoryReportGenerator
+        implements MigrationConverter<CrackShotDocument> {
     private static final String SOURCE_REFERENCE =
             "https://github.com/Shampaggon/CrackShot/wiki/The-Complete-Guide-to-CrackShot";
     private static final String MANUAL_ACTION =
@@ -48,7 +50,8 @@ public final class CrackShotInventoryReportGenerator {
      * @param document parsed source document
      * @return report with no claimed AFS mappings
      */
-    public MigrationReport generate(CrackShotDocument document) {
+    @Override
+    public MigrationReport convert(CrackShotDocument document) {
         Objects.requireNonNull(document, "document");
         List<MigrationReportEntry> entries = new ArrayList<>();
         for (CrackShotWeaponDocument weapon : document.weapons()) {
