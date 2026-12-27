@@ -34,7 +34,8 @@ In Gradle terms:
 - afs-platform-paper depends on afs-api and afs-core.
 - afs-plugin depends on afs-api, afs-core, and afs-platform-paper.
 - afs-core must not import Paper or Bukkit classes.
-- Paper API access is kept in afs-platform-paper and the plugin assembly boundary.
+- afs-platform-paper directly depends on the Paper API for platform adapters.
+- afs-plugin also directly depends on the Paper API with compileOnly for its JavaPlugin entry point and distribution assembly. The Paper API is not packaged into the final JAR.
 
 The root project is an aggregator. It owns shared version and Java toolchain properties, while afs-plugin owns the final plugin artifact and its version consistency check.
 
