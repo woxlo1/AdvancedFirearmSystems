@@ -87,7 +87,7 @@ This table is an initial inventory, not complete field coverage. Confirmed ident
 
 ## Field-level evidence catalog
 
-The following records are a small, incomplete catalog from the public WeaponMechanics documentation. The reviewed pages do not establish one exact source release for the records, so the source version scope remains **Unknown**. These records are research evidence only and do not establish AFS compatibility.
+The following records are a small, incomplete, unpinned catalog from the public WeaponMechanics documentation. Because the reviewed pages are not tied to one exact source release, their source version scope remains **Unknown**. These records are research evidence only and do not establish AFS compatibility. They are distinct from the commit-pinned v4.3.1 field-presence records below.
 
 ### Root weapon title
 
@@ -180,13 +180,13 @@ These records do not change the platform or migration compatibility matrices int
 
 The upstream `v4.3.1` release is a confirmed release identity and a planning scope for future field research. Tagged build metadata identifies declared MechanicsCore and PacketEvents dependency versions in the [version catalog](https://github.com/WeaponMechanics/WeaponMechanics/blob/v4.3.1/gradle/libs.versions.toml) and [WeaponMechanics build configuration](https://github.com/WeaponMechanics/WeaponMechanics/blob/v4.3.1/weaponmechanics-build/build.gradle.kts). This is dependency metadata only; it is not runtime validation.
 
-The existing field-level records remain version scope **Unknown** because the reviewed documentation pages are not pinned to the `v4.3.1` schema. A future v4.3.1 inventory must re-check each key path, accepted value, default, and behavior against version-specific evidence or an authorized fixture.
+The unpinned documentation records remain version scope **Unknown** because their pages are not pinned to a `v4.3.1` schema. The commit-pinned field-presence records below already have v4.3.1 evidence identity; their values, meanings, runtime behavior, conversion, and completeness still require verification against version-specific evidence or an authorized fixture. A complete v4.3.1 inventory must re-check each key path, accepted value, default, and behavior against those sources.
 
 The release tag and dependency metadata do not establish Java, Minecraft, Paper, MechanicsCore runtime, AFS conversion, or Supported compatibility. No JAR or fixture was downloaded or committed.
 
 ## Version-pinned v4.3.1 configuration evidence
 
-The following field-level records complete the canonical evidence metadata for official upstream default configuration examples at the exact [WeaponMechanics v4.3.1 source commit](https://github.com/WeaponMechanics/WeaponMechanics/commit/f9d2c4296e6b8d252ca00657861a7784dbd538f7). Evidence is limited to field-name presence at the pinned source. Values, meanings, runtime behavior, and conversion remain unverified.
+The following 35 field-level records complete the canonical evidence metadata for official upstream default configuration examples at the exact [WeaponMechanics v4.3.1 source commit](https://github.com/WeaponMechanics/WeaponMechanics/commit/f9d2c4296e6b8d252ca00657861a7784dbd538f7). Evidence is limited to field-name presence at the pinned source. All records retain Unknown conversion status and Missing fixture status; values, meanings, runtime behavior, and conversion semantics remain unverified.
 
 ### AK_47.yml field records
 
@@ -246,7 +246,7 @@ The reviewed public release page identifies a current listing of WeaponMechanics
 
 For AFS migration purposes:
 
-- The source version and exact add-on versions remain Unknown until a target fixture set is selected.
+- The 35 field-presence records are scoped to v4.3.1 by their pinned source references, but the exact add-on versions and fixture-backed compatibility target remain Unknown until a target fixture set is selected.
 - AFS does not declare WeaponMechanics, Minecraft, Paper, or Java compatibility from this document.
 - The public documentation's current platform claims must be rechecked when a converter target is chosen.
 - Historical configurations must not be treated as equivalent to the current release without version-specific evidence.
