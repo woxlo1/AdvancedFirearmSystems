@@ -26,11 +26,13 @@ A report is fully converted only when it contains at least one entry, every entr
 
 The SPI does not select source-plugin versions, validate a complete AFS configuration, prove lossless conversion, or declare runtime compatibility. Implementations must preserve unresolved, unsupported, approximate, and user-input-required outcomes in the returned report.
 
-## Conversion-status counts
+## Report status counts
 
 `MigrationReport.conversionStatusCounts()` returns an immutable count for every `MigrationConversionStatus`, including statuses with zero entries. The counts sum to the report entry count and preserve Unknown, Unsupported, Approximate, and Requires user input outcomes.
 
-These counts are report-coverage metrics only. They are not compatibility percentages, supported-version claims, or runtime validation results. A coverage display must still state the source version scope, denominator, retrieval date, and known gaps according to the migration evidence format.
+`MigrationReport.evidenceStatusCounts()` returns an immutable count for every `MigrationEvidenceStatus`, including statuses with zero entries. These counts make the provenance mix explicit, including Confirmed, Inferred, User-provided, Unknown, and Unsupported records.
+
+Both methods are report metadata only. They are not compatibility percentages, supported-version claims, or runtime validation results. A coverage display must still state the source version scope, denominator, retrieval date, and known gaps according to the migration evidence format.
 
 ## Deferred behavior
 
