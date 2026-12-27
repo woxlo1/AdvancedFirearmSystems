@@ -16,7 +16,7 @@ The report preserves unknown and unsupported outcomes. It does not silently drop
 
 ## Entry status invariants
 
-The API rejects a `Direct`, `Transformed`, or `Approximate` entry without a non-empty `afsPath`, because each resolved conversion must identify its AFS target. An `Unsupported` evidence status must use the `Unsupported` conversion status. `Unknown` and `Requires user input` entries may omit `afsPath` so incomplete research remains representable. These invariants describe report consistency; they do not declare runtime or source-plugin compatibility.
+The API rejects a `Direct`, `Transformed`, or `Approximate` entry without a non-empty `afsPath`, because each resolved conversion must identify its AFS target. An `Unsupported` evidence status must use the `Unsupported` conversion status. `Unknown` and `Requires user input` entries may omit `afsPath` so incomplete research remains representable. These invariants describe report consistency; they do not declare runtime or source-plugin compatibility. Unknown evidence may only remain Unknown or require user input; an AFS path alone does not establish source evidence or a resolved conversion.
 
 A report is fully converted only when it contains at least one entry, every entry is `Direct` or `Transformed`, and no required manual action remains. An empty report is not evidence of conversion completeness.
 

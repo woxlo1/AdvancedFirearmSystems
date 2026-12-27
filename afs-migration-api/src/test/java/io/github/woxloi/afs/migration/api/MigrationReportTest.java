@@ -135,10 +135,40 @@ public final class MigrationReportTest {
         ));
         assertDoesNotThrow(() -> entry(
                 "Weapon.Ammo",
+                MigrationEvidenceStatus.UNKNOWN,
+                MigrationConversionStatus.REQUIRES_USER_INPUT,
+                Optional.empty()
+        ));
+        assertDoesNotThrow(() -> entry(
+                "Weapon.AmmoChoice",
                 MigrationEvidenceStatus.CONFIRMED,
                 MigrationConversionStatus.REQUIRES_USER_INPUT,
                 Optional.empty()
         ));
+    }
+
+    @Test
+    void rejectsUnknownEvidenceWithResolvedConversion() {
+        for (MigrationConversionStatus status : new MigrationConversionStatus[]{
+                MigrationConversionStatus.DIRECT,
+                MigrationConversionStatus.TRANSFORMED,
+                MigrationConversionStatus.APPROXIMATE,
+                MigrationConversionStatus.UNSUPPORTED
+        }) {
+            IllegalArgumentException exception = assertThrows(
+                    IllegalArgumentException.class,
+                    () -> entry(
+                            "Weapon.Unknown",
+                            MigrationEvidenceStatus.UNKNOWN,
+                            status,
+                            Optional.of("firearm.unknown")
+                    )
+            );
+            assertEquals(
+                    "UNKNOWN evidence only permits UNKNOWN or REQUIRES_USER_INPUT conversion status",
+                    exception.getMessage()
+            );
+        }
     }
 
     @Test
