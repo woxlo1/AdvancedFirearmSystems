@@ -1,5 +1,6 @@
 package io.github.woxloi.afs.migration.api;
 
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -103,17 +104,85 @@ public final class MigrationReportTest {
         assertEquals(5, MigrationFixtureStatus.values().length);
     }
 
+    @Test
+    void requiresAfsTargetForResolvedConversions() {
+        for (MigrationConversionStatus status : new MigrationConversionStatus[]{
+                MigrationConversionStatus.DIRECT,
+                MigrationConversionStatus.TRANSFORMED,
+                MigrationConversionStatus.APPROXIMATE
+        }) {
+            IllegalArgumentException exception = assertThrows(
+                    IllegalArgumentException.class,
+                    () -> entry(
+                            "Weapon.Damage",
+                            MigrationEvidenceStatus.CONFIRMED,
+                            status,
+                            Optional.empty()
+                    )
+            );
+            assertTrue(exception.getMessage().contains(status + " conversion requires"));
+        }
+    }
+
+    @Test
+    void keepsUnresolvedEntriesValidWithoutAfsTarget() {
+        assertDoesNotThrow(() -> entry(
+                "Weapon.Unknown",
+                MigrationEvidenceStatus.UNKNOWN,
+                MigrationConversionStatus.UNKNOWN,
+                Optional.empty()
+        ));
+        assertDoesNotThrow(() -> entry(
+                "Weapon.Ammo",
+                MigrationEvidenceStatus.CONFIRMED,
+                MigrationConversionStatus.REQUIRES_USER_INPUT,
+                Optional.empty()
+        ));
+    }
+
+    @Test
+    void rejectsUnsupportedEvidenceWithConvertibleStatus() {
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> entry(
+                        "Weapon.Region_Check",
+                        MigrationEvidenceStatus.UNSUPPORTED,
+                        MigrationConversionStatus.DIRECT,
+                        Optional.of("firearm.region")
+                )
+        );
+
+        assertEquals(
+                "UNSUPPORTED evidence requires UNSUPPORTED conversion status",
+                exception.getMessage()
+        );
+    }
+
     private static MigrationReportEntry entry(
             String sourcePath,
             MigrationConversionStatus conversionStatus
+    ) {
+        return entry(
+                sourcePath,
+                MigrationEvidenceStatus.CONFIRMED,
+                conversionStatus,
+                Optional.of("firearm.id")
+        );
+    }
+
+    private static MigrationReportEntry entry(
+            String sourcePath,
+            MigrationEvidenceStatus evidenceStatus,
+            MigrationConversionStatus conversionStatus,
+            Optional<String> afsPath
     ) {
         return new MigrationReportEntry(
                 sourcePath,
                 "String",
                 "Documented source value",
-                MigrationEvidenceStatus.CONFIRMED,
+                evidenceStatus,
                 conversionStatus,
-                Optional.of("firearm.id"),
+                afsPath,
                 "https://example.invalid/source",
                 "2026-12-27",
                 "Validate against the source schema",

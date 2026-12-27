@@ -43,6 +43,7 @@ public record MigrationReportEntry(
             requireText(path, "afsPath");
             return path;
         });
+        validateStatusInvariant(evidenceStatus, conversionStatus, afsPath);
         requireText(sourceReference, "sourceReference");
         requireText(retrievalDate, "retrievalDate");
         requireText(validation, "validation");
@@ -56,5 +57,29 @@ public record MigrationReportEntry(
         if (value.isBlank()) {
             throw new IllegalArgumentException(name + " must not be blank");
         }
+    }
+
+    private static void validateStatusInvariant(
+            MigrationEvidenceStatus evidenceStatus,
+            MigrationConversionStatus conversionStatus,
+            Optional<String> afsPath
+    ) {
+        if (requiresAfsPath(conversionStatus) && afsPath.isEmpty()) {
+            throw new IllegalArgumentException(
+                    conversionStatus + " conversion requires a non-empty afsPath"
+            );
+        }
+        if (evidenceStatus == MigrationEvidenceStatus.UNSUPPORTED
+                && conversionStatus != MigrationConversionStatus.UNSUPPORTED) {
+            throw new IllegalArgumentException(
+                    "UNSUPPORTED evidence requires UNSUPPORTED conversion status"
+            );
+        }
+    }
+
+    private static boolean requiresAfsPath(MigrationConversionStatus conversionStatus) {
+        return conversionStatus == MigrationConversionStatus.DIRECT
+                || conversionStatus == MigrationConversionStatus.TRANSFORMED
+                || conversionStatus == MigrationConversionStatus.APPROXIMATE;
     }
 }
