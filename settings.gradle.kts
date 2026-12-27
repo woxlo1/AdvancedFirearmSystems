@@ -6,5 +6,6 @@ include(
     "afs-platform-paper",
     "afs-plugin",
     "afs-migration-api",
-    "afs-storage"
+    "afs-storage",
+    "afs-migration-crackshot"
 )
