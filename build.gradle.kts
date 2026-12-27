@@ -50,6 +50,12 @@ tasks.named("build") {
     dependsOn(subprojects.map { "${it.path}:build" })
 }
 
+tasks.register("test") {
+    group = "verification"
+    description = "Runs tests for all AFS modules."
+    dependsOn(subprojects.map { "${it.path}:test" })
+}
+
 tasks.named("check") {
     dependsOn(subprojects.map { "${it.path}:check" })
     dependsOn("verifyVersionConsistency")
