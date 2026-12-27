@@ -48,7 +48,7 @@ Yes. A minimal sanitized fixture is needed for at least one supported CrackShot 
 ### Public sources
 
 - [CrackShotPlus V2 configuration guide](https://github.com/DeeCaaD/CrackShotPlus_V2/wiki/The-complete-guide-to-CrackShotPlus) — upstream GitHub Wiki; the repository is archived, retrieved 2026-12-27.
-- [CrackShotPlus distribution page](https://www.spigotmc.org/resources/crackshotplus.19470/) — third-party distribution listing, retrieved 2026-12-27.
+- [CrackShotPlus distribution page](https://www.spigotmc.org/resources/%E2%96%91-crackshotplus-%E2%96%91-1-8-8-1-19-%E2%96%91.430/) — third-party distribution listing, retrieved 2026-12-27.
 
 ### Confirmed configuration areas
 
