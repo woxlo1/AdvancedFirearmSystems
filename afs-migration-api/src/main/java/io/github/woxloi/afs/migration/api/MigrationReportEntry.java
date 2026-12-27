@@ -1,5 +1,8 @@
 package io.github.woxloi.afs.migration.api;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.util.Objects;
 import java.util.Optional;
 
@@ -45,7 +48,7 @@ public record MigrationReportEntry(
         });
         validateStatusInvariant(evidenceStatus, conversionStatus, afsPath);
         requireText(sourceReference, "sourceReference");
-        requireText(retrievalDate, "retrievalDate");
+        validateRetrievalDate(retrievalDate);
         requireText(validation, "validation");
         Objects.requireNonNull(fixtureStatus, "fixtureStatus");
         requireText(limitations, "limitations");
@@ -56,6 +59,18 @@ public record MigrationReportEntry(
         Objects.requireNonNull(value, name);
         if (value.isBlank()) {
             throw new IllegalArgumentException(name + " must not be blank");
+        }
+    }
+
+    private static void validateRetrievalDate(String value) {
+        requireText(value, "retrievalDate");
+        try {
+            LocalDate.parse(value, DateTimeFormatter.ISO_LOCAL_DATE);
+        } catch (DateTimeParseException exception) {
+            throw new IllegalArgumentException(
+                    "retrievalDate must be an ISO-8601 calendar date (YYYY-MM-DD)",
+                    exception
+            );
         }
     }
 
