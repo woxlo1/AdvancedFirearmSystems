@@ -90,6 +90,46 @@ public final class FirearmDefinitionValidatorTest {
     }
 
     @Test
+    void treatsWarningsAsValidButErrorsAsInvalid() {
+        ConfigurationDiagnostic firstWarning = new ConfigurationDiagnostic(
+                DiagnosticSeverity.WARNING,
+                "fireRatePerSecond",
+                "value is unusually high"
+        );
+        ConfigurationDiagnostic secondWarning = new ConfigurationDiagnostic(
+                DiagnosticSeverity.WARNING,
+                "magazineCapacity",
+                "capacity is unusually low"
+        );
+        ConfigurationDiagnostic error = new ConfigurationDiagnostic(
+                DiagnosticSeverity.ERROR,
+                "id",
+                "id is required"
+        );
+
+        ConfigurationValidationResult singleWarning =
+                new ConfigurationValidationResult(List.of(firstWarning));
+        assertTrue(singleWarning.isValid());
+        assertIterableEquals(List.of(firstWarning), singleWarning.diagnostics());
+
+        ConfigurationValidationResult warningOnly =
+                new ConfigurationValidationResult(List.of(firstWarning, secondWarning));
+        assertTrue(warningOnly.isValid());
+        assertIterableEquals(
+                List.of(firstWarning, secondWarning),
+                warningOnly.diagnostics()
+        );
+
+        ConfigurationValidationResult mixed =
+                new ConfigurationValidationResult(List.of(firstWarning, error, secondWarning));
+        assertFalse(mixed.isValid());
+        assertIterableEquals(
+                List.of(firstWarning, error, secondWarning),
+                mixed.diagnostics()
+        );
+    }
+
+    @Test
     void copiesDiagnosticList() {
         List<ConfigurationDiagnostic> diagnostics = new java.util.ArrayList<>();
         diagnostics.add(new ConfigurationDiagnostic(
