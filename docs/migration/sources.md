@@ -21,7 +21,7 @@ The following values are planning candidates found in public listings or upstrea
 | Source plugin | Candidate version | Evidence source | Evidence classification | What remains unverified |
 | --- | --- | --- | --- | --- |
 | CrackShot | 0.98.12 | [public Spigot resource page](https://www.spigotmc.org/resources/crackshot-guns.48301/) | Planning candidate only; the public listing shows a version value, but the candidate is not applied to the field catalog and is not an AFS or Paper verification | Exact artifact identity, release-pinned source schema, Java/Minecraft/Paper behavior, and sanitized fixture |
-| CrackShotPlus | 1.108 | [public CrackShotPlus distribution listing](https://www.spigotmc.org/resources/%E2%96%91-crackshotplus-%E2%96%91-1-8-8-1-19-%E2%96%91.430/) | Public listing; upstream project documentation is archived and the listing is not an AFS verification | Exact release provenance, matching CrackShot version, dependency behavior, platform behavior, and paired fixture |
+| CrackShotPlus | 1.108 | [public CrackShotPlus distribution listing](https://www.spigotmc.org/resources/%E2%96%91-crackshotplus-%E2%96%91-1-8-8-1-19-%E2%96%91.430/) | Planning candidate only; the listing displays 1.108, but it does not verify an exact artifact, release-pinned schema, runtime, or AFS compatibility; upstream documentation is archived | Exact release provenance, matching CrackShot version, dependency behavior, platform behavior, licensing/use permission, and paired fixture |
 | WeaponMechanics | 4.3.1 | [upstream GitHub releases](https://github.com/WeaponMechanics/WeaponMechanics/releases) | Upstream release evidence | MechanicsCore pairing, exact configuration schema, Java/Minecraft/Paper runtime result, and sanitized fixture |
 | WeaponMechanicsPlus | 2.0.2 | [public Spigot resource page](https://www.spigotmc.org/resources/weaponmechanicsplus-guns-in-minecraft-1-21-4.113789/) | Planning candidate only; the listing is inactive or unavailable and is not an exact artifact or AFS verification | Exact artifact provenance, release-pinned schema, WeaponMechanics/MechanicsCore pairing, platform behavior, licensing/use permission, and paired fixture |
 
@@ -67,13 +67,16 @@ Yes. A minimal sanitized fixture is needed for at least one supported CrackShot 
 
 The upstream guide documents Attachment, Damage, Explode, Held, Hit Block, Kill, Reload, Scope, Shoot, Skin, and Variables modules. It also confirms that CrackShotPlus extends CrackShot weapons and requires CrackShot.
 
-The distribution listing identifies a published CrackShotPlus version 1.108, but that listing is not an AFS runtime verification.
+The distribution listing displays CrackShotPlus version 1.108. This is a planning candidate based only on the listing, not an exact artifact verification, release-pinned schema, or AFS runtime compatibility result.
 
 ### Version evidence
 
-- Published listing version: **1.108** — Confirmed as a value shown by the public listing.
+- Published listing version: **1.108** — Planning candidate only; the value is taken from the public listing and is not a verified release target.
 - AFS-supported CrackShotPlus version range: **Unknown**.
 - Current Paper/Minecraft support: **Unknown**.
+- Dependency status: CrackShotPlus requires CrackShot; the exact paired release and dependency behavior remain **Unknown**.
+- Missing evidence: exact release provenance and an authorized, sanitized paired CrackShot/CrackShotPlus fixture.
+- No CrackShotPlus converter is implemented.
 
 ### Unknown or unverified
 
@@ -85,7 +88,7 @@ The distribution listing identifies a published CrackShotPlus version 1.108, but
 
 ### Fixture requirement
 
-Yes. A sanitized fixture should include a base CrackShot weapon plus CrackShotPlus attachments, scope or zoom, skin, reload, effects, and any custom-resource references that the user is authorized to share.
+Yes. A future fixture must be authorized and sanitized, and should include exact CrackShot and CrackShotPlus release provenance, a base CrackShot weapon, plus CrackShotPlus attachments, scope or zoom, skin, reload, effects, and any custom-resource references that the user is authorized to share.
 
 ## WeaponMechanics
 
