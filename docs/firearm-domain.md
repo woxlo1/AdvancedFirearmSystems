@@ -26,3 +26,26 @@ This model does not yet implement:
 - Migration from source plugins.
 
 Those concepts require separate design and acceptance criteria before implementation.
+
+## Configuration validation
+
+`FirearmDefinitionValidator` validates raw definition input before a
+`FirearmDefinition` is constructed. It returns an immutable
+`ConfigurationValidationResult` containing ordered
+`ConfigurationDiagnostic` values.
+
+Each diagnostic has:
+
+- `severity`: `ERROR` or `WARNING`.
+- `path`: a stable field path such as `id`.
+- `message`: an English, non-localized explanation.
+
+The current validator reports required and range/format errors for
+`id`, `fireRatePerSecond`, and `magazineCapacity`. Diagnostics are emitted
+in the stable field order `id`, `fireRatePerSecond`,
+`magazineCapacity`. A result is valid when it contains no `ERROR`
+diagnostics.
+
+This contract intentionally does not parse files, load or persist configuration,
+localize player-facing messages, migrate source-plugin settings, or integrate
+with Paper. Those concerns require separate designs and acceptance criteria.
