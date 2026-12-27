@@ -79,6 +79,96 @@ The documentation warns that one weapon should not be placed in multiple Fire_Mo
 
 This table is an initial inventory, not complete field coverage. Confirmed identifies a documented feature or relationship, not every accepted value, default, or version-specific interaction.
 
+## Field-level evidence catalog
+
+The following records keep WeaponMechanicsPlus evidence separate from the base WeaponMechanics catalog. The public pages reviewed here do not establish one exact WMP, WeaponMechanics, or MechanicsCore release pairing, so the source version scope remains **Unknown**. These are research records, not runtime compatibility or converter coverage.
+
+### `plugins/WeaponMechanics/attachments`
+
+- **Type and accepted values:** External configuration directory; the complete attachment schema is Unknown.
+- **Meaning:** Location where WMP attachment definitions are generated according to the public guide.
+- **Source reference:** [WeaponMechanicsPlus home](https://cjcrafter.gitbook.io/weaponmechanicsplus).
+- **Retrieval date:** 2026-12-27.
+- **Evidence status:** Confirmed.
+- **AFS equivalent:** None identified.
+- **Conversion status:** Requires user input.
+- **Validation:** A future fixture must provide the base WeaponMechanics configuration and the referenced attachment definitions together.
+- **Fixture status:** Missing.
+- **Limitations:** Folder layout and attachment schema may vary by dependency release.
+- **Behavioral gaps:** Attachment ownership, crafting, permissions, and held-item state are not represented by AFS.
+
+### `plugins/WeaponMechanics/placeholders`
+
+- **Type and accepted values:** External configuration directory; placeholder schema is Unknown.
+- **Meaning:** Location for WMP placeholder definitions according to the public guide.
+- **Source reference:** [WeaponMechanicsPlus home](https://cjcrafter.gitbook.io/weaponmechanicsplus).
+- **Retrieval date:** 2026-12-27.
+- **Evidence status:** Confirmed.
+- **AFS equivalent:** None identified.
+- **Conversion status:** Unsupported.
+- **Validation:** Do not interpret placeholder names as AFS localization keys without a separate contract.
+- **Fixture status:** Missing.
+- **Limitations:** Placeholder expansion and dependency behavior are version-specific and unverified.
+- **Behavioral gaps:** AFS placeholder and localization systems are not implemented.
+
+### `Firemode` in an individual weapon configuration
+
+- **Type and accepted values:** Weapon configuration section; exact field schema is documented separately and version scope remains Unknown.
+- **Meaning:** WMP firemode configuration is placed directly in a weapon config rather than in a separate WMP general config.
+- **Source reference:** [WeaponMechanicsPlus home](https://cjcrafter.gitbook.io/weaponmechanicsplus) and [WeaponMechanics weapon modules](https://cjcrafter.gitbook.io/weaponmechanics/weapon-modules).
+- **Retrieval date:** 2026-12-27.
+- **Evidence status:** Confirmed.
+- **AFS equivalent:** None identified.
+- **Conversion status:** Unknown.
+- **Validation:** A future parser must associate the section with the base weapon identity and dependency versions.
+- **Fixture status:** Missing.
+- **Limitations:** The section cannot be interpreted independently of WeaponMechanics configuration.
+- **Behavioral gaps:** AFS has no firemode graph or input/action contract.
+
+### `Fire_Mode.Order`
+
+- **Type and accepted values:** Ordered weapon-title relationship with optional identifiers or attachment requirements as documented; exact syntax is version-scoped Unknown.
+- **Meaning:** Sequence or circular relationship among weapon definitions used for firemode switching.
+- **Source reference:** [WeaponMechanicsPlus Fire_Mode documentation](https://github.com/WeaponMechanics/WeaponMechanicsPlusWiki/blob/master/firemode.md).
+- **Retrieval date:** 2026-12-27.
+- **Evidence status:** Confirmed for the documented relationship.
+- **AFS equivalent:** None identified.
+- **Conversion status:** Requires user input.
+- **Validation:** Require graph validation, referenced-weapon existence checks, and explicit handling of cycles before any conversion.
+- **Fixture status:** Missing.
+- **Limitations:** Documentation does not establish how every invalid graph is rejected or corrected.
+- **Behavioral gaps:** AFS has no multi-definition firemode graph, shared-ammo identifier, or attachment gate.
+
+### `Fire_Mode.Trigger`
+
+- **Type and accepted values:** Trigger configuration; exact accepted values and defaults are Unknown.
+- **Meaning:** Input used to switch to another firemode.
+- **Source reference:** [WeaponMechanicsPlus Fire_Mode documentation](https://github.com/WeaponMechanics/WeaponMechanicsPlusWiki/blob/master/firemode.md).
+- **Retrieval date:** 2026-12-27.
+- **Evidence status:** Confirmed for the documented concept.
+- **AFS equivalent:** None identified.
+- **Conversion status:** Unknown.
+- **Validation:** Needs version-specific accepted values and input precedence.
+- **Fixture status:** Missing.
+- **Limitations:** A trigger name cannot establish Paper event or player-state behavior.
+- **Behavioral gaps:** AFS input handling and firemode transitions are not implemented.
+
+### `Modifier.Damage_Modifier` and `Modifier.Reload_Modifier`
+
+- **Type and accepted values:** Modifier areas using documented integer/decimal operations such as `ADD`, `MULTIPLY`, and `SET`; exact target fields remain Unknown.
+- **Meaning:** Attachment-driven changes to damage or reload behavior.
+- **Source reference:** [WeaponMechanicsPlus Modifiers](https://cjcrafter.gitbook.io/weaponmechanicsplus/modifiers).
+- **Retrieval date:** 2026-12-27.
+- **Evidence status:** Confirmed for the documented operation vocabulary and modifier areas.
+- **AFS equivalent:** None identified.
+- **Conversion status:** Unknown.
+- **Validation:** Operation type, numeric domain, application order, and target field must be verified per release.
+- **Fixture status:** Missing.
+- **Limitations:** AFS has no attachment mutation, damage, or reload schema.
+- **Behavioral gaps:** Stacking, permissions, lifecycle, and runtime application order are not represented.
+
+These records do not change any platform or migration matrix into Supported claims. WMP evidence remains version-uncertain and fixture-missing.
+
 ## Version and platform notes
 
 The reviewed public commercial page lists recent WMP versions and platform updates, including a 2.3.2 firemode hotfix and a 1.21.11 support entry. These statements are time-sensitive product-page claims, not AFS support decisions.
