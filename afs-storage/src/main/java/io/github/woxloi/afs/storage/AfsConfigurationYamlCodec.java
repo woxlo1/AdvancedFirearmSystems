@@ -4,6 +4,8 @@ import io.github.woxloi.afs.core.AfsConfiguration;
 import io.github.woxloi.afs.core.AfsSchemaVersion;
 import io.github.woxloi.afs.core.FirearmDefinition;
 import io.github.woxloi.afs.core.FirearmId;
+import java.math.BigDecimal;
+import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -18,6 +20,7 @@ import org.yaml.snakeyaml.constructor.SafeConstructor;
  * Reads and writes the versioned AFS YAML configuration document.
  */
 public final class AfsConfigurationYamlCodec {
+    private static final BigInteger MAX_MAGAZINE_CAPACITY = BigInteger.valueOf(Integer.MAX_VALUE);
     private static final Set<String> ROOT_FIELDS = Set.of("schemaVersion", "firearms");
     private static final Set<String> FIREARM_FIELDS = Set.of(
             "id", "fireRatePerSecond", "magazineCapacity"
@@ -132,18 +135,36 @@ public final class AfsConfigurationYamlCodec {
         if (!(fireRate instanceof Number rate)) {
             throw invalid(path + ".fireRatePerSecond must be a number");
         }
-        if (!(magazineCapacity instanceof Number capacity)
-                || capacity.doubleValue() != Math.rint(capacity.doubleValue())) {
-            throw invalid(path + ".magazineCapacity must be an integer");
-        }
+        int capacity = readMagazineCapacity(magazineCapacity, path);
         try {
             return new FirearmDefinition(
                     new FirearmId(identifier),
                     rate.doubleValue(),
-                    capacity.intValue()
+                    capacity
             );
         } catch (RuntimeException exception) {
             throw invalid(path + " is invalid: " + exception.getMessage(), exception);
+        }
+    }
+
+    private static int readMagazineCapacity(Object value, String path) {
+        if (!(value instanceof Number number)) {
+            throw invalid(path + ".magazineCapacity must be a positive integer within the Java int range");
+        }
+
+        try {
+            BigInteger integer = new BigDecimal(number.toString()).toBigIntegerExact();
+            if (integer.signum() <= 0 || integer.compareTo(MAX_MAGAZINE_CAPACITY) > 0) {
+                throw invalid(
+                        path + ".magazineCapacity must be a positive integer within the Java int range"
+                );
+            }
+            return integer.intValueExact();
+        } catch (NumberFormatException | ArithmeticException exception) {
+            throw invalid(
+                    path + ".magazineCapacity must be a positive integer within the Java int range",
+                    exception
+            );
         }
     }
 
