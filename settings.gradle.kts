@@ -5,5 +5,6 @@ include(
     "afs-core",
     "afs-platform-paper",
     "afs-plugin",
-    "afs-migration-api"
+    "afs-migration-api",
+    "afs-storage"
 )

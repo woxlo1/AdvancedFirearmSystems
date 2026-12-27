@@ -1,0 +1,134 @@
+package io.github.woxloi.afs.storage;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+import io.github.woxloi.afs.core.AfsConfiguration;
+import io.github.woxloi.afs.core.AfsSchemaVersion;
+import io.github.woxloi.afs.core.FirearmDefinition;
+import io.github.woxloi.afs.core.FirearmId;
+import java.util.List;
+import org.junit.jupiter.api.Test;
+
+public final class AfsConfigurationYamlCodecTest {
+    private final AfsConfigurationYamlCodec codec = new AfsConfigurationYamlCodec();
+
+    @Test
+    void roundTripPreservesValuesAndOrder() {
+        AfsConfiguration source = new AfsConfiguration(
+                new AfsSchemaVersion("0.1"),
+                List.of(
+                        firearm("carbine", 10.0, 30),
+                        firearm("pistol", 3.5, 12)
+                )
+        );
+
+        String yaml = codec.write(source);
+
+        assertEquals(source, codec.read(yaml));
+        assertEquals("schemaVersion: '0.1'", yaml.lines().findFirst().orElseThrow());
+    }
+
+    @Test
+    void readsDocumentedMinimalShape() {
+        AfsConfiguration configuration = codec.read("""
+                schemaVersion: '0.1'
+                firearms:
+                  - id: carbine
+                    fireRatePerSecond: 10.0
+                    magazineCapacity: 30
+                """);
+
+        assertEquals("0.1", configuration.schemaVersion().value());
+        assertEquals(firearm("carbine", 10.0, 30), configuration.firearms().getFirst());
+    }
+
+    @Test
+    void distinguishesMalformedYaml() {
+        ConfigurationReadException exception = assertThrows(
+                ConfigurationReadException.class,
+                () -> codec.read("schemaVersion: [unterminated")
+        );
+
+        assertEquals(ConfigurationReadFailureKind.MALFORMED_YAML, exception.kind());
+    }
+
+    @Test
+    void distinguishesUnknownFields() {
+        ConfigurationReadException exception = assertThrows(
+                ConfigurationReadException.class,
+                () -> codec.read("""
+                        schemaVersion: '0.1'
+                        firearms: []
+                        unexpected: true
+                        """)
+        );
+
+        assertEquals(ConfigurationReadFailureKind.UNKNOWN_FIELD, exception.kind());
+        assertEquals("Unknown field: root.unexpected", exception.getMessage());
+    }
+
+    @Test
+    void rejectsMissingRequiredFields() {
+        ConfigurationReadException exception = assertThrows(
+                ConfigurationReadException.class,
+                () -> codec.read("schemaVersion: '0.1'\n")
+        );
+
+        assertEquals(ConfigurationReadFailureKind.INVALID_SCHEMA, exception.kind());
+        assertEquals("root.firearms is required", exception.getMessage());
+    }
+
+    @Test
+    void rejectsDuplicateIdsAndInvalidValues() {
+        ConfigurationReadException duplicate = assertThrows(
+                ConfigurationReadException.class,
+                () -> codec.read("""
+                        schemaVersion: '0.1'
+                        firearms:
+                          - id: carbine
+                            fireRatePerSecond: 10
+                            magazineCapacity: 30
+                          - id: carbine
+                            fireRatePerSecond: 8
+                            magazineCapacity: 20
+                        """)
+        );
+        assertEquals(ConfigurationReadFailureKind.INVALID_SCHEMA, duplicate.kind());
+        assertEquals(true, duplicate.getMessage().contains("Duplicate firearm identifier"));
+
+        ConfigurationReadException invalid = assertThrows(
+                ConfigurationReadException.class,
+                () -> codec.read("""
+                        schemaVersion: '0.1'
+                        firearms:
+                          - id: bad-id
+                            fireRatePerSecond: 0
+                            magazineCapacity: 30
+                        """)
+        );
+        assertEquals(ConfigurationReadFailureKind.INVALID_SCHEMA, invalid.kind());
+    }
+
+    @Test
+    void rejectsUnknownFirearmFields() {
+        ConfigurationReadException exception = assertThrows(
+                ConfigurationReadException.class,
+                () -> codec.read("""
+                        schemaVersion: '0.1'
+                        firearms:
+                          - id: carbine
+                            fireRatePerSecond: 10
+                            magazineCapacity: 30
+                            damage: 5
+                        """)
+        );
+
+        assertEquals(ConfigurationReadFailureKind.UNKNOWN_FIELD, exception.kind());
+        assertEquals("Unknown field: root.firearms[0].damage", exception.getMessage());
+    }
+
+    private static FirearmDefinition firearm(String id, double fireRate, int capacity) {
+        return new FirearmDefinition(new FirearmId(id), fireRate, capacity);
+    }
+}
