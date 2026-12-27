@@ -1,0 +1,27 @@
+# Migration API Contract
+
+The afs-migration-api module contains Paper-independent contracts shared by future source-plugin converters.
+
+## Implemented contracts
+
+- MigrationSource identifies a source plugin and explicit version scope.
+- MigrationEvidenceStatus records whether a source statement is Confirmed, Inferred, User-provided, Unknown, or Unsupported.
+- MigrationConversionStatus records Direct, Transformed, Approximate, Requires user input, Unsupported, or Unknown outcomes.
+- MigrationFixtureStatus records missing, synthetic, public, authorized user-provided, or rejected fixture state.
+- MigrationReportEntry records one ordered field-level evidence and conversion result.
+- MigrationReport records source metadata, converter version, AFS schema version, ordered entries, and required manual actions.
+
+The report preserves unknown and unsupported outcomes. It does not silently drop source fields. Entry and action lists are defensively copied and retain insertion order.
+
+## Deferred behavior
+
+This module does not:
+
+- Parse YAML or other source files.
+- Read or write files.
+- Implement any source-plugin converter.
+- Validate a complete AFS configuration schema.
+- Integrate with Paper, Bukkit, source-plugin runtimes, storage, or a CLI.
+- Include JARs, resource packs, models, sounds, or copied third-party content.
+
+Future converters must use the evidence and coverage rules in docs/migration/evidence-format.md. A report is not a compatibility declaration; runtime and fixture-backed verification remain separate concerns.

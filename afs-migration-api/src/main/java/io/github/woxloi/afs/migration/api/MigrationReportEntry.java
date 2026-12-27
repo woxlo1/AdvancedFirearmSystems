@@ -1,0 +1,60 @@
+package io.github.woxloi.afs.migration.api;
+
+import java.util.Objects;
+import java.util.Optional;
+
+/**
+ * Immutable field-level migration evidence and conversion result.
+ *
+ * @param sourcePath full source configuration path
+ * @param typeAndValues source type and accepted values, or Unknown
+ * @param meaning documented meaning, or Unknown
+ * @param evidenceStatus source evidence confidence
+ * @param conversionStatus conversion outcome
+ * @param afsPath optional AFS target path
+ * @param sourceReference URL or authorized fixture reference
+ * @param retrievalDate ISO-8601 date on which the source was reviewed
+ * @param validation source and output validation rule
+ * @param fixtureStatus fixture evidence state
+ * @param limitations version and mapping limitations
+ * @param behavioralGaps behavior not represented by this record
+ */
+public record MigrationReportEntry(
+        String sourcePath,
+        String typeAndValues,
+        String meaning,
+        MigrationEvidenceStatus evidenceStatus,
+        MigrationConversionStatus conversionStatus,
+        Optional<String> afsPath,
+        String sourceReference,
+        String retrievalDate,
+        String validation,
+        MigrationFixtureStatus fixtureStatus,
+        String limitations,
+        String behavioralGaps
+) {
+    public MigrationReportEntry {
+        requireText(sourcePath, "sourcePath");
+        requireText(typeAndValues, "typeAndValues");
+        requireText(meaning, "meaning");
+        Objects.requireNonNull(evidenceStatus, "evidenceStatus");
+        Objects.requireNonNull(conversionStatus, "conversionStatus");
+        afsPath = Objects.requireNonNull(afsPath, "afsPath").map(path -> {
+            requireText(path, "afsPath");
+            return path;
+        });
+        requireText(sourceReference, "sourceReference");
+        requireText(retrievalDate, "retrievalDate");
+        requireText(validation, "validation");
+        Objects.requireNonNull(fixtureStatus, "fixtureStatus");
+        requireText(limitations, "limitations");
+        requireText(behavioralGaps, "behavioralGaps");
+    }
+
+    private static void requireText(String value, String name) {
+        Objects.requireNonNull(value, name);
+        if (value.isBlank()) {
+            throw new IllegalArgumentException(name + " must not be blank");
+        }
+    }
+}

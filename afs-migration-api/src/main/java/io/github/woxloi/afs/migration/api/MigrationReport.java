@@ -1,0 +1,57 @@
+package io.github.woxloi.afs.migration.api;
+
+import java.util.List;
+import java.util.Objects;
+
+/**
+ * Immutable report produced by a migration operation.
+ *
+ * @param source source plugin and version scope
+ * @param converterVersion converter version that produced the report
+ * @param afsSchemaVersion AFS schema version targeted by the report
+ * @param entries ordered field-level evidence and conversion entries
+ * @param requiredManualActions actions that an administrator must perform
+ */
+public record MigrationReport(
+        MigrationSource source,
+        String converterVersion,
+        String afsSchemaVersion,
+        List<MigrationReportEntry> entries,
+        List<String> requiredManualActions
+) {
+    public MigrationReport {
+        Objects.requireNonNull(source, "source");
+        requireText(converterVersion, "converterVersion");
+        requireText(afsSchemaVersion, "afsSchemaVersion");
+        entries = List.copyOf(Objects.requireNonNull(entries, "entries"));
+        requiredManualActions = copyTextList(requiredManualActions, "requiredManualActions");
+    }
+
+    /**
+     * Returns whether every entry has a direct or transformed conversion and
+     * no manual action remains.
+     *
+     * @return true when the report has no unresolved conversion outcome
+     */
+    public boolean isFullyConverted() {
+        return requiredManualActions.isEmpty()
+                && entries.stream().allMatch(entry ->
+                entry.conversionStatus() == MigrationConversionStatus.DIRECT
+                        || entry.conversionStatus() == MigrationConversionStatus.TRANSFORMED
+        );
+    }
+
+    private static List<String> copyTextList(List<String> values, String name) {
+        Objects.requireNonNull(values, name);
+        List<String> copy = List.copyOf(values);
+        copy.forEach(value -> requireText(value, name + " entry"));
+        return copy;
+    }
+
+    private static void requireText(String value, String name) {
+        Objects.requireNonNull(value, name);
+        if (value.isBlank()) {
+            throw new IllegalArgumentException(name + " must not be blank");
+        }
+    }
+}

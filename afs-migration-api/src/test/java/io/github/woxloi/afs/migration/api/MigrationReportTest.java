@@ -1,0 +1,125 @@
+package io.github.woxloi.afs.migration.api;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+import org.junit.jupiter.api.Test;
+
+public final class MigrationReportTest {
+
+    @Test
+    void preservesOrderedEntriesAndMetadata() {
+        MigrationReportEntry first = entry(
+                "Info.Item_Type",
+                MigrationConversionStatus.DIRECT
+        );
+        MigrationReportEntry second = entry(
+                "Shoot.Projectile_Speed",
+                MigrationConversionStatus.TRANSFORMED
+        );
+
+        MigrationReport report = new MigrationReport(
+                new MigrationSource("WeaponMechanics", "4.x"),
+                "0.1.0-alpha.1",
+                "0.1",
+                List.of(first, second),
+                List.of()
+        );
+
+        assertEquals("WeaponMechanics", report.source().pluginId());
+        assertEquals(List.of(first, second), report.entries());
+        assertTrue(report.isFullyConverted());
+    }
+
+    @Test
+    void reportsManualActionsAsNotFullyConverted() {
+        MigrationReport report = new MigrationReport(
+                new MigrationSource("CrackShot", "Unknown"),
+                "0.1.0-alpha.1",
+                "0.1",
+                List.of(entry("Ammo", MigrationConversionStatus.REQUIRES_USER_INPUT)),
+                List.of("Choose an AFS ammunition definition")
+        );
+
+        assertFalse(report.isFullyConverted());
+        assertEquals(1, report.requiredManualActions().size());
+    }
+
+    @Test
+    void copiesReportCollections() {
+        List<MigrationReportEntry> entries = new ArrayList<>();
+        entries.add(entry("Info.Item_Type", MigrationConversionStatus.DIRECT));
+        List<String> actions = new ArrayList<>();
+        actions.add("Review output");
+
+        MigrationReport report = new MigrationReport(
+                new MigrationSource("CrackShot", "0.98"),
+                "0.1.0-alpha.1",
+                "0.1",
+                entries,
+                actions
+        );
+
+        entries.clear();
+        actions.clear();
+
+        assertEquals(1, report.entries().size());
+        assertEquals(1, report.requiredManualActions().size());
+        assertThrows(
+                UnsupportedOperationException.class,
+                () -> report.entries().add(
+                        entry("Other", MigrationConversionStatus.UNKNOWN)
+                )
+        );
+    }
+
+    @Test
+    void rejectsBlankSourceMetadata() {
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> new MigrationSource(" ", "1.0")
+        );
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> new MigrationReport(
+                        new MigrationSource("CrackShot", "1.0"),
+                        "",
+                        "0.1",
+                        List.of(),
+                        List.of()
+                )
+        );
+    }
+
+    @Test
+    void exposesDeclaredStatusValues() {
+        assertEquals(5, MigrationEvidenceStatus.values().length);
+        assertEquals(6, MigrationConversionStatus.values().length);
+        assertEquals(5, MigrationFixtureStatus.values().length);
+    }
+
+    private static MigrationReportEntry entry(
+            String sourcePath,
+            MigrationConversionStatus conversionStatus
+    ) {
+        return new MigrationReportEntry(
+                sourcePath,
+                "String",
+                "Documented source value",
+                MigrationEvidenceStatus.CONFIRMED,
+                conversionStatus,
+                Optional.of("firearm.id"),
+                "https://example.invalid/source",
+                "2026-12-27",
+                "Validate against the source schema",
+                MigrationFixtureStatus.MISSING,
+                "Version-specific behavior may differ",
+                "Advanced behavior is not represented"
+        );
+    }
+}
