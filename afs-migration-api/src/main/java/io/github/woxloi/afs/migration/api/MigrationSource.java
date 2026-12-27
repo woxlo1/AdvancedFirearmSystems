@@ -17,6 +17,16 @@ public record MigrationSource(
         requireText(versionScope, "versionScope");
     }
 
+    /**
+     * Returns whether the source version scope is explicit rather than the
+     * research-only Unknown sentinel.
+     *
+     * @return true when the version scope can identify a concrete version or range
+     */
+    public boolean hasExplicitVersionScope() {
+        return !"unknown".equalsIgnoreCase(versionScope.trim());
+    }
+
     private static void requireText(String value, String name) {
         Objects.requireNonNull(value, name);
         if (value.isBlank()) {
