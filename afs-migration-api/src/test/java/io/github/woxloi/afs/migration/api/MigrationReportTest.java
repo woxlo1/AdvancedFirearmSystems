@@ -158,6 +158,19 @@ public final class MigrationReportTest {
         );
     }
 
+    @Test
+    void doesNotTreatEmptyReportAsFullyConverted() {
+        MigrationReport report = new MigrationReport(
+                new MigrationSource("CrackShot", "Unknown"),
+                "0.1.0-alpha.1",
+                "0.1",
+                List.of(),
+                List.of()
+        );
+
+        assertFalse(report.isFullyConverted());
+    }
+
     private static MigrationReportEntry entry(
             String sourcePath,
             MigrationConversionStatus conversionStatus

@@ -34,7 +34,8 @@ public record MigrationReport(
      * @return true when the report has no unresolved conversion outcome
      */
     public boolean isFullyConverted() {
-        return requiredManualActions.isEmpty()
+        return !entries.isEmpty()
+                && requiredManualActions.isEmpty()
                 && entries.stream().allMatch(entry ->
                 entry.conversionStatus() == MigrationConversionStatus.DIRECT
                         || entry.conversionStatus() == MigrationConversionStatus.TRANSFORMED
