@@ -1,0 +1,82 @@
+# Build and CI Foundation
+
+Research snapshot: 2026-12-27.
+
+## Build method
+
+AFS uses Gradle with the Kotlin DSL.
+
+This choice follows the Paper project setup documentation, which describes Gradle Kotlin DSL as the primary project setup: https://docs.papermc.io/paper/dev/project-setup/
+
+The build uses the Paper Maven repository and a compile-only Paper API dependency.
+
+The Gradle version is pinned in gradle.properties and in both GitHub Actions workflows. The current value is 8.14.3.
+
+## Central version source
+
+The authoritative project version is projectVersion in gradle.properties.
+
+The build derives all of the following from that value:
+
+- Gradle project version.
+- Distribution JAR version and filename.
+- Implementation-Version manifest entry.
+- plugin.yml version.
+- Release tag validation.
+
+The verifyVersionConsistency task fails if the archive name or embedded plugin descriptor does not match the authoritative version.
+
+## Platform candidates
+
+The current build candidate is intentionally not a support declaration:
+
+| Candidate | Java | Minecraft/Paper | Status | Evidence |
+|---|---:|---|---|---|
+| Build candidate | 21 | Paper API 1.21.11-R0.1-SNAPSHOT | Untested; not Supported | Paper documentation lists Java 21 for Paper 1.20 through 1.21.11 and documents the pre-26.1 API version format |
+
+Paper's server requirements page states that Paper 1.20 through 1.21.11 use Java 21, while Paper 26.1 and newer use Java 25: https://docs.papermc.io/paper/getting-started/
+
+The project setup guide documents 1.21.11-R0.1-SNAPSHOT as the pre-26.1 API version format and shows newer 26.3.build.* coordinates: https://docs.papermc.io/paper/dev/project-setup/
+
+AFS has not yet performed a Paper server test or a compatibility review across multiple API versions. No candidate in this document is labeled Supported or Compatible.
+
+Future platform decisions must record:
+
+- Exact Java, Minecraft, and Paper versions.
+- The source of the requirement.
+- Build verification result.
+- CI matrix coverage.
+- Paper server test result.
+- Known API limitations.
+
+## Pull request CI
+
+.github/workflows/build.yml runs on pull requests and selected pushes. It:
+
+1. Checks out the repository.
+2. Provisions Temurin Java 21.
+3. Provisions Gradle 8.14.3.
+4. Verifies version consistency.
+5. Builds the distribution.
+6. Runs the test task.
+7. Reports whether test source files are present.
+
+The matrix currently contains one build candidate only. This is a build validation matrix, not a Supported compatibility matrix.
+
+## Release build workflow
+
+.github/workflows/release-build.yml runs for tags matching v*. It:
+
+1. Reads the project version from Gradle.
+2. Verifies that the tag equals v<projectVersion>.
+3. Builds the distribution.
+4. Uploads the JAR as a workflow artifact.
+
+The workflow does not create, publish, or modify a GitHub Release. Release creation remains a deliberate maintainer action.
+
+## Current verification limits
+
+- No Paper server runtime test is included.
+- No multi-version API matrix is claimed.
+- No release tag or GitHub Release has been created.
+- No unit test sources are implemented yet; the CI workflow still executes the Gradle test task and reports this state.

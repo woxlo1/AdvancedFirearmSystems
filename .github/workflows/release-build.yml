@@ -1,0 +1,54 @@
+name: Release build
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  release-build:
+    name: Build release artifact
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v6
+
+      - name: Set up Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: "8.14.3"
+          cache-provider: basic
+
+      - name: Read project version
+        id: project-version
+        shell: bash
+        run: |
+          version="$(gradle -q properties | awk -F': ' '$1 == "version" { print $2; exit }')"
+          test -n "$version"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Check tag matches project version
+        shell: bash
+        env:
+          PROJECT_VERSION: ${{ steps.project-version.outputs.version }}
+        run: test "$GITHUB_REF_NAME" = "v$PROJECT_VERSION"
+
+      - name: Build distribution
+        run: gradle clean build --no-daemon
+
+      - name: Upload distribution artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: advanced-firearm-systems-${{ steps.project-version.outputs.version }}
+          path: build/libs/*.jar
+          if-no-files-found: error
