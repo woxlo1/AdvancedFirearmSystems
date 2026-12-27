@@ -27,7 +27,7 @@ This model does not yet implement:
 
 Those concepts require separate design and acceptance criteria before implementation.
 
-## Configuration validation
+## Configuration validation and diagnostics
 
 `FirearmDefinitionValidator` validates raw definition input before a
 `FirearmDefinition` is constructed. It returns an immutable
