@@ -172,6 +172,8 @@ public final class MigrationReportTest {
         assertFalse(report.isFullyConverted());
         assertEquals(MigrationConversionStatus.values().length, report.conversionStatusCounts().size());
         assertTrue(report.conversionStatusCounts().values().stream().allMatch(count -> count == 0));
+        assertEquals(MigrationEvidenceStatus.values().length, report.evidenceStatusCounts().size());
+        assertTrue(report.evidenceStatusCounts().values().stream().allMatch(count -> count == 0));
     }
 
     @Test
@@ -202,6 +204,64 @@ public final class MigrationReportTest {
         assertThrows(
                 UnsupportedOperationException.class,
                 () -> counts.put(MigrationConversionStatus.DIRECT, 10)
+        );
+    }
+
+    @Test
+    void countsEveryEvidenceStatusAndReturnsImmutableMap() {
+        MigrationReport report = new MigrationReport(
+                new MigrationSource("CrackShot", "Unknown"),
+                "0.1.0-alpha.1",
+                "0.1",
+                List.of(
+                        entry(
+                                "Weapon.Item",
+                                MigrationEvidenceStatus.CONFIRMED,
+                                MigrationConversionStatus.DIRECT,
+                                Optional.of("firearm.id")
+                        ),
+                        entry(
+                                "Weapon.Shoot",
+                                MigrationEvidenceStatus.INFERRED,
+                                MigrationConversionStatus.TRANSFORMED,
+                                Optional.of("firearm.shoot")
+                        ),
+                        entry(
+                                "Weapon.Effect",
+                                MigrationEvidenceStatus.UNKNOWN,
+                                MigrationConversionStatus.UNKNOWN,
+                                Optional.empty()
+                        ),
+                        entry(
+                                "Weapon.Region",
+                                MigrationEvidenceStatus.UNSUPPORTED,
+                                MigrationConversionStatus.UNSUPPORTED,
+                                Optional.empty()
+                        ),
+                        entry(
+                                "Weapon.User",
+                                MigrationEvidenceStatus.USER_PROVIDED,
+                                MigrationConversionStatus.REQUIRES_USER_INPUT,
+                                Optional.empty()
+                        )
+                ),
+                List.of()
+        );
+
+        Map<MigrationEvidenceStatus, Integer> counts = report.evidenceStatusCounts();
+
+        assertEquals(1, counts.get(MigrationEvidenceStatus.CONFIRMED));
+        assertEquals(1, counts.get(MigrationEvidenceStatus.INFERRED));
+        assertEquals(1, counts.get(MigrationEvidenceStatus.UNKNOWN));
+        assertEquals(1, counts.get(MigrationEvidenceStatus.UNSUPPORTED));
+        assertEquals(1, counts.get(MigrationEvidenceStatus.USER_PROVIDED));
+        assertEquals(
+                report.entries().size(),
+                counts.values().stream().mapToInt(Integer::intValue).sum()
+        );
+        assertThrows(
+                UnsupportedOperationException.class,
+                () -> counts.put(MigrationEvidenceStatus.CONFIRMED, 10)
         );
     }
 
