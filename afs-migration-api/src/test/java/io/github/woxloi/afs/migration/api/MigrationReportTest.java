@@ -135,6 +135,58 @@ public final class MigrationReportTest {
     }
 
     @Test
+    void doesNotTreatUnresolvedConversionStatusesAsFullyConverted() {
+        MigrationReport approximate = new MigrationReport(
+                new MigrationSource("CrackShot", "0.98"),
+                "0.1.0-alpha.1",
+                "0.1",
+                List.of(entry("Weapon.Approximate", MigrationConversionStatus.APPROXIMATE)),
+                List.of()
+        );
+        MigrationReport unknown = new MigrationReport(
+                new MigrationSource("CrackShot", "0.98"),
+                "0.1.0-alpha.1",
+                "0.1",
+                List.of(entry(
+                        "Weapon.UnknownStatus",
+                        MigrationEvidenceStatus.UNKNOWN,
+                        MigrationConversionStatus.UNKNOWN,
+                        Optional.empty()
+                )),
+                List.of()
+        );
+        MigrationReport unsupported = new MigrationReport(
+                new MigrationSource("CrackShot", "0.98"),
+                "0.1.0-alpha.1",
+                "0.1",
+                List.of(entry(
+                        "Weapon.UnsupportedStatus",
+                        MigrationEvidenceStatus.UNSUPPORTED,
+                        MigrationConversionStatus.UNSUPPORTED,
+                        Optional.empty()
+                )),
+                List.of()
+        );
+        MigrationReport userInput = new MigrationReport(
+                new MigrationSource("CrackShot", "0.98"),
+                "0.1.0-alpha.1",
+                "0.1",
+                List.of(entry(
+                        "Weapon.UserInputStatus",
+                        MigrationEvidenceStatus.CONFIRMED,
+                        MigrationConversionStatus.REQUIRES_USER_INPUT,
+                        Optional.empty()
+                )),
+                List.of("Choose an AFS mapping")
+        );
+
+        assertFalse(approximate.isFullyConverted());
+        assertFalse(unknown.isFullyConverted());
+        assertFalse(unsupported.isFullyConverted());
+        assertFalse(userInput.isFullyConverted());
+    }
+
+    @Test
     void rejectsUserInputWithoutManualActions() {
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
