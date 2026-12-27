@@ -238,9 +238,7 @@ The following field-level records complete the canonical evidence metadata for o
 | field | `Rocket.Item_Ammo.Bullet_Item.Name` | v4.3.1 | [ammos/Default_Ammos.yml](https://github.com/WeaponMechanics/WeaponMechanics/blob/f9d2c4296e6b8d252ca00657861a7784dbd538f7/weaponmechanics-core/src/main/resources/WeaponMechanics/ammos/Default_Ammos.yml) | 2026-12-27 | Confirmed for field-name presence only | Unknown | Unknown | None identified | Unknown | Source key path presence only; values not verified | missing | Official upstream default example; full schema not established | Unknown; runtime behavior not evaluated |
 | field | `Rocket.Item_Ammo.Bullet_Item.Lore` | v4.3.1 | [ammos/Default_Ammos.yml](https://github.com/WeaponMechanics/WeaponMechanics/blob/f9d2c4296e6b8d252ca00657861a7784dbd538f7/weaponmechanics-core/src/main/resources/WeaponMechanics/ammos/Default_Ammos.yml) | 2026-12-27 | Confirmed for field-name presence only | Unknown | Unknown | None identified | Unknown | Source key path presence only; values not verified | missing | Official upstream default example; full schema not established | Unknown; runtime behavior not evaluated |
 
-These canonical records do not change the broader unpinned field catalog's Unknown version scope, the migration matrix's Unknown/Not established/Not started states, or the absence of runtime compatibility evidence. No source file contents, JARs, or private fixtures are copied into this repository.
-
-These records have version scope **v4.3.1** because the source references are commit-pinned. The broader unpinned field catalog remains version scope **Unknown**. No source file contents, JARs, or private fixtures are copied into this repository.
+These canonical records have version scope **v4.3.1** because the source references are commit-pinned. They do not change the broader unpinned field catalog's Unknown version scope, the migration matrix's Unknown/Not established/Not started states, or the absence of runtime compatibility evidence. No source file contents, JARs, or private fixtures are copied into this repository.
 
 ## Version and platform notes
 
