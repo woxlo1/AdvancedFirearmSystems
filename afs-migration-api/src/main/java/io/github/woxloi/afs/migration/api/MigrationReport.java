@@ -63,6 +63,24 @@ public record MigrationReport(
         return Collections.unmodifiableMap(counts);
     }
 
+    /**
+     * Counts report entries by evidence status, including statuses with zero entries.
+     *
+     * @return immutable counts in enum declaration order
+     */
+    public Map<MigrationEvidenceStatus, Integer> evidenceStatusCounts() {
+        EnumMap<MigrationEvidenceStatus, Integer> counts =
+                new EnumMap<>(MigrationEvidenceStatus.class);
+        for (MigrationEvidenceStatus status : MigrationEvidenceStatus.values()) {
+            counts.put(status, 0);
+        }
+        for (MigrationReportEntry entry : entries) {
+            MigrationEvidenceStatus status = entry.evidenceStatus();
+            counts.put(status, counts.get(status) + 1);
+        }
+        return Collections.unmodifiableMap(counts);
+    }
+
     private static List<String> copyTextList(List<String> values, String name) {
         Objects.requireNonNull(values, name);
         List<String> copy = List.copyOf(values);
