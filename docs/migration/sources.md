@@ -107,10 +107,11 @@ The public developer documentation includes a Maven dependency example using ver
 - Upstream release candidate: **4.3.1** — Confirmed by the [upstream v4.3.1 release](https://github.com/WeaponMechanics/WeaponMechanics/releases/tag/v4.3.1).
 - Tagged build metadata records declared dependency versions in the [v4.3.1 version catalog](https://github.com/WeaponMechanics/WeaponMechanics/blob/v4.3.1/gradle/libs.versions.toml) and [WeaponMechanics build configuration](https://github.com/WeaponMechanics/WeaponMechanics/blob/v4.3.1/weaponmechanics-build/build.gradle.kts). This is dependency evidence only.
 - The v4.3.1 field-presence inventory is pinned to commit [f9d2c42](https://github.com/WeaponMechanics/WeaponMechanics/commit/f9d2c4296e6b8d252ca00657861a7784dbd538f7), with bounded records for [AK_47.yml](https://github.com/WeaponMechanics/WeaponMechanics/blob/f9d2c4296e6b8d252ca00657861a7784dbd538f7/weaponmechanics-core/src/main/resources/WeaponMechanics/weapons/assault_rifles/AK_47.yml), [Default_Projectiles.yml](https://github.com/WeaponMechanics/WeaponMechanics/blob/f9d2c4296e6b8d252ca00657861a7784dbd538f7/weaponmechanics-core/src/main/resources/WeaponMechanics/projectiles/Default_Projectiles.yml), and [Default_Ammos.yml](https://github.com/WeaponMechanics/WeaponMechanics/blob/f9d2c4296e6b8d252ca00657861a7784dbd538f7/weaponmechanics-core/src/main/resources/WeaponMechanics/ammos/Default_Ammos.yml).
-- Those field-presence records have version scope **v4.3.1** because their source URLs are commit-pinned. Their conversion status remains **Unknown**, and the broader field catalog remains version scope **Unknown** until each record has complete version-specific evidence or an authorized fixture.
+- Those 35 field-presence records have version scope **v4.3.1** because their source URLs are commit-pinned. Their conversion status remains **Unknown**, and the broader unpinned field catalog remains version scope **Unknown** until each record has complete version-specific evidence or an authorized fixture.
 - AFS-supported WeaponMechanics version range: **Unknown**.
 - Java, Minecraft, and Paper support for the target migration version: **Unknown**.
-- Existing field-level records remain version scope **Unknown** until the reviewed schema is explicitly pinned to v4.3.1 or a fixture supplies that scope.
+- The v4.3.1 field-presence records do not establish Supported or Compatible status; conversion semantics, runtime behavior, complete schema coverage, and fixture-backed results remain **Unknown**.
+- The unpinned documentation field catalog remains version scope **Unknown**; the 35 commit-pinned field-presence records are scoped to **v4.3.1** only for evidence identity.
 
 ### Unknown or unverified
 
