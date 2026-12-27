@@ -40,7 +40,7 @@ Use one record per source plugin, version scope, and field key path. A module-le
 | Field | Required value |
 | --- | --- |
 | Source plugin | Exact source-plugin name. |
-| Source version scope | Exact version, explicit version range, or Unknown; do not silently merge versions. |
+| Source version scope | Exact version, explicit version range, or `Unknown`; non-version placeholders such as `latest`, `current`, `TBD`, `pending`, and `N/A` are not valid scopes; do not silently merge versions. |
 | Granularity | field or module. |
 | Key path | Full source configuration path, including the weapon/module path where known. |
 | Type and accepted values | Confirmed type and accepted values, or Unknown. |
