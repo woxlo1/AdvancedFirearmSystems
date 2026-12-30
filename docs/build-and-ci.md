@@ -32,13 +32,14 @@ The current build candidate is intentionally not a support declaration:
 
 | Candidate | Java | Minecraft/Paper | Status | Evidence |
 |---|---:|---|---|---|
-| Build candidate | 21 | Paper API 1.21.11-R0.1-SNAPSHOT; runtime Paper 1.21.11 | Runtime smoke-tested per CI run; not Supported | Paper documentation lists Java 21 for Paper 1.20 through 1.21.11 and documents the pre-26.1 API version format |
+| Build candidate | 21 | Paper API 1.21.11-R0.1-SNAPSHOT | Build candidate; not Supported | Paper documentation lists Java 21 for Paper 1.20 through 1.21.11 and documents the pre-26.1 API version format |
+| Runtime smoke matrix | 21 | Paper 1.21.10 and 1.21.11 | Startup smoke matrix; not Supported | Each version resolves its own stable server build and records the result in CI logs |
 
 Paper's server requirements page states that Paper 1.20 through 1.21.11 use Java 21, while Paper 26.1 and newer use Java 25: https://docs.papermc.io/paper/getting-started/
 
 The project setup guide documents 1.21.11-R0.1-SNAPSHOT as the pre-26.1 API version format and shows newer 26.3.build.* coordinates: https://docs.papermc.io/paper/dev/project-setup/
 
-AFS has performed one Paper startup smoke test for the 1.21.11 build candidate, but has not completed a compatibility review across multiple API versions. No candidate in this document is labeled Supported or Compatible.
+AFS has a Paper startup smoke matrix for 1.21.10 and 1.21.11, but has not completed a compatibility review or gameplay test across those API versions. No candidate in this document is labeled Supported or Compatible.
 
 Future platform decisions must record:
 
@@ -65,7 +66,7 @@ The matrix currently contains one build candidate only. This is a build validati
 
 ## Paper runtime smoke test
 
-.github/workflows/paper-runtime-smoke.yml runs on pull requests, main pushes, and manual dispatch for the fixed Java 21 / Paper 1.21.11 build candidate. It resolves the latest stable Paper server build from the official Downloads Service, verifies its published SHA-256, builds the AFS distribution, starts a temporary headless server, and checks that AFS enables and initializes the Paper platform adapter.
+.github/workflows/paper-runtime-smoke.yml runs the Java 21 matrix on pull requests, main pushes, and manual dispatch. Each entry covers Paper 1.21.10 or 1.21.11, resolves its latest stable Paper server build from the official Downloads Service, logs the resolved build identifier and URL, verifies its published SHA-256, builds the AFS distribution, starts a temporary headless server, and checks that AFS enables and initializes the Paper platform adapter.
 
 A successful run verifies plugin startup and adapter initialization for the exact Paper build resolved by that run. It does not establish a Supported compatibility status, test gameplay, or cover another Java/Minecraft/Paper combination.
 
@@ -83,8 +84,8 @@ The workflow refuses to replace an existing release for the same tag. This Issue
 
 ## Current verification limits
 
-- The Paper runtime smoke workflow verifies startup and adapter initialization for the Java 21 / Paper 1.21.11 build candidate; it is not a full compatibility or gameplay test.
-- No multi-version API matrix is claimed.
+- The Paper runtime smoke workflow verifies startup and adapter initialization for Java 21 on Paper 1.21.10 and 1.21.11; it is not a full compatibility or gameplay test.
+- The two-version matrix is runtime smoke evidence only and does not establish a Supported API matrix.
 - No release tag or GitHub Release has been created.
 - Unit tests are implemented for the Paper-independent domain, migration API and inventories, configuration model and YAML codec, startup loading, reload coordination/application, command permissions/outcomes, and localized messages.
 - The CI workflow executes the Gradle test task and reports the test-source state; it does not replace or disable test execution.
