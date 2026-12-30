@@ -7,27 +7,50 @@ import io.github.woxloi.afs.core.AfsSchemaVersion;
 import io.github.woxloi.afs.core.FirearmDefinition;
 import io.github.woxloi.afs.core.FirearmId;
 import java.util.List;
+import java.util.Locale;
 import org.junit.jupiter.api.Test;
 
 public final class AfsStatusMessagesTest {
     @Test
-    void formatsUsageMessage() {
-        assertEquals("Usage: /afs status", AfsStatusMessages.usage());
+    void formatsEnglishMessages() {
+        AfsStatusMessages messages = new AfsStatusMessages(Locale.ENGLISH);
+
+        assertEquals("Usage: /afs status", messages.usage());
+        assertEquals(
+                "AFS configuration loaded: schema 0.1, firearms: 2.",
+                messages.status(configuration())
+        );
     }
 
     @Test
-    void formatsSchemaAndFirearmCount() {
-        AfsConfiguration configuration = new AfsConfiguration(
+    void formatsJapaneseMessages() {
+        AfsStatusMessages messages = new AfsStatusMessages(Locale.JAPANESE);
+
+        assertEquals("使用方法: /afs status", messages.usage());
+        assertEquals(
+                "AFS設定を読み込みました: スキーマ 0.1、銃器数: 2。",
+                messages.status(configuration())
+        );
+    }
+
+    @Test
+    void fallsBackToEnglishForUnsupportedLocale() {
+        AfsStatusMessages messages = new AfsStatusMessages(Locale.GERMAN);
+
+        assertEquals("Usage: /afs status", messages.usage());
+        assertEquals(
+                "AFS configuration loaded: schema 0.1, firearms: 2.",
+                messages.status(configuration())
+        );
+    }
+
+    private static AfsConfiguration configuration() {
+        return new AfsConfiguration(
                 new AfsSchemaVersion("0.1"),
                 List.of(
                         new FirearmDefinition(new FirearmId("carbine"), 10.0, 30),
                         new FirearmDefinition(new FirearmId("pistol"), 3.5, 12)
                 )
-        );
-
-        assertEquals(
-                "AFS configuration loaded: schema 0.1, firearms: 2.",
-                AfsStatusMessages.status(configuration)
         );
     }
 }
