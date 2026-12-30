@@ -6,7 +6,7 @@ on:
       - "v*"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   release-build:
@@ -52,3 +52,19 @@ jobs:
           name: advanced-firearm-systems-${{ steps.project-version.outputs.version }}
           path: build/libs/*.jar
           if-no-files-found: error
+
+      - name: Publish GitHub Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROJECT_VERSION: ${{ steps.project-version.outputs.version }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "A GitHub Release already exists for $GITHUB_REF_NAME; refusing to replace it." >&2
+            exit 1
+          fi
+          gh release create "$GITHUB_REF_NAME" build/libs/*.jar \
+            --repo "$GITHUB_REPOSITORY" \
+            --verify-tag \
+            --title "AdvancedFirearmSystems $PROJECT_VERSION" \
+            --generate-notes
