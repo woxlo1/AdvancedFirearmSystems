@@ -9,7 +9,7 @@ The repository now contains the project foundation and Paper-independent contrac
 ### Implemented
 
 - Gradle Kotlin DSL build with centralized project version, Java toolchain, and plugin artifact consistency checks.
-- Pull-request CI and a tag-triggered release-build workflow; the release workflow builds and uploads an artifact but does not create a GitHub Release.
+- Pull-request CI and a tag-triggered release workflow; validated tags build, upload, and publish the distribution JAR as a GitHub Release.
 - Initial multi-module architecture and Paper dependency boundary.
 - Paper-independent firearm domain and immutable configuration model.
 - Paper-independent migration evidence and report contracts.
@@ -68,7 +68,7 @@ A field is not treated as directly convertible merely because its name resembles
 - Unit tests exist for the Paper-independent domain, migration API, configuration model, and YAML codec.
 - No Paper server runtime test has been run.
 - No multi-version Paper matrix or source-plugin converter test is claimed.
-- No GitHub Release has been created.
+- No GitHub Release has been created by this project yet.
 
 Unverified platform versions, source-plugin behavior, and server results remain explicitly marked Unknown or Untested.
 
