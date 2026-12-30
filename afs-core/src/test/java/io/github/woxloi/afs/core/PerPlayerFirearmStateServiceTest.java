@@ -153,6 +153,51 @@ public final class PerPlayerFirearmStateServiceTest {
     }
 
     @Test
+    void configurationReplacementDiscardsAllTrackedState() {
+        PerPlayerFirearmStateService service =
+                new PerPlayerFirearmStateService(configuration());
+        service.stateForPlayer(FIRST_PLAYER);
+        service.stateForPlayer(SECOND_PLAYER);
+        service.fire(FIRST_PLAYER, new FirearmId("carbine"), 0);
+
+        int discarded = service.replaceConfiguration(replacementConfiguration());
+
+        assertEquals(2, discarded);
+        assertTrue(service.snapshot().isEmpty());
+        assertTrue(service.existingStateForPlayer(FIRST_PLAYER).isEmpty());
+        assertTrue(service.existingStateForPlayer(SECOND_PLAYER).isEmpty());
+
+        FirearmStateService replacement = service.stateForPlayer(FIRST_PLAYER);
+        assertEquals(
+                5,
+                replacement.snapshot().get(new FirearmId("pistol")).ammunition()
+        );
+        assertTrue(replacement.snapshot().get(new FirearmId("carbine")) == null);
+    }
+
+    @Test
+    void emptyReplacementLeavesNoPlayerStateAndAllowsEmptyInitialization() {
+        PerPlayerFirearmStateService service =
+                new PerPlayerFirearmStateService(configuration());
+        service.stateForPlayer(FIRST_PLAYER);
+
+        assertEquals(1, service.replaceConfiguration(emptyConfiguration()));
+        assertTrue(service.snapshot().isEmpty());
+        assertTrue(service.stateForPlayer(FIRST_PLAYER).snapshot().isEmpty());
+    }
+
+    @Test
+    void repeatedReplacementIsDeterministic() {
+        PerPlayerFirearmStateService service =
+                new PerPlayerFirearmStateService(configuration());
+
+        assertEquals(0, service.replaceConfiguration(configuration()));
+        service.stateForPlayer(FIRST_PLAYER);
+        assertEquals(1, service.replaceConfiguration(configuration()));
+        assertEquals(0, service.replaceConfiguration(configuration()));
+    }
+
+    @Test
     void snapshotsAreDefensive() {
         PerPlayerFirearmStateService service =
                 new PerPlayerFirearmStateService(configuration());
@@ -178,6 +223,17 @@ public final class PerPlayerFirearmStateServiceTest {
                 IllegalArgumentException.class,
                 () -> service.fire(FIRST_PLAYER, new FirearmId("carbine"), -1)
         );
+    }
+
+    private static AfsConfiguration replacementConfiguration() {
+        return new AfsConfiguration(
+                new AfsSchemaVersion("0.1"),
+                List.of(new FirearmDefinition(new FirearmId("pistol"), 5.0, 5))
+        );
+    }
+
+    private static AfsConfiguration emptyConfiguration() {
+        return new AfsConfiguration(new AfsSchemaVersion("0.1"), List.of());
     }
 
     private static AfsConfiguration configuration() {
