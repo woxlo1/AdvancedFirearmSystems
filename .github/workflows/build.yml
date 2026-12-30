@@ -56,3 +56,9 @@ jobs:
             echo "No test sources are implemented yet."
           fi
 
+
+  paper-runtime:
+    name: Paper runtime smoke matrix
+    uses: ./.github/workflows/paper-runtime-smoke.yml
+    permissions:
+      contents: read
