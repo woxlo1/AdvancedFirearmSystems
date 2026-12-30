@@ -14,6 +14,7 @@ The repository now contains the project foundation and Paper-independent contrac
 - Paper-independent firearm domain and immutable configuration model.
 - Paper-independent firearm firing, ammunition, cooldown, and reload state transitions driven by caller-provided timestamps; no Paper event or player integration is attached.
 - Paper-independent per-player UUID state ownership with explicit lifecycle removal, configuration-replacement reset, and defensive snapshots; it is in-memory only and does not use Paper Player objects or persistence.
+- Paper-side item identity uses the plugin-owned PersistentDataContainer firearm_id key, and an optional bridge delegates tagged item actions to core; no listener or visible gameplay effect is attached.
 - Paper-independent migration evidence and report contracts.
 - Paper-independent YAML configuration serialization with explicit malformed-input, unknown-field, and invalid-schema diagnostics.
 - An explicit Paper-independent schema migration registry that executes only registered exact-version transformations; no historical migration is registered yet.
