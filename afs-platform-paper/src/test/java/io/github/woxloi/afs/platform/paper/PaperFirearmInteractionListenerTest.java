@@ -145,13 +145,15 @@ public final class PaperFirearmInteractionListenerTest {
     }
 
     private static PlayerInteractEvent event(Action action, boolean sneaking) {
-        return new PlayerInteractEvent(
+        PlayerInteractEvent event = new PlayerInteractEvent(
                 player(sneaking),
                 action,
                 null,
                 null,
                 BlockFace.SELF
         );
+        event.setCancelled(false);
+        return event;
     }
 
     private static Player player(boolean sneaking) {
