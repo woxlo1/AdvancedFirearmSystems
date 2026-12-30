@@ -50,7 +50,7 @@ jobs:
       - name: Report test implementation status
         shell: bash
         run: |
-          if find src/test -type f \( -name '*.java' -o -name '*.kt' \) -print -quit | grep -q .; then
+          if find . -path '*/src/test/*' -type f \( -name '*.java' -o -name '*.kt' \) -print -quit | grep -q .; then
             echo "Test sources are present and the test task was executed."
           else
             echo "No test sources are implemented yet."
