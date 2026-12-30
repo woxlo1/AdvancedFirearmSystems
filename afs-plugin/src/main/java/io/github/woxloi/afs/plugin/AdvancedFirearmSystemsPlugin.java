@@ -60,6 +60,10 @@ public final class AdvancedFirearmSystemsPlugin extends JavaPlugin {
                 ),
                 this
         );
+        getServer().getPluginManager().registerEvents(
+                platformAdapter.playerLifecycleListener(),
+                this
+        );
         platformAdapter.enable();
     }
 }
