@@ -1,0 +1,5 @@
+schemaVersion: '0.1'
+firearms:
+  - id: training_carbine
+    fireRatePerSecond: 10.0
+    magazineCapacity: 30
