@@ -11,14 +11,23 @@ permissions:
   contents: read
 
 env:
-  PAPER_VERSION: "1.21.11"
   PAPER_API_VERSION: "1.21.11-R0.1-SNAPSHOT"
   PAPER_USER_AGENT: "AdvancedFirearmSystems-CI (https://github.com/woxlo1/AdvancedFirearmSystems)"
 
 jobs:
   paper-runtime:
-    name: Paper runtime smoke test (Java 21, Paper ${{ env.PAPER_VERSION }})
+    name: Paper runtime smoke test (Java ${{ matrix.java }}, Paper ${{ matrix.paper-version }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - java: "21"
+            paper-version: "1.21.10"
+          - java: "21"
+            paper-version: "1.21.11"
+    env:
+      PAPER_VERSION: ${{ matrix.paper-version }}
 
     steps:
       - name: Check out source
@@ -28,7 +37,7 @@ jobs:
         uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: "21"
+          java-version: ${{ matrix.java }}
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v6
@@ -46,6 +55,6 @@ jobs:
         if: ${{ always() }}
         uses: actions/upload-artifact@v4
         with:
-          name: paper-runtime-smoke-log
+name: paper-runtime-smoke-log-${{ matrix.paper-version }}
           path: ${{ runner.temp }}/afs-paper-runtime/server.log
           if-no-files-found: ignore
