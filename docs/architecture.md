@@ -61,6 +61,6 @@ They will be introduced only when their dependency and acceptance criteria are d
 
 - No firearm firing, ammunition, reload, damage, or player-state gameplay behavior is implemented.
 - No source-plugin compatibility converter is implemented.
-- `afs-plugin` startup loading, configuration handoff, the Paper-independent configuration coordinator, and the localized permission-protected English/Japanese status/reload commands are implemented; no Paper server runtime test, gameplay-state reload, runtime persistence, schema migration, broader localization, or broader permission policy is included.
+- `afs-plugin` startup loading, configuration handoff, the Paper-independent configuration coordinator, and the localized permission-protected English/Japanese status/reload commands are implemented; no Paper server runtime test, gameplay-state reload, runtime persistence, historical schema migration, broader localization, or broader permission policy is included. The storage module has an explicit schema migration registry, but no historical migration is registered or wired into plugin startup/reload.
 - Paper-independent startup-loader, reload, and localized command tests exist. A dedicated Paper runtime smoke workflow verifies startup and adapter initialization for Java 21 on Paper 1.21.10 and 1.21.11; no gameplay runtime test or Supported compatibility matrix is included.
 - The Java/Paper combination remains a build candidate documented by the build foundation; it is not a Supported compatibility declaration.
