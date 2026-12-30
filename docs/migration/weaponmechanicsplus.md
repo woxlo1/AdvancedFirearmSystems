@@ -60,7 +60,9 @@ The documentation warns that one weapon should not be placed in multiple Fire_Mo
 
 The public [WeaponMechanicsPlus distribution listing](https://www.spigotmc.org/resources/weaponmechanicsplus-guns-in-minecraft-1-21-4.113789/) exposes 2.0.2 as a planning candidate, but the listing is inactive or unavailable and does not verify an exact artifact, a release-pinned schema, or runtime compatibility.
 
-The existing WMP field and feature records remain version scope **Unknown**. The 2.0.2 candidate must not be inherited by those records without release-pinned WMP, WeaponMechanics, and MechanicsCore evidence or an authorized paired fixture. Dependency pairing, licensing and use permission, Java, Minecraft, Paper, and runtime behavior remain unresolved.
+The [Pluginify product page](https://www.pluginify.org/resources/weaponmechanicsplus-guns-in-minecraft.14/) separately reports a 2.3.2 firemode hotfix and a 1.21.11 support entry. These are time-sensitive product-page claims, not release-pinned evidence, and they do not establish an exact artifact, schema, WeaponMechanics/MechanicsCore pairing, AFS support, runtime behavior, or fixture coverage.
+
+The existing WMP field and feature records remain version scope **Unknown**. Neither the 2.0.2 candidate nor the 2.3.2/1.21.11 product-page claims may be inherited by those records without release-pinned WMP, WeaponMechanics, and MechanicsCore evidence or an authorized paired fixture. Dependency pairing, licensing and use permission, Java, Minecraft, Paper, and runtime behavior remain unresolved.
 
 ## Initial field and feature inventory
 
