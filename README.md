@@ -16,7 +16,7 @@ The repository now contains the project foundation and Paper-independent contrac
 - Paper-independent YAML configuration serialization with explicit malformed-input, unknown-field, and invalid-schema diagnostics.
 - Paper plugin startup loading of one validated UTF-8 configuration file with a packaged default.
 - Startup wiring passes the validated immutable configuration into the Paper platform adapter; no gameplay behavior is attached to that handoff.
-- Read-only `/afs status` command reporting the loaded schema and firearm count with an English baseline message.
+- Read-only `/afs status` command reporting the loaded schema and firearm count with English and Japanese baseline messages.
 - Evidence-based platform and source-plugin research documents.
 
 ### Current modules
@@ -27,7 +27,7 @@ The repository now contains the project foundation and Paper-independent contrac
 - `afs-migration-crackshot`: Paper-independent CrackShot-style document inspection and research inventory; it does not implement conversion or compatibility support.
 - `afs-storage`: Paper-independent YAML configuration codec and UTF-8 single-file store.
 - `afs-platform-paper`: compile-only Paper platform boundary and configuration handoff.
-- `afs-plugin`: Paper plugin entry point, Paper-independent startup configuration loading, read-only status command, and distribution JAR assembly.
+- `afs-plugin`: Paper plugin entry point, Paper-independent startup configuration loading, localized read-only status command, and distribution JAR assembly.
 
 See [the architecture foundation](docs/architecture.md) for dependency direction and module boundaries.
 
@@ -35,7 +35,7 @@ See [the architecture foundation](docs/architecture.md) for dependency direction
 
 - Paper runtime reload behavior, firing, ammunition, damage, and player state.
 - Schema migrations and persistent server state beyond the current single-file YAML boundary.
-- Localized player-facing messages beyond the current English status-command baseline.
+- Broader localized player-facing messages beyond the status-command English/Japanese baseline.
 - Independent converters for the four source plugins.
 - Authorized source-plugin fixtures and converter-backed tests.
 - A Paper server runtime test.
@@ -53,7 +53,7 @@ Source-plugin documentation is research evidence only. It does not establish AFS
 - [AFS configuration schema contract](docs/configuration-schema.md)
 - [AFS YAML configuration format](docs/configuration-yaml.md)
 
-The current YAML boundary and single-file store preserve schema version, firearm order, and firearm values. Paper plugin startup loading, configuration handoff, and the read-only status command are implemented, but they do not reload a Paper server, perform schema migrations, or define the complete gameplay configuration.
+The current YAML boundary and single-file store preserve schema version, firearm order, and firearm values. Paper plugin startup loading, configuration handoff, and the read-only localized status command are implemented, but they do not reload a Paper server, perform schema migrations, or define the complete gameplay configuration.
 
 ## Migration research
 
@@ -69,7 +69,7 @@ A field is not treated as directly convertible merely because its name resembles
 ## Verification limits
 
 - CI currently validates the build candidate on Java 21 with the documented Paper API coordinate.
-- Unit tests exist for the Paper-independent domain, migration API, configuration model, YAML codec, startup configuration loader, and status-message formatting.
+- Unit tests exist for the Paper-independent domain, migration API, configuration model, YAML codec, startup configuration loader, and localized status-message formatting.
 - Startup-loader and message-formatting tests do not start a Paper server or establish runtime compatibility.
 - No Paper server runtime test has been run.
 - No multi-version Paper matrix or source-plugin converter test is claimed.
