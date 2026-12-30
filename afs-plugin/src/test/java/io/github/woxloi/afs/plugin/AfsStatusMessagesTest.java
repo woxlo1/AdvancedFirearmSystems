@@ -24,6 +24,15 @@ public final class AfsStatusMessagesTest {
                 "You do not have permission to use this command.",
                 messages.noPermission()
         );
+        assertEquals("Usage: /afs reload", messages.reloadUsage());
+        assertEquals(
+                "AFS configuration reloaded: schema 0.1, firearms: 2.",
+                messages.reloadSuccess(configuration())
+        );
+        assertEquals(
+                "AFS configuration reload failed; the previous configuration remains active.",
+                messages.reloadFailure()
+        );
     }
 
     @Test
@@ -39,6 +48,15 @@ public final class AfsStatusMessagesTest {
                 "このコマンドを使用する権限がありません。",
                 messages.noPermission()
         );
+        assertEquals("使用方法: /afs reload", messages.reloadUsage());
+        assertEquals(
+                "AFS設定を再読み込みしました: スキーマ 0.1、銃器数: 2。",
+                messages.reloadSuccess(configuration())
+        );
+        assertEquals(
+                "AFS設定の再読み込みに失敗しました。以前の設定を維持しています。",
+                messages.reloadFailure()
+        );
     }
 
     @Test
@@ -53,6 +71,15 @@ public final class AfsStatusMessagesTest {
         assertEquals(
                 "You do not have permission to use this command.",
                 messages.noPermission()
+        );
+        assertEquals("Usage: /afs reload", messages.reloadUsage());
+        assertEquals(
+                "AFS configuration reloaded: schema 0.1, firearms: 2.",
+                messages.reloadSuccess(configuration())
+        );
+        assertEquals(
+                "AFS configuration reload failed; the previous configuration remains active.",
+                messages.reloadFailure()
         );
     }
 
