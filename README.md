@@ -22,7 +22,7 @@ The repository now contains the project foundation and Paper-independent contrac
 - `afs-core`: Paper-independent firearm domain, validation, schema version, and configuration model.
 - `afs-migration-api`: Paper-independent migration source, status, and report contracts.
 - `afs-migration-crackshot`: Paper-independent CrackShot-style document inspection and research inventory; it does not implement conversion or compatibility support.
-- `afs-storage`: Paper-independent YAML configuration codec.
+- `afs-storage`: Paper-independent YAML configuration codec and UTF-8 single-file store.
 - `afs-platform-paper`: compile-only Paper platform boundary.
 - `afs-plugin`: Paper plugin entry point and distribution JAR assembly.
 
@@ -31,7 +31,7 @@ See [the architecture foundation](docs/architecture.md) for dependency direction
 ### Planned or deferred
 
 - Paper runtime loading, reload behavior, commands, firing, ammunition, damage, and player state.
-- Schema migrations and persistent storage beyond the current YAML boundary.
+- Schema migrations and persistent server state beyond the current single-file YAML boundary.
 - Independent converters for the four source plugins.
 - Authorized source-plugin fixtures and converter-backed tests.
 - Localized player-facing messages and a Paper server runtime test.
@@ -49,7 +49,7 @@ Source-plugin documentation is research evidence only. It does not establish AFS
 - [AFS configuration schema contract](docs/configuration-schema.md)
 - [AFS YAML configuration format](docs/configuration-yaml.md)
 
-The current YAML boundary preserves schema version, firearm order, and firearm values. It does not load a Paper server, perform schema migrations, or define the complete gameplay configuration.
+The current YAML boundary and single-file store preserve schema version, firearm order, and firearm values. They do not load or reload a Paper server, perform schema migrations, or define the complete gameplay configuration.
 
 ## Migration research
 
