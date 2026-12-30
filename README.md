@@ -15,6 +15,7 @@ The repository now contains the project foundation and Paper-independent contrac
 - Paper-independent migration evidence and report contracts.
 - Paper-independent YAML configuration serialization with explicit malformed-input, unknown-field, and invalid-schema diagnostics.
 - Paper plugin startup loading of one validated UTF-8 configuration file with a packaged default.
+- Paper-independent configuration coordination that replaces the accepted snapshot only after a successful existing-file reload; it does not reload Paper or gameplay state.
 - Startup wiring passes the validated immutable configuration into the Paper platform adapter; no gameplay behavior is attached to that handoff.
 - Permission-protected read-only `/afs status` command reporting the loaded schema and firearm count with English and Japanese baseline messages.
 - Evidence-based platform and source-plugin research documents.
@@ -54,7 +55,7 @@ Source-plugin documentation is research evidence only. It does not establish AFS
 - [AFS configuration schema contract](docs/configuration-schema.md)
 - [AFS YAML configuration format](docs/configuration-yaml.md)
 
-The current YAML boundary and single-file store preserve schema version, firearm order, and firearm values. Paper plugin startup loading, configuration handoff, and the permission-protected localized status command are implemented, but they do not reload a Paper server, perform schema migrations, or define the complete gameplay configuration.
+The current YAML boundary and single-file store preserve schema version, firearm order, and firearm values. The Paper-independent configuration coordinator can load an initial snapshot and replace it only after a successful read and validation of the existing file. Paper plugin startup loading, configuration handoff, and the permission-protected localized status command are implemented, but Paper command/runtime reload, schema migrations, and complete gameplay configuration remain deferred.
 
 ## Migration research
 
@@ -70,7 +71,7 @@ A field is not treated as directly convertible merely because its name resembles
 ## Verification limits
 
 - CI currently validates the build candidate on Java 21 with the documented Paper API coordinate.
-- Unit tests exist for the Paper-independent domain, migration API, configuration model, YAML codec, startup configuration loader, and localized status-message formatting including permission denial.
+- Unit tests exist for the Paper-independent domain, migration API, configuration model, YAML codec, startup configuration loader, reload-coordinator snapshot replacement/failure retention, and localized status-message formatting including permission denial.
 - Startup-loader and message-formatting tests do not start a Paper server or establish runtime compatibility.
 - No Paper server runtime test has been run.
 - No multi-version Paper matrix or source-plugin converter test is claimed.
