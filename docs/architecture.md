@@ -18,29 +18,22 @@ The final server installation remains one distribution artifact owned by `afs-pl
 
 ## Dependency direction
 
-The current dependency graph is:
+The current dependency graph below uses arrows from a module to a project dependency:
 
-    afs-api
-       ^
-       |
-    afs-core
-       ^                 afs-migration-api
-       |                       ^
-    afs-storage              |
-       ^                     |
-       |             afs-migration-crackshot
-       |
-    afs-api <--- afs-platform-paper <--- afs-plugin
-       ^              ^                       ^
-       |              |                       |
-    afs-core ---------+                 afs-storage
+    afs-plugin
+    |-- afs-api
+    |-- afs-core --> afs-api
+    |-- afs-platform-paper --> afs-core --> afs-api
+    `-- afs-storage --> afs-core --> afs-api
+
+    afs-migration-crackshot --> afs-migration-api
 
 In Gradle terms:
 
 - `afs-core` exposes `afs-api` and must not import Paper or Bukkit classes.
 - `afs-storage` exposes `afs-core`, keeps SnakeYAML as an implementation dependency, and provides UTF-8 single-file I/O without creating parent directories or adding Paper runtime behavior.
 - `afs-platform-paper` exposes `afs-api`, uses `afs-core`, and directly depends on the Paper API with `compileOnly`.
-- `afs-plugin` uses `afs-api`, `afs-core`, `afs-platform-paper`, and `afs-storage). It directly depends on the Paper API with `compileOnly` because its `JavaPlugin` entry point is compiled in this module. During startup it loads one validated configuration file through `AfsConfigurationFileStore` before enabling the platform adapter. The Paper API is not packaged into the final artifact.
+- `afs-plugin` uses `afs-api`, `afs-core`, `afs-platform-paper`, and `afs-storage`. It directly depends on the Paper API with `compileOnly` because its `JavaPlugin` entry point is compiled in this module. During startup it loads one validated configuration file through `AfsConfigurationFileStore` before enabling the platform adapter. The Paper API is not packaged into the final artifact.
 - `afs-migration-api` has no runtime platform dependency.
 - `afs-migration-crackshot` exposes `afs-migration-api` and uses SnakeYAML only for its Paper-independent document parser.
 - The migration modules do not depend on Paper, Bukkit, source-plugin JARs, source-plugin runtime objects, or private fixtures.
@@ -68,6 +61,6 @@ They will be introduced only when their dependency and acceptance criteria are d
 
 - No firearm firing, ammunition, reload, damage, or player-state gameplay behavior is implemented.
 - No source-plugin compatibility converter is implemented.
-- Afs-plugin startup loading of one validated configuration file is implemented; Paper reload, runtime persistence, schema migration, and localization are not implemented.
+- `afs-plugin` startup loading of one validated configuration file is implemented; Paper reload, runtime persistence, schema migration, and localization are not implemented.
 - No Paper server runtime test is included.
 - The Java/Paper combination remains a build candidate documented by the build foundation; it is not a Supported compatibility declaration.
