@@ -10,6 +10,7 @@ dependencies {
     implementation(project(":afs-api"))
     implementation(project(":afs-core"))
     implementation(project(":afs-platform-paper"))
+    implementation(project(":afs-storage"))
     compileOnly("io.papermc.paper:paper-api:$paperApiVersion")
 }
 
