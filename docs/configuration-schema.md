@@ -30,9 +30,9 @@ The codec currently:
 - Preserves schemaVersion, firearm order, and firearm values.
 - Rejects duplicate firearm IDs, invalid numeric values, malformed YAML, unknown fields, and unsupported schema versions with distinct diagnostics.
 
-The current project still does not:
+The schema and storage modules remain Paper-independent. The plugin command boundary can reload the existing file through the configuration coordinator and hand the validated snapshot to the Paper adapter, but the current project still does not:
 
-- Load or reload configuration from a Paper server.
+- Provide a Paper server runtime compatibility test or gameplay-state reload.
 - Migrate between AFS schema versions.
 - Define ammunition, reload, player-state, localization, storage, or command configuration.
 - Validate a complete gameplay or server configuration beyond the current domain model and YAML shape.
