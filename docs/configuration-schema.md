@@ -38,3 +38,5 @@ The schema and storage modules remain Paper-independent. The plugin command boun
 - Validate a complete gameplay or server configuration beyond the current domain model and YAML shape.
 
 Future serialization and migration work must preserve schemaVersion, firearm order, duplicate-ID rejection, and the distinction between malformed input, unsupported schema versions, and invalid fields. `UNSUPPORTED_SCHEMA` means that an explicit migration path is required; it does not add support for that version. The YAML codec does not silently convert schema versions or claim runtime Paper compatibility.
+
+The storage boundary now provides `AfsConfigurationSchemaMigrator` and `AfsSchemaMigration` for explicitly registered transformations. It validates a current-version document unchanged, follows only a deterministic exact-version chain, rejects missing or ambiguous paths and cycles, and validates the final output through the current YAML codec. No historical migration is registered by AFS yet, so this infrastructure does not add support for any older or newer schema version and is not wired into plugin startup or reload.
