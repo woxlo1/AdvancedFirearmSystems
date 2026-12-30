@@ -10,16 +10,17 @@ import org.bukkit.plugin.java.JavaPlugin;
 public final class AdvancedFirearmSystemsPlugin extends JavaPlugin {
 
     private PaperPlatformAdapter platformAdapter;
-    private AfsConfiguration configuration;
+    private AfsConfigurationCoordinator configurationCoordinator;
 
     @Override
     public void onEnable() {
         Path configurationPath = getDataFolder().toPath().resolve("config.yml");
         try {
-            configuration = new AfsPluginConfigurationLoader().load(
+            configurationCoordinator = new AfsConfigurationCoordinator(
                     configurationPath,
                     () -> saveResource("config.yml", false)
             );
+            AfsConfiguration configuration = configurationCoordinator.loadInitial();
         } catch (IOException | RuntimeException exception) {
             getLogger().severe(
                     "Failed to load AFS configuration from "
@@ -37,9 +38,14 @@ public final class AdvancedFirearmSystemsPlugin extends JavaPlugin {
             getServer().getPluginManager().disablePlugin(this);
             return;
         }
-        statusCommand.setExecutor(new AfsStatusCommand(() -> configuration));
+        statusCommand.setExecutor(
+                new AfsStatusCommand(configurationCoordinator::currentConfiguration)
+        );
 
-        platformAdapter = new PaperPlatformAdapter(this, configuration);
+        platformAdapter = new PaperPlatformAdapter(
+                this,
+                configurationCoordinator.currentConfiguration()
+        );
         platformAdapter.enable();
     }
 }
