@@ -56,6 +56,14 @@ public final class AfsStatusCommand implements CommandExecutor {
         if (args.length == 1 && "reload".equalsIgnoreCase(args[0])) {
             return reload(sender, messages);
         }
+        if (args.length > 0 && "reload".equalsIgnoreCase(args[0])) {
+            if (!sender.hasPermission(RELOAD_PERMISSION)) {
+                sender.sendMessage(messages.noPermission());
+                return true;
+            }
+            sender.sendMessage(messages.reloadUsage());
+            return true;
+        }
         if (!sender.hasPermission(STATUS_PERMISSION)) {
             sender.sendMessage(messages.noPermission());
             return true;
