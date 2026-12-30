@@ -55,6 +55,19 @@ public final class AfsPluginConfigurationLoaderTest {
     }
 
     @Test
+    void readsExistingConfigurationWithoutInvokingDefaultWriter(@TempDir Path tempDir)
+            throws IOException {
+        Path path = tempDir.resolve("config.yml");
+        String existing = validConfiguration().replace("training_carbine", "reload_carbine");
+        Files.writeString(path, existing, StandardCharsets.UTF_8);
+
+        AfsConfiguration configuration = loader.read(path);
+
+        assertEquals("reload_carbine", configuration.firearms().getFirst().id().value());
+        assertEquals(existing, Files.readString(path, StandardCharsets.UTF_8));
+    }
+
+    @Test
     void reportsMalformedYamlWithoutConflatingItWithFileIo(@TempDir Path tempDir)
             throws IOException {
         Path path = tempDir.resolve("config.yml");
