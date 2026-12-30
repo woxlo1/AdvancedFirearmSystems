@@ -15,11 +15,11 @@ import org.bukkit.inventory.ItemStack;
  */
 public final class PaperFirearmActionBridge {
     private final PerPlayerFirearmStateService stateService;
-    private final PaperFirearmItemIdentity itemIdentity;
+    private final PaperFirearmItemResolver itemIdentity;
 
     public PaperFirearmActionBridge(
             PerPlayerFirearmStateService stateService,
-            PaperFirearmItemIdentity itemIdentity
+            PaperFirearmItemResolver itemIdentity
     ) {
         this.stateService = Objects.requireNonNull(stateService, "stateService");
         this.itemIdentity = Objects.requireNonNull(itemIdentity, "itemIdentity");
