@@ -7,9 +7,12 @@ authors:
   - woxlo1
 commands:
   afs:
-    description: Shows the loaded AFS configuration status.
-    usage: /afs status
+    description: Shows AFS configuration status or reloads the existing configuration.
+    usage: /afs <status|reload>
 permissions:
   afs.command.status:
     description: Allows the read-only AFS configuration status command.
+    default: op
+  afs.command.reload:
+    description: Allows reloading the existing AFS configuration.
     default: op
