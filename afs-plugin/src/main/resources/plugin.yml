@@ -5,3 +5,7 @@ api-version: '1.21'
 description: A Paper firearm plugin foundation.
 authors:
   - woxlo1
+commands:
+  afs:
+    description: Shows the loaded AFS configuration status.
+    usage: /afs status
