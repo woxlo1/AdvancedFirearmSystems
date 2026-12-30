@@ -25,6 +25,18 @@ public final class AfsPluginConfigurationLoader {
     }
 
     /**
+     * Reads and validates an existing configuration file without creating a default.
+     *
+     * @param path configuration file path
+     * @return validated configuration
+     * @throws IOException when the file cannot be read
+     */
+    public AfsConfiguration read(Path path) throws IOException {
+        Objects.requireNonNull(path, "path");
+        return fileStore.read(path);
+    }
+
+    /**
      * Creates a default configuration file when absent, then reads and validates it.
      *
      * @param path configuration file path
