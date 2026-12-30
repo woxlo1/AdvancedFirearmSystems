@@ -28,7 +28,7 @@ The repository now contains the project foundation and Paper-independent contrac
 - `afs-migration-crackshot`: Paper-independent CrackShot-style document inspection and research inventory; it does not implement conversion or compatibility support.
 - `afs-storage`: Paper-independent YAML configuration codec and UTF-8 single-file store.
 - `afs-platform-paper`: compile-only Paper platform boundary and configuration handoff.
-- `afs-plugin`: Paper plugin entry point, Paper-independent startup configuration loading, localized permission-protected status command, and distribution JAR assembly.
+- `afs-plugin`: Paper plugin entry point, Paper-independent startup configuration loading, localized permission-protected status/reload commands, and distribution JAR assembly.
 
 See [the architecture foundation](docs/architecture.md) for dependency direction and module boundaries.
 
