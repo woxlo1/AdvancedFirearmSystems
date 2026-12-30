@@ -1,6 +1,7 @@
 package io.github.woxloi.afs.plugin;
 
 import io.github.woxloi.afs.core.AfsConfiguration;
+import io.github.woxloi.afs.platform.paper.PaperFirearmInteractionListener;
 import io.github.woxloi.afs.platform.paper.PaperPlatformAdapter;
 import java.io.IOException;
 import java.nio.file.Path;
@@ -51,6 +52,13 @@ public final class AdvancedFirearmSystemsPlugin extends JavaPlugin {
                         configurationCoordinator::currentConfiguration,
                         reloadService::reload
                 )
+        );
+        getServer().getPluginManager().registerEvents(
+                new PaperFirearmInteractionListener(
+                        platformAdapter.actionBridge(),
+                        () -> Math.max(0L, System.nanoTime())
+                ),
+                this
         );
         platformAdapter.enable();
     }
