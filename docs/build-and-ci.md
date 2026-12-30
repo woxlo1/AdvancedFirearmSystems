@@ -38,7 +38,7 @@ Paper's server requirements page states that Paper 1.20 through 1.21.11 use Java
 
 The project setup guide documents 1.21.11-R0.1-SNAPSHOT as the pre-26.1 API version format and shows newer 26.3.build.* coordinates: https://docs.papermc.io/paper/dev/project-setup/
 
-AFS has not yet performed a Paper server test or a compatibility review across multiple API versions. No candidate in this document is labeled Supported or Compatible.
+AFS has performed one Paper startup smoke test for the 1.21.11 build candidate, but has not completed a compatibility review across multiple API versions. No candidate in this document is labeled Supported or Compatible.
 
 Future platform decisions must record:
 
