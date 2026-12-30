@@ -13,6 +13,8 @@ import org.bukkit.entity.Player;
  * Handles the read-only {@code /afs status} command.
  */
 public final class AfsStatusCommand implements CommandExecutor {
+    public static final String STATUS_PERMISSION = "afs.command.status";
+
     private final Supplier<AfsConfiguration> configurationSupplier;
 
     public AfsStatusCommand(Supplier<AfsConfiguration> configurationSupplier) {
@@ -30,6 +32,10 @@ public final class AfsStatusCommand implements CommandExecutor {
             String[] args
     ) {
         AfsStatusMessages messages = messagesFor(sender);
+        if (!sender.hasPermission(STATUS_PERMISSION)) {
+            sender.sendMessage(messages.noPermission());
+            return true;
+        }
         if (args.length != 1 || !"status".equalsIgnoreCase(args[0])) {
             sender.sendMessage(messages.usage());
             return true;
