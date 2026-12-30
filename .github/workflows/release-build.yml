@@ -46,11 +46,27 @@ jobs:
       - name: Build distribution
         run: gradle clean build --no-daemon
 
+      - name: Verify version consistency
+        run: gradle verifyVersionConsistency --no-daemon
+
+      - name: Locate distribution artifact
+        id: distribution-artifact
+        shell: bash
+        env:
+          PROJECT_VERSION: ${{ steps.project-version.outputs.version }}
+        run: |
+          artifact_path="afs-plugin/build/libs/AdvancedFirearmSystems-${PROJECT_VERSION}.jar"
+          test -f "$artifact_path"
+          artifact_count="$(find afs-plugin/build/libs -maxdepth 1 -type f -name 'AdvancedFirearmSystems-*.jar' ! -name '*-sources.jar' | wc -l)"
+          test "$artifact_count" -eq 1
+          echo "path=$artifact_path" >> "$GITHUB_OUTPUT"
+          echo "Validated distribution artifact: $artifact_path"
+
       - name: Upload distribution artifact
         uses: actions/upload-artifact@v4
         with:
           name: advanced-firearm-systems-${{ steps.project-version.outputs.version }}
-          path: build/libs/*.jar
+          path: ${{ steps.distribution-artifact.outputs.path }}
           if-no-files-found: error
 
       - name: Publish GitHub Release
@@ -58,12 +74,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           PROJECT_VERSION: ${{ steps.project-version.outputs.version }}
+          DISTRIBUTION_JAR: ${{ steps.distribution-artifact.outputs.path }}
         run: |
           if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             echo "A GitHub Release already exists for $GITHUB_REF_NAME; refusing to replace it." >&2
             exit 1
           fi
-          gh release create "$GITHUB_REF_NAME" build/libs/*.jar \
+          gh release create "$GITHUB_REF_NAME" "$DISTRIBUTION_JAR" \
             --repo "$GITHUB_REPOSITORY" \
             --verify-tag \
             --title "AdvancedFirearmSystems $PROJECT_VERSION" \
