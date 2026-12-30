@@ -10,7 +10,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 public final class PaperPlatformAdapter {
 
     private final JavaPlugin plugin;
-    private final AfsConfiguration configuration;
+    private volatile AfsConfiguration configuration;
 
     public PaperPlatformAdapter(JavaPlugin plugin, AfsConfiguration configuration) {
         this.plugin = Objects.requireNonNull(plugin, "plugin");
@@ -19,6 +19,16 @@ public final class PaperPlatformAdapter {
 
     public AfsConfiguration configuration() {
         return configuration;
+    }
+
+    /**
+     * Replaces the accepted configuration snapshot without starting gameplay behavior.
+     *
+     * @param configuration validated configuration snapshot
+     */
+    public void reloadConfiguration(AfsConfiguration configuration) {
+        this.configuration = Objects.requireNonNull(configuration, "configuration");
+        plugin.getLogger().info("Paper platform adapter configuration reloaded.");
     }
 
     public void enable() {
