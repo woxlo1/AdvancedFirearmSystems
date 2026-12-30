@@ -20,6 +20,7 @@ import org.yaml.snakeyaml.constructor.SafeConstructor;
  * Reads and writes the versioned AFS YAML configuration document.
  */
 public final class AfsConfigurationYamlCodec {
+    private static final String CURRENT_SCHEMA_VERSION = "0.1";
     private static final BigInteger MAX_MAGAZINE_CAPACITY = BigInteger.valueOf(Integer.MAX_VALUE);
     private static final Set<String> ROOT_FIELDS = Set.of("schemaVersion", "firearms");
     private static final Set<String> FIREARM_FIELDS = Set.of(
@@ -89,6 +90,7 @@ public final class AfsConfigurationYamlCodec {
         }
 
         Map<String, Object> document = new LinkedHashMap<>();
+        requireSupportedSchemaVersion(configuration.schemaVersion().value());
         document.put("schemaVersion", configuration.schemaVersion().value());
 
         List<Map<String, Object>> firearms = new ArrayList<>();
@@ -107,10 +109,13 @@ public final class AfsConfigurationYamlCodec {
         Map<?, ?> root = requireMap(document, "root document");
         rejectUnknownFields(root, ROOT_FIELDS, "root");
         Object schemaVersion = required(root, "schemaVersion", "root");
-        Object firearms = required(root, "firearms", "root");
         if (!(schemaVersion instanceof String value) || value.isBlank()) {
             throw invalid("root.schemaVersion must be a nonblank string");
         }
+        if (!CURRENT_SCHEMA_VERSION.equals(value)) {
+            throw invalid("Unsupported AFS schema version: " + value);
+        }
+        Object firearms = required(root, "firearms", "root");
         if (!(firearms instanceof List<?> entries)) {
             throw invalid("root.firearms must be a list");
         }
@@ -144,6 +149,12 @@ public final class AfsConfigurationYamlCodec {
             );
         } catch (RuntimeException exception) {
             throw invalid(path + " is invalid: " + exception.getMessage(), exception);
+        }
+    }
+
+    private static void requireSupportedSchemaVersion(String schemaVersion) {
+        if (!CURRENT_SCHEMA_VERSION.equals(schemaVersion)) {
+            throw new IllegalArgumentException("Unsupported AFS schema version: " + schemaVersion);
         }
     }
 
