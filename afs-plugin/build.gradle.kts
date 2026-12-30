@@ -12,6 +12,8 @@ dependencies {
     implementation(project(":afs-platform-paper"))
     implementation(project(":afs-storage"))
     compileOnly("io.papermc.paper:paper-api:$paperApiVersion")
+    testImplementation(platform("org.junit:junit-bom:5.11.4"))
+    testImplementation("org.junit.jupiter:junit-jupiter")
 }
 
 val processResources = tasks.named<ProcessResources>("processResources") {
