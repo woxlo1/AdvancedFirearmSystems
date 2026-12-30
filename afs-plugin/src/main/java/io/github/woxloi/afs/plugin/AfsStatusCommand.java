@@ -21,7 +21,14 @@ public final class AfsStatusCommand implements CommandExecutor {
     private final ConfigurationReloader configurationReloader;
 
     public AfsStatusCommand(Supplier<AfsConfiguration> configurationSupplier) {
-        this(configurationSupplier, null);
+        this(
+                configurationSupplier,
+                () -> {
+                    throw new UnsupportedOperationException(
+                            "Configuration reload is not configured"
+                    );
+                }
+        );
     }
 
     public AfsStatusCommand(
@@ -32,7 +39,10 @@ public final class AfsStatusCommand implements CommandExecutor {
                 configurationSupplier,
                 "configurationSupplier"
         );
-        this.configurationReloader = configurationReloader;
+        this.configurationReloader = Objects.requireNonNull(
+                configurationReloader,
+                "configurationReloader"
+        );
     }
 
     @Override
@@ -64,11 +74,6 @@ public final class AfsStatusCommand implements CommandExecutor {
             sender.sendMessage(messages.noPermission());
             return true;
         }
-        if (configurationReloader == null) {
-            sender.sendMessage(messages.reloadFailure());
-            return true;
-        }
-
         try {
             sender.sendMessage(messages.reloadSuccess(configurationReloader.reload()));
         } catch (IOException | RuntimeException exception) {
