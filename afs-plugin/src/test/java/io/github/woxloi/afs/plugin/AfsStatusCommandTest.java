@@ -99,6 +99,30 @@ public final class AfsStatusCommandTest {
     }
 
     @Test
+    void reportsReloadUsageForExtraArgumentsWithoutCallingTheReloader() {
+        List<String> messages = new ArrayList<>();
+        boolean[] called = {false};
+        AfsStatusCommand command = new AfsStatusCommand(
+                this::configuration,
+                () -> {
+                    called[0] = true;
+                    return configuration();
+                }
+        );
+
+        boolean handled = command.onCommand(
+                sender(Set.of(AfsStatusCommand.RELOAD_PERMISSION), messages),
+                null,
+                "afs",
+                new String[]{"reload", "extra"}
+        );
+
+        assertTrue(handled);
+        assertFalse(called[0]);
+        assertEquals("Usage: /afs reload", messages.getFirst());
+    }
+
+    @Test
     void keepsStatusPermissionAndFormattingSeparateFromReload() {
         List<String> messages = new ArrayList<>();
         boolean[] reloadCalled = {false};
