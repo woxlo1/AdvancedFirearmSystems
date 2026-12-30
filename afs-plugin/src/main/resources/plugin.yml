@@ -9,3 +9,7 @@ commands:
   afs:
     description: Shows the loaded AFS configuration status.
     usage: /afs status
+permissions:
+  afs.command.status:
+    description: Allows the read-only AFS configuration status command.
+    default: op
