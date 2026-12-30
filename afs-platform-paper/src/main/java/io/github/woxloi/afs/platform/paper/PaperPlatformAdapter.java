@@ -39,6 +39,15 @@ public final class PaperPlatformAdapter {
     }
 
     /**
+     * Creates the lifecycle listener backed by this adapter's state service.
+     *
+     * @return player lifecycle listener
+     */
+    public PaperFirearmPlayerLifecycleListener playerLifecycleListener() {
+        return new PaperFirearmPlayerLifecycleListener(playerStateService);
+    }
+
+    /**
      * Replaces the accepted configuration snapshot and resets in-memory player state.
      *
      * @param configuration validated configuration snapshot
