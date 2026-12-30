@@ -38,13 +38,19 @@ public final class AdvancedFirearmSystemsPlugin extends JavaPlugin {
             getServer().getPluginManager().disablePlugin(this);
             return;
         }
-        statusCommand.setExecutor(
-                new AfsStatusCommand(configurationCoordinator::currentConfiguration)
-        );
-
         platformAdapter = new PaperPlatformAdapter(
                 this,
                 configurationCoordinator.currentConfiguration()
+        );
+        AfsConfigurationReloadService reloadService = new AfsConfigurationReloadService(
+                configurationCoordinator,
+                platformAdapter::reloadConfiguration
+        );
+        statusCommand.setExecutor(
+                new AfsStatusCommand(
+                        configurationCoordinator::currentConfiguration,
+                        reloadService::reload
+                )
         );
         platformAdapter.enable();
     }

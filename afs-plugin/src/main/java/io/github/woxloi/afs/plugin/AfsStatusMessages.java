@@ -28,15 +28,31 @@ public final class AfsStatusMessages {
     }
 
     public String status(AfsConfiguration configuration) {
-        Objects.requireNonNull(configuration, "configuration");
-        return MessageFormat.format(
-                bundle.getString("status.loaded"),
-                configuration.schemaVersion().value(),
-                configuration.firearms().size()
-        );
+        return configurationMessage("status.loaded", configuration);
+    }
+
+    public String reloadUsage() {
+        return bundle.getString("reload.usage");
+    }
+
+    public String reloadSuccess(AfsConfiguration configuration) {
+        return configurationMessage("reload.success", configuration);
+    }
+
+    public String reloadFailure() {
+        return bundle.getString("reload.failure");
     }
 
     public String noPermission() {
         return bundle.getString("status.no_permission");
+    }
+
+    private String configurationMessage(String key, AfsConfiguration configuration) {
+        Objects.requireNonNull(configuration, "configuration");
+        return MessageFormat.format(
+                bundle.getString(key),
+                configuration.schemaVersion().value(),
+                configuration.firearms().size()
+        );
     }
 }
