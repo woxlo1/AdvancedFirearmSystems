@@ -13,7 +13,7 @@ The repository now contains the project foundation and Paper-independent contrac
 - Initial multi-module architecture and Paper dependency boundary.
 - Paper-independent firearm domain and immutable configuration model.
 - Paper-independent firearm firing, ammunition, cooldown, and reload state transitions driven by caller-provided timestamps; no Paper event or player integration is attached.
-- Paper-independent per-player UUID state ownership with explicit lifecycle removal and defensive snapshots; it is in-memory only and does not use Paper Player objects or persistence.
+- Paper-independent per-player UUID state ownership with explicit lifecycle removal, configuration-replacement reset, and defensive snapshots; it is in-memory only and does not use Paper Player objects or persistence.
 - Paper-independent migration evidence and report contracts.
 - Paper-independent YAML configuration serialization with explicit malformed-input, unknown-field, and invalid-schema diagnostics.
 - An explicit Paper-independent schema migration registry that executes only registered exact-version transformations; no historical migration is registered yet.
@@ -59,7 +59,7 @@ Source-plugin documentation is research evidence only. It does not establish AFS
 - [AFS configuration schema contract](docs/configuration-schema.md)
 - [AFS YAML configuration format](docs/configuration-yaml.md)
 
-The current YAML boundary and single-file store preserve schema version, firearm order, and firearm values. The Paper-independent configuration coordinator can load an initial snapshot and replace it only after a successful read and validation of the existing file. Paper plugin startup loading, configuration handoff, and the permission-protected localized status/reload commands are implemented; the reload command does not recreate missing files or claim Paper server runtime compatibility. Paper event integration, Paper player lifecycle/message handling, damage, hit detection, persistence, and complete gameplay configuration remain deferred; the core firearm and per-player state services are deterministic in-memory domain foundations only.
+The current YAML boundary and single-file store preserve schema version, firearm order, and firearm values. The Paper-independent configuration coordinator can load an initial snapshot and replace it only after a successful read and validation of the existing file. Paper plugin startup loading, configuration handoff, and the permission-protected localized status/reload commands are implemented; the reload command does not recreate missing files or claim Paper server runtime compatibility. Paper event integration, Paper player lifecycle/message handling, damage, hit detection, persistence, and complete gameplay configuration remain deferred; the core firearm and per-player state services are deterministic in-memory domain foundations only. Configuration replacement explicitly discards per-player state rather than migrating or persisting it.
 
 ## Migration research
 

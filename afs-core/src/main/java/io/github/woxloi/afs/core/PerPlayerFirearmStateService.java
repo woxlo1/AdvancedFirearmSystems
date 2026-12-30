@@ -14,11 +14,28 @@ import java.util.UUID;
  * not persist state, read a clock, schedule work, or handle server events.</p>
  */
 public final class PerPlayerFirearmStateService {
-    private final AfsConfiguration configuration;
+    private AfsConfiguration configuration;
     private final Map<UUID, FirearmStateService> playerStates = new LinkedHashMap<>();
 
     public PerPlayerFirearmStateService(AfsConfiguration configuration) {
         this.configuration = Objects.requireNonNull(configuration, "configuration");
+    }
+
+    /**
+     * Replaces the configuration and discards all player-owned runtime state.
+     *
+     * <p>Existing ammunition and cooldown state is intentionally not migrated.
+     * The next lookup initializes from the replacement configuration.</p>
+     *
+     * @param replacement validated replacement configuration
+     * @return number of player state owners discarded
+     */
+    public int replaceConfiguration(AfsConfiguration replacement) {
+        Objects.requireNonNull(replacement, "replacement");
+        configuration = replacement;
+        int discarded = playerStates.size();
+        playerStates.clear();
+        return discarded;
     }
 
     /**
