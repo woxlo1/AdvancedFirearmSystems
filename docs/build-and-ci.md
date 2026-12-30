@@ -32,7 +32,7 @@ The current build candidate is intentionally not a support declaration:
 
 | Candidate | Java | Minecraft/Paper | Status | Evidence |
 |---|---:|---|---|---|
-| Build candidate | 21 | Paper API 1.21.11-R0.1-SNAPSHOT | Untested; not Supported | Paper documentation lists Java 21 for Paper 1.20 through 1.21.11 and documents the pre-26.1 API version format |
+| Build candidate | 21 | Paper API 1.21.11-R0.1-SNAPSHOT; runtime Paper 1.21.11 | Runtime smoke-tested per CI run; not Supported | Paper documentation lists Java 21 for Paper 1.20 through 1.21.11 and documents the pre-26.1 API version format |
 
 Paper's server requirements page states that Paper 1.20 through 1.21.11 use Java 21, while Paper 26.1 and newer use Java 25: https://docs.papermc.io/paper/getting-started/
 
@@ -63,6 +63,12 @@ Future platform decisions must record:
 
 The matrix currently contains one build candidate only. This is a build validation matrix, not a Supported compatibility matrix.
 
+## Paper runtime smoke test
+
+.github/workflows/paper-runtime-smoke.yml runs on pull requests, main pushes, and manual dispatch for the fixed Java 21 / Paper 1.21.11 build candidate. It resolves the latest stable Paper server build from the official Downloads Service, verifies its published SHA-256, builds the AFS distribution, starts a temporary headless server, and checks that AFS enables and initializes the Paper platform adapter.
+
+A successful run verifies plugin startup and adapter initialization for the exact Paper build resolved by that run. It does not establish a Supported compatibility status, test gameplay, or cover another Java/Minecraft/Paper combination.
+
 ## Release build workflow
 
 .github/workflows/release-build.yml runs for tags matching v*. It:
@@ -77,7 +83,7 @@ The workflow refuses to replace an existing release for the same tag. This Issue
 
 ## Current verification limits
 
-- No Paper server runtime test is included.
+- The Paper runtime smoke workflow verifies startup and adapter initialization for the Java 21 / Paper 1.21.11 build candidate; it is not a full compatibility or gameplay test.
 - No multi-version API matrix is claimed.
 - No release tag or GitHub Release has been created.
 - Unit tests are implemented for the Paper-independent domain, migration API and inventories, configuration model and YAML codec, startup loading, reload coordination/application, command permissions/outcomes, and localized messages.
