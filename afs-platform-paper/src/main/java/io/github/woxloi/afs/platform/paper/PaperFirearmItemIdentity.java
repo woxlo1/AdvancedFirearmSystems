@@ -56,6 +56,7 @@ public final class PaperFirearmItemIdentity implements PaperFirearmItemResolver 
      * @param item item stack or null
      * @return valid identity, or empty when absent or malformed
      */
+    @Override
     public Optional<FirearmId> read(ItemStack item) {
         if (item == null || !item.hasItemMeta()) {
             return Optional.empty();
@@ -88,7 +89,6 @@ public final class PaperFirearmItemIdentity implements PaperFirearmItemResolver 
      * @param container persistent data container or null
      * @return valid identity, or empty when absent or type-invalid
      */
-    @Override
     public Optional<FirearmId> read(
             org.bukkit.persistence.PersistentDataContainer container
     ) {
