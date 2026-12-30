@@ -31,7 +31,7 @@ Field order in the input is not significant. Firearm list order is preserved. Th
 
 ## Read failures
 
-The codec distinguishes three failure categories:
+The codec distinguishes four failure categories:
 
 - `MALFORMED_YAML`: the text cannot be parsed as YAML.
 - `UNSUPPORTED_SCHEMA`: `schemaVersion` is well-formed but is not handled by the current codec and requires an explicit migration path.
