@@ -46,7 +46,7 @@ public final class AfsPluginConfigurationLoader {
     }
 
     @FunctionalInterface
-    interface DefaultConfigurationWriter {
+    public interface DefaultConfigurationWriter {
         void write() throws IOException;
     }
 }
