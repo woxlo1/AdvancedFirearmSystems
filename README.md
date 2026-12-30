@@ -15,6 +15,7 @@ The repository now contains the project foundation and Paper-independent contrac
 - Paper-independent migration evidence and report contracts.
 - Paper-independent YAML configuration serialization with explicit malformed-input, unknown-field, and invalid-schema diagnostics.
 - Paper plugin startup loading of one validated UTF-8 configuration file with a packaged default.
+- Startup wiring passes the validated immutable configuration into the Paper platform adapter; no gameplay behavior is attached to that handoff.
 - Evidence-based platform and source-plugin research documents.
 
 ### Current modules
@@ -24,7 +25,7 @@ The repository now contains the project foundation and Paper-independent contrac
 - `afs-migration-api`: Paper-independent migration source, status, and report contracts.
 - `afs-migration-crackshot`: Paper-independent CrackShot-style document inspection and research inventory; it does not implement conversion or compatibility support.
 - `afs-storage`: Paper-independent YAML configuration codec and UTF-8 single-file store.
-- `afs-platform-paper`: compile-only Paper platform boundary.
+- `afs-platform-paper`: compile-only Paper platform boundary and configuration handoff.
 - `afs-plugin`: Paper plugin entry point, Paper-independent startup configuration loading, and distribution JAR assembly.
 
 See [the architecture foundation](docs/architecture.md) for dependency direction and module boundaries.
@@ -50,7 +51,7 @@ Source-plugin documentation is research evidence only. It does not establish AFS
 - [AFS configuration schema contract](docs/configuration-schema.md)
 - [AFS YAML configuration format](docs/configuration-yaml.md)
 
-The current YAML boundary and single-file store preserve schema version, firearm order, and firearm values. Paper plugin startup loading is implemented, but it does not reload a Paper server, perform schema migrations, or define the complete gameplay configuration.
+The current YAML boundary and single-file store preserve schema version, firearm order, and firearm values. Paper plugin startup loading and configuration handoff are implemented, but they do not reload a Paper server, perform schema migrations, or define the complete gameplay configuration.
 
 ## Migration research
 
