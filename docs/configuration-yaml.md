@@ -48,4 +48,4 @@ This is configuration file I/O only. It does not implement Paper reload, runtime
 
 ## Limitations
 
-This boundary does not load or reload a Paper server, migrate between schema versions, preserve comments, or define gameplay, ammunition, localization, command, or runtime persistence settings. `UNSUPPORTED_SCHEMA` is a migration-required diagnostic only; a future migration must explicitly handle the `schemaVersion` value, and this codec does not silently convert versions.
+This boundary does not load or reload a Paper server, execute a historical schema migration, preserve comments, or define gameplay, ammunition, localization, command, or runtime persistence settings. `UNSUPPORTED_SCHEMA` is a migration-required diagnostic only; a future migration must explicitly handle the `schemaVersion` value. The storage module provides an explicit migration registry, but no historical transformation is registered and this codec does not silently convert versions.
