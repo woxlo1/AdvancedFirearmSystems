@@ -2,7 +2,7 @@
 
 AdvancedFirearmSystems (AFS) is a planned MIT-licensed Minecraft Paper firearm plugin with migration research for CrackShot, CrackShotPlus, WeaponMechanics, and WeaponMechanicsPlus.
 
-The repository now contains the project foundation and Paper-independent contracts. Paper plugin startup configuration loading and a single-candidate Paper runtime smoke test are implemented, but gameplay behavior, full Paper compatibility verification, and source-plugin converters are not.
+The repository now contains the project foundation and Paper-independent contracts. Paper plugin startup configuration loading and a two-version Paper runtime smoke matrix are implemented, but gameplay behavior, full Paper compatibility verification, and source-plugin converters are not.
 
 ## Project status
 
@@ -17,7 +17,7 @@ The repository now contains the project foundation and Paper-independent contrac
 - Paper plugin startup loading of one validated UTF-8 configuration file with a packaged default.
 - Paper-independent configuration coordination that replaces the accepted snapshot only after a successful existing-file reload; it does not reload Paper or gameplay state.
 - Startup wiring passes the validated immutable configuration into the Paper platform adapter; no gameplay behavior is attached to that handoff.
-- A Paper runtime smoke-test workflow starts the official Paper 1.21.11 build candidate and verifies AFS enablement plus adapter initialization; it is not a Supported compatibility declaration.
+- A Paper runtime smoke-test workflow starts official Paper 1.21.10 and 1.21.11 build candidates and verifies AFS enablement plus adapter initialization; it is not a Supported compatibility declaration.
 - Permission-protected `/afs status` and `/afs reload` commands reporting or replacing the accepted configuration snapshot with English and Japanese baseline messages.
 - Evidence-based platform and source-plugin research documents.
 
@@ -35,13 +35,13 @@ See [the architecture foundation](docs/architecture.md) for dependency direction
 
 ### Planned or deferred
 
-- Paper compatibility verification beyond the single startup smoke test, firing, ammunition, damage, and player state.
+- Paper compatibility verification beyond the two-version startup smoke matrix, firing, ammunition, damage, and player state.
 - Schema migrations and persistent server state beyond the current single-file YAML boundary.
 - Broader localized player-facing messages beyond the status-command English/Japanese baseline.
 - Broader authorization policy beyond the status-command permission node.
 - Independent converters for the four source plugins.
 - Authorized source-plugin fixtures and converter-backed tests.
-- A Paper server runtime test.
+- Paper gameplay/runtime compatibility testing beyond startup smoke coverage.
 
 ## Compatibility and evidence status
 
@@ -74,8 +74,8 @@ A field is not treated as directly convertible merely because its name resembles
 - CI currently validates the build candidate on Java 21 with the documented Paper API coordinate.
 - Unit tests exist for the Paper-independent domain, migration API, configuration model, YAML codec, startup configuration loader, reload-coordinator snapshot replacement/failure retention, reload-command permissions/outcomes, and localized status/reload-message formatting including permission denial.
 - Startup-loader, command, and message-formatting tests do not start a Paper server or establish runtime compatibility.
-- The Paper runtime smoke test verifies startup and adapter initialization for one resolved Paper 1.21.11 build; no multi-version or gameplay compatibility test is claimed.
-- No multi-version Paper matrix or source-plugin converter test is claimed.
+- The Paper runtime smoke matrix verifies startup and adapter initialization for resolved Paper 1.21.10 and 1.21.11 builds; no Supported or gameplay compatibility claim is made.
+- No Supported multi-version Paper matrix or source-plugin converter test is claimed; the current matrix is startup smoke evidence only.
 - No GitHub Release has been created by this project yet.
 
 Unverified platform versions, source-plugin behavior, and server results remain explicitly marked Unknown or Untested.
