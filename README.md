@@ -25,7 +25,7 @@ The repository now contains the project foundation and Paper-independent contrac
 - `afs-migration-crackshot`: Paper-independent CrackShot-style document inspection and research inventory; it does not implement conversion or compatibility support.
 - `afs-storage`: Paper-independent YAML configuration codec and UTF-8 single-file store.
 - `afs-platform-paper`: compile-only Paper platform boundary.
-- `afs-plugin`: Paper plugin entry point, startup configuration loading, and distribution JAR assembly.
+- `afs-plugin`: Paper plugin entry point, Paper-independent startup configuration loading, and distribution JAR assembly.
 
 See [the architecture foundation](docs/architecture.md) for dependency direction and module boundaries.
 
@@ -66,7 +66,8 @@ A field is not treated as directly convertible merely because its name resembles
 ## Verification limits
 
 - CI currently validates the build candidate on Java 21 with the documented Paper API coordinate.
-- Unit tests exist for the Paper-independent domain, migration API, configuration model, and YAML codec.
+- Unit tests exist for the Paper-independent domain, migration API, configuration model, YAML codec, and startup configuration loader.
+- Startup-loader tests do not start a Paper server or establish runtime compatibility.
 - No Paper server runtime test has been run.
 - No multi-version Paper matrix or source-plugin converter test is claimed.
 - No GitHub Release has been created by this project yet.
