@@ -1,7 +1,6 @@
 name: Paper runtime smoke test
 
 on:
-  workflow_call:
   workflow_dispatch:
 
 permissions:
