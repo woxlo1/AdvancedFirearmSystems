@@ -30,7 +30,7 @@ public final class AdvancedFirearmSystemsPlugin extends JavaPlugin {
             return;
         }
 
-        platformAdapter = new PaperPlatformAdapter(this);
+        platformAdapter = new PaperPlatformAdapter(this, configuration);
         platformAdapter.enable();
     }
 }
