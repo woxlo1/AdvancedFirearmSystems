@@ -35,4 +35,8 @@ public final class AfsStatusMessages {
                 configuration.firearms().size()
         );
     }
+
+    public String noPermission() {
+        return bundle.getString("status.no_permission");
+    }
 }

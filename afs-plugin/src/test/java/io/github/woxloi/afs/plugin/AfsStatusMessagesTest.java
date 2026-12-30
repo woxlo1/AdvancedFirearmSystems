@@ -20,6 +20,10 @@ public final class AfsStatusMessagesTest {
                 "AFS configuration loaded: schema 0.1, firearms: 2.",
                 messages.status(configuration())
         );
+        assertEquals(
+                "You do not have permission to use this command.",
+                messages.noPermission()
+        );
     }
 
     @Test
@@ -31,6 +35,10 @@ public final class AfsStatusMessagesTest {
                 "AFS設定を読み込みました: スキーマ 0.1、銃器数: 2。",
                 messages.status(configuration())
         );
+        assertEquals(
+                "このコマンドを使用する権限がありません。",
+                messages.noPermission()
+        );
     }
 
     @Test
@@ -41,6 +49,10 @@ public final class AfsStatusMessagesTest {
         assertEquals(
                 "AFS configuration loaded: schema 0.1, firearms: 2.",
                 messages.status(configuration())
+        );
+        assertEquals(
+                "You do not have permission to use this command.",
+                messages.noPermission()
         );
     }
 
