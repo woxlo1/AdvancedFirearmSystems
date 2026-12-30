@@ -47,4 +47,4 @@ This is configuration file I/O only. It does not implement Paper reload, runtime
 
 ## Limitations
 
-This boundary does not load files, reload a Paper server, migrate between schema versions, preserve comments, or define gameplay, ammunition, localization, command, or storage settings. A future schema migration must explicitly handle the `schemaVersion` value; this codec does not silently convert versions.
+This boundary does not load or reload a Paper server, migrate between schema versions, preserve comments, or define gameplay, ammunition, localization, command, or runtime persistence settings. A future schema migration must explicitly handle the `schemaVersion` value; this codec does not silently convert versions.
