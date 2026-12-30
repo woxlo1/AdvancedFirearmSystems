@@ -134,6 +134,7 @@ Yes. A fixture should include Info, Shoot, Ammo, Reload, Projectile, Damage, Sco
 
 - [WeaponMechanicsPlus wiki](https://cjcrafter.gitbook.io/weaponmechanicsplus) — first-party addon documentation, retrieved 2026-12-27.
 - [WeaponMechanicsPlus modifiers](https://cjcrafter.gitbook.io/weaponmechanicsplus/modifiers) — first-party addon documentation, retrieved 2026-12-27.
+- [WeaponMechanicsPlus product page](https://www.pluginify.org/resources/weaponmechanicsplus-guns-in-minecraft.14/) — public commercial product page, retrieved 2026-12-27; All Rights Reserved and product-page evidence only, not permission to copy assets.
 
 ### Confirmed configuration areas
 
@@ -143,9 +144,13 @@ The modifier documentation describes ADD, MULTIPLY, and SET operations for integ
 
 ### Version evidence
 
-- Plugin version: **Unknown**.
+- Planning candidate: **2.0.2** — taken from the inactive or unavailable public distribution listing; candidate-only evidence, not an exact artifact, release-pinned schema, or runtime result.
+- Separate product-page claims: the [Pluginify page](https://www.pluginify.org/resources/weaponmechanicsplus-guns-in-minecraft.14/) reports a **2.3.2** firemode hotfix and **1.21.11** support entry. These are time-sensitive product-page claims, not release-pinned evidence.
 - AFS-supported WeaponMechanicsPlus version range: **Unknown**.
 - Java, Minecraft, and Paper support for the target migration version: **Unknown**.
+- WeaponMechanics/MechanicsCore pairing, runtime behavior, fixture coverage, and exact artifact provenance remain **Unknown**.
+- The product-page claims do not establish AFS support or a field-inventory version scope.
+- No WeaponMechanicsPlus converter is implemented.
 
 ### Unknown or unverified
 
