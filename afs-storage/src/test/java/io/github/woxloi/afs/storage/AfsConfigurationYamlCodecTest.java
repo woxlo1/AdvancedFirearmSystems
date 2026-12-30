@@ -44,6 +44,40 @@ public final class AfsConfigurationYamlCodecTest {
     }
 
     @Test
+    void rejectsUnsupportedSchemaVersionsBeforeDecodingFirearms() {
+        for (String schemaVersion : List.of("0.2", "1.0", "future")) {
+            ConfigurationReadException exception = assertThrows(
+                    ConfigurationReadException.class,
+                    () -> codec.read("""
+                            schemaVersion: '%s'
+                            firearms: not-a-list
+                            """.formatted(schemaVersion))
+            );
+
+            assertEquals(ConfigurationReadFailureKind.INVALID_SCHEMA, exception.kind());
+            assertEquals(
+                    "Unsupported AFS schema version: " + schemaVersion,
+                    exception.getMessage()
+            );
+        }
+    }
+
+    @Test
+    void rejectsUnsupportedSchemaVersionsWhenWriting() {
+        AfsConfiguration configuration = new AfsConfiguration(
+                new AfsSchemaVersion("0.2"),
+                List.of(firearm("carbine", 10.0, 30))
+        );
+
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> codec.write(configuration)
+        );
+
+        assertEquals("Unsupported AFS schema version: 0.2", exception.getMessage());
+    }
+
+    @Test
     void distinguishesMalformedYaml() {
         ConfigurationReadException exception = assertThrows(
                 ConfigurationReadException.class,
