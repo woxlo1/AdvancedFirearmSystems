@@ -8,7 +8,7 @@ AFS uses Gradle with the Kotlin DSL.
 
 This choice follows the Paper project setup documentation, which describes Gradle Kotlin DSL as the primary project setup: https://docs.papermc.io/paper/dev/project-setup/
 
-The build uses the Paper Maven repository and a compile-only Paper API dependency.
+The build uses the Paper Maven repository and a compile-only Paper API dependency. Production modules keep Paper API out of the distribution artifact. The plugin command tests add the same API as a test-only dependency so command-boundary tests can compile and run; this test dependency is not packaged.
 
 The Gradle version is pinned in gradle.properties and in both GitHub Actions workflows. The current value is 8.14.3.
 
@@ -80,4 +80,5 @@ The workflow refuses to replace an existing release for the same tag. This Issue
 - No Paper server runtime test is included.
 - No multi-version API matrix is claimed.
 - No release tag or GitHub Release has been created.
-- No unit test sources are implemented yet; the CI workflow still executes the Gradle test task and reports this state.
+- Unit tests are implemented for the Paper-independent domain, migration API and inventories, configuration model and YAML codec, startup loading, reload coordination/application, command permissions/outcomes, and localized messages.
+- The CI workflow executes the Gradle test task and reports the test-source state; it does not replace or disable test execution.
