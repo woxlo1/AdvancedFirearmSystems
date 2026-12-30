@@ -16,7 +16,9 @@ firearms:
 
 The root document contains exactly these fields:
 
-- `schemaVersion`: a nonblank string identifying the AFS configuration schema.
+- `schemaVersion`: exactly `'0.1'`, the only schema version currently handled by this codec.
+
+The current codec accepts only schema version `0.1`. Future or unknown schema versions are rejected until an explicit migration path is implemented; they are never interpreted using the current document rules.
 - `firearms`: an ordered list of firearm definitions.
 
 Each firearm contains exactly these fields:
