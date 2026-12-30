@@ -29,7 +29,7 @@ public final class PaperFirearmPlayerLifecycleListenerTest {
         PaperFirearmPlayerLifecycleListener listener =
                 new PaperFirearmPlayerLifecycleListener(stateService);
 
-        listener.onPlayerJoin(new PlayerJoinEvent(player(PLAYER_ID), null));
+        listener.onPlayerJoin(new PlayerJoinEvent(player(PLAYER_ID), (String) null));
 
         assertTrue(stateService.existingStateForPlayer(PLAYER_ID).isPresent());
     }
@@ -39,11 +39,11 @@ public final class PaperFirearmPlayerLifecycleListenerTest {
         PerPlayerFirearmStateService stateService = stateService();
         PaperFirearmPlayerLifecycleListener listener =
                 new PaperFirearmPlayerLifecycleListener(stateService);
-        listener.onPlayerJoin(new PlayerJoinEvent(player(PLAYER_ID), null));
+        listener.onPlayerJoin(new PlayerJoinEvent(player(PLAYER_ID), (String) null));
         FirearmStateService firstOwner =
                 stateService.existingStateForPlayer(PLAYER_ID).orElseThrow();
 
-        listener.onPlayerJoin(new PlayerJoinEvent(player(PLAYER_ID), null));
+        listener.onPlayerJoin(new PlayerJoinEvent(player(PLAYER_ID), (String) null));
 
         assertSame(
                 firstOwner,
@@ -59,7 +59,7 @@ public final class PaperFirearmPlayerLifecycleListenerTest {
         PaperFirearmPlayerLifecycleListener listener =
                 new PaperFirearmPlayerLifecycleListener(stateService);
 
-        listener.onPlayerQuit(new PlayerQuitEvent(player(PLAYER_ID), null));
+        listener.onPlayerQuit(new PlayerQuitEvent(player(PLAYER_ID), (String) null));
 
         assertTrue(stateService.existingStateForPlayer(PLAYER_ID).isEmpty());
         assertTrue(stateService.existingStateForPlayer(OTHER_PLAYER_ID).isPresent());
@@ -71,7 +71,7 @@ public final class PaperFirearmPlayerLifecycleListenerTest {
         PaperFirearmPlayerLifecycleListener listener =
                 new PaperFirearmPlayerLifecycleListener(stateService);
 
-        listener.onPlayerQuit(new PlayerQuitEvent(player(PLAYER_ID), null));
+        listener.onPlayerQuit(new PlayerQuitEvent(player(PLAYER_ID), (String) null));
 
         assertTrue(stateService.existingStateForPlayer(PLAYER_ID).isEmpty());
     }
