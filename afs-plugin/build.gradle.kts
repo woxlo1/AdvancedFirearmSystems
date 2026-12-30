@@ -29,6 +29,12 @@ val processResources = tasks.named<ProcessResources>("processResources") {
 
 val jar = tasks.named<Jar>("jar") {
     archiveBaseName.set(rootProject.name)
+    dependsOn(
+        project(":afs-api").tasks.named("jar"),
+        project(":afs-core").tasks.named("jar"),
+        project(":afs-platform-paper").tasks.named("jar"),
+        project(":afs-storage").tasks.named("jar")
+    )
     from({
         configurations.runtimeClasspath.get().map { file ->
             if (file.isDirectory) file else zipTree(file)
