@@ -4,7 +4,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import io.github.woxloi.afs.core.FirearmId;
-import java.util.List;
 import java.util.Optional;
 import org.junit.jupiter.api.Test;
 
@@ -20,7 +19,7 @@ public final class PaperFirearmItemIdentityTest {
 
     @Test
     void rejectsMissingAndMalformedIdentityValues() {
-        for (String value : List.of(null, "", " ", "Carbine", "bad-id")) {
+        for (String value : new String[] {null, "", " ", "Carbine", "bad-id"}) {
             assertTrue(PaperFirearmItemIdentity.parseFirearmId(value).isEmpty());
         }
     }
