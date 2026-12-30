@@ -101,6 +101,48 @@ public final class CrackShotDocumentParserTest {
     }
 
     @Test
+    void wrapsNestedNonStringFieldNamesAsInvalidStructure() {
+        CrackShotDocumentReadException exception = assertThrows(
+                CrackShotDocumentReadException.class,
+                () -> parser.parse("""
+                        Carbine:
+                          Shooting:
+                            1: value
+                        """)
+        );
+
+        assertEquals(CrackShotDocumentReadFailureKind.INVALID_STRUCTURE, exception.kind());
+        assertEquals(
+                "CrackShot weapon 'Carbine' contains invalid nested values",
+                exception.getMessage()
+        );
+        assertEquals(IllegalArgumentException.class, exception.getCause().getClass());
+        assertEquals(
+                "Source field names must be nonblank strings",
+                exception.getCause().getMessage()
+        );
+    }
+
+    @Test
+    void wrapsUnsupportedNestedScalarTypesAsInvalidStructure() {
+        CrackShotDocumentReadException exception = assertThrows(
+                CrackShotDocumentReadException.class,
+                () -> parser.parse("""
+                        Carbine:
+                          Shooting:
+                            Launch_Date: 2026-12-30
+                        """)
+        );
+
+        assertEquals(CrackShotDocumentReadFailureKind.INVALID_STRUCTURE, exception.kind());
+        assertEquals(
+                "CrackShot weapon 'Carbine' contains invalid nested values",
+                exception.getMessage()
+        );
+        assertEquals(IllegalArgumentException.class, exception.getCause().getClass());
+    }
+
+    @Test
     void rejectsDuplicateYamlKeys() {
         CrackShotDocumentReadException exception = assertThrows(
                 CrackShotDocumentReadException.class,
