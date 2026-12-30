@@ -14,6 +14,7 @@ The repository now contains the project foundation and Paper-independent contrac
 - Paper-independent firearm domain and immutable configuration model.
 - Paper-independent migration evidence and report contracts.
 - Paper-independent YAML configuration serialization with explicit malformed-input, unknown-field, and invalid-schema diagnostics.
+- An explicit Paper-independent schema migration registry that executes only registered exact-version transformations; no historical migration is registered yet.
 - Paper plugin startup loading of one validated UTF-8 configuration file with a packaged default.
 - Paper-independent configuration coordination that replaces the accepted snapshot only after a successful existing-file reload; it does not reload Paper or gameplay state.
 - Startup wiring passes the validated immutable configuration into the Paper platform adapter; no gameplay behavior is attached to that handoff.
@@ -36,7 +37,7 @@ See [the architecture foundation](docs/architecture.md) for dependency direction
 ### Planned or deferred
 
 - Paper compatibility verification beyond the two-version startup smoke matrix, firing, ammunition, damage, and player state.
-- Schema migrations and persistent server state beyond the current single-file YAML boundary.
+- Historical schema migrations and persistent server state beyond the current single-file YAML boundary.
 - Broader localized player-facing messages beyond the status-command English/Japanese baseline.
 - Broader authorization policy beyond the status-command permission node.
 - Independent converters for the four source plugins.
@@ -56,7 +57,7 @@ Source-plugin documentation is research evidence only. It does not establish AFS
 - [AFS configuration schema contract](docs/configuration-schema.md)
 - [AFS YAML configuration format](docs/configuration-yaml.md)
 
-The current YAML boundary and single-file store preserve schema version, firearm order, and firearm values. The Paper-independent configuration coordinator can load an initial snapshot and replace it only after a successful read and validation of the existing file. Paper plugin startup loading, configuration handoff, and the permission-protected localized status/reload commands are implemented; the reload command does not recreate missing files or claim Paper server runtime compatibility. Schema migrations and complete gameplay configuration remain deferred.
+The current YAML boundary and single-file store preserve schema version, firearm order, and firearm values. The Paper-independent configuration coordinator can load an initial snapshot and replace it only after a successful read and validation of the existing file. Paper plugin startup loading, configuration handoff, and the permission-protected localized status/reload commands are implemented; the reload command does not recreate missing files or claim Paper server runtime compatibility. Historical schema migrations and complete gameplay configuration remain deferred; the explicit migration registry has no registered historical transformation and is not wired into plugin startup or reload.
 
 ## Migration research
 
