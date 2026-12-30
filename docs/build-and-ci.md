@@ -81,7 +81,7 @@ A successful run verifies plugin startup and adapter initialization for the exac
 5. Uploads that validated JAR as a workflow artifact.
 6. Creates a GitHub Release with the validated tag and attaches the same JAR.
 
-The final distribution artifact is owned by `afs-plugin`; the repository-root `build/libs` path is not used. The workflow refuses to replace an existing release for the same tag. This Issue prepares the workflow; no release tag or GitHub Release is created by the change.
+The final distribution artifact is owned by `afs-plugin`; the repository-root `build/libs` path is not used. Pull-request CI does not execute the publishing steps because this workflow is triggered only by version tags. The workflow refuses to replace an existing release for the same tag. This Issue prepares the workflow; no release tag or GitHub Release is created by the change.
 
 ## Current verification limits
 
