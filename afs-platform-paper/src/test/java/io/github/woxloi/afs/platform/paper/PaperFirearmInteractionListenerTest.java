@@ -10,15 +10,14 @@ import io.github.woxloi.afs.core.AfsSchemaVersion;
 import io.github.woxloi.afs.core.FirearmDefinition;
 import io.github.woxloi.afs.core.FirearmId;
 import io.github.woxloi.afs.core.PerPlayerFirearmStateService;
-import io.github.woxloi.afs.core.PlayerFirearmActionOutcome;
 import java.lang.reflect.Proxy;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import org.bukkit.block.BlockFace;
 import org.bukkit.entity.Player;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerInteractEvent;
-import org.bukkit.block.BlockFace;
 import org.junit.jupiter.api.Test;
 
 public final class PaperFirearmInteractionListenerTest {
@@ -40,7 +39,7 @@ public final class PaperFirearmInteractionListenerTest {
 
         assertTrue(event.isCancelled());
         assertEquals(
-                PlayerFirearmActionOutcome.FIRED,
+                1,
                 stateService.snapshotForPlayer(PLAYER_ID)
                         .orElseThrow()
                         .get(new FirearmId("carbine"))
