@@ -55,7 +55,15 @@ public final class CrackShotDocumentParser {
             if (!(entry.getValue() instanceof Map<?, ?> fields)) {
                 throw invalid("CrackShot weapon '" + id + "' must contain a mapping");
             }
-            weapons.add(new CrackShotWeaponDocument(id, ImmutableSourceValues.copyMap(fields)));
+            try {
+                weapons.add(new CrackShotWeaponDocument(id, ImmutableSourceValues.copyMap(fields)));
+            } catch (IllegalArgumentException exception) {
+                throw new CrackShotDocumentReadException(
+                        CrackShotDocumentReadFailureKind.INVALID_STRUCTURE,
+                        "CrackShot weapon '" + id + "' contains invalid nested values",
+                        exception
+                );
+            }
         }
 
         return new CrackShotDocument(
