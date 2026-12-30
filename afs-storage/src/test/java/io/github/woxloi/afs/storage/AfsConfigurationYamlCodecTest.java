@@ -54,7 +54,7 @@ public final class AfsConfigurationYamlCodecTest {
                             """.formatted(schemaVersion))
             );
 
-            assertEquals(ConfigurationReadFailureKind.INVALID_SCHEMA, exception.kind());
+            assertEquals(ConfigurationReadFailureKind.UNSUPPORTED_SCHEMA, exception.kind());
             assertEquals(
                     "Unsupported AFS schema version: " + schemaVersion,
                     exception.getMessage()

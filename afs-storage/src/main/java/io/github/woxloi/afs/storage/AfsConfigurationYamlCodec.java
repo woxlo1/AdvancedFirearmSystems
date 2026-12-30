@@ -113,7 +113,7 @@ public final class AfsConfigurationYamlCodec {
             throw invalid("root.schemaVersion must be a nonblank string");
         }
         if (!CURRENT_SCHEMA_VERSION.equals(value)) {
-            throw invalid("Unsupported AFS schema version: " + value);
+            throw unsupported("Unsupported AFS schema version: " + value);
         }
         Object firearms = required(root, "firearms", "root");
         if (!(firearms instanceof List<?> entries)) {
@@ -205,6 +205,13 @@ public final class AfsConfigurationYamlCodec {
                 );
             }
         }
+    }
+
+    private static ConfigurationReadException unsupported(String message) {
+        return new ConfigurationReadException(
+                ConfigurationReadFailureKind.UNSUPPORTED_SCHEMA,
+                message
+        );
     }
 
     private static ConfigurationReadException invalid(String message) {

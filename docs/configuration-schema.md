@@ -28,7 +28,7 @@ The codec currently:
 - Parses the documented YAML shape into `AfsConfiguration`.
 - Serializes `AfsConfiguration` with stable field ordering.
 - Preserves schemaVersion, firearm order, and firearm values.
-- Rejects duplicate firearm IDs, invalid numeric values, malformed YAML, and unknown fields with distinct diagnostics.
+- Rejects duplicate firearm IDs, invalid numeric values, malformed YAML, unknown fields, and unsupported schema versions with distinct diagnostics.
 
 The current project still does not:
 
@@ -37,4 +37,4 @@ The current project still does not:
 - Define ammunition, reload, player-state, localization, storage, or command configuration.
 - Validate a complete gameplay or server configuration beyond the current domain model and YAML shape.
 
-Future serialization and migration work must preserve schemaVersion, firearm order, duplicate-ID rejection, and the distinction between invalid input and unknown fields. The YAML codec does not silently convert schema versions or claim runtime Paper compatibility.
+Future serialization and migration work must preserve schemaVersion, firearm order, duplicate-ID rejection, and the distinction between malformed input, unsupported schema versions, and invalid fields. `UNSUPPORTED_SCHEMA` means that an explicit migration path is required; it does not add support for that version. The YAML codec does not silently convert schema versions or claim runtime Paper compatibility.

@@ -5,6 +5,7 @@ package io.github.woxloi.afs.storage;
  */
 public enum ConfigurationReadFailureKind {
     MALFORMED_YAML,
+    UNSUPPORTED_SCHEMA,
     UNKNOWN_FIELD,
     INVALID_SCHEMA
 }
