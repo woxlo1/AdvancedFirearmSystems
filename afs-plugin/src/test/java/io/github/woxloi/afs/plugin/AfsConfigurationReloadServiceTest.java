@@ -69,7 +69,7 @@ public final class AfsConfigurationReloadServiceTest {
                 () -> context.service().reload()
         );
 
-        assertEquals(ConfigurationReadFailureKind.INVALID_SCHEMA, exception.kind());
+        assertEquals(ConfigurationReadFailureKind.UNSUPPORTED_SCHEMA, exception.kind());
         assertSame(context.initial(), context.coordinator().currentConfiguration());
         assertSame(context.initial(), context.applied().get());
     }
