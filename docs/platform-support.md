@@ -10,6 +10,10 @@ This matrix records only evidence available for the AFS repository. It does not 
 
 The runtime smoke evidence is limited to startup, plugin enablement, and platform-adapter initialization. It does not verify gameplay, connected-player behavior, persistence, command interaction through a client, or complete API compatibility.
 
+## Recorded verification evidence
+
+The main-branch merge commit was verified by the [Build workflow run](https://github.com/woxlo1/AdvancedFirearmSystems/actions/runs/52710949983) and the [Paper runtime smoke workflow run](https://github.com/woxlo1/AdvancedFirearmSystems/actions/runs/52710950016). The build job passed on Java 21 with Paper API 1.21.11-R0.1-SNAPSHOT. The runtime matrix passed with stable Paper build 130 for Minecraft 1.21.10 and build 133 for Minecraft 1.21.11; both runs recorded AFS enablement and Paper platform-adapter initialization.
+
 ### Status definitions
 
 - **Supported**: included in CI and maintained as an explicit project target.
