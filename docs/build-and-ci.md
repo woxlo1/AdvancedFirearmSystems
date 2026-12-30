@@ -71,8 +71,9 @@ The matrix currently contains one build candidate only. This is a build validati
 2. Verifies that the tag equals v<projectVersion>.
 3. Builds the distribution.
 4. Uploads the JAR as a workflow artifact.
+5. Creates a GitHub Release with the validated tag and attaches the distribution JAR.
 
-The workflow does not create, publish, or modify a GitHub Release. Release creation remains a deliberate maintainer action.
+The workflow refuses to replace an existing release for the same tag. This Issue prepares the workflow; no release tag or GitHub Release is created by the change.
 
 ## Current verification limits
 
