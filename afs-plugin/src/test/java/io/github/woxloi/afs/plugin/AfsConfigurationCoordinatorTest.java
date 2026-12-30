@@ -139,7 +139,7 @@ public final class AfsConfigurationCoordinatorTest {
                 coordinator::reload
         );
 
-        assertEquals(ConfigurationReadFailureKind.INVALID_SCHEMA, exception.kind());
+        assertEquals(ConfigurationReadFailureKind.UNSUPPORTED_SCHEMA, exception.kind());
         assertSame(initial, coordinator.currentConfiguration());
     }
 
