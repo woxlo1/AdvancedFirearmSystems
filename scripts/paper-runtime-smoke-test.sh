@@ -25,10 +25,10 @@ paper_url="$(
 paper_build_id="$(
     jq --raw-output --exit-status \
         'first(.[] | select(.channel == "STABLE") | (.build // .id // .version // "unknown"))' \
-        <<<"\${builds_response}"
+        <<<"${builds_response}"
 )"
 printf 'Resolved stable Paper build: version=%s build=%s url=%s\n' \
-    "\${paper_version}" "\${paper_build_id}" "\${paper_url}"
+    "${paper_version}" "${paper_build_id}" "${paper_url}"
 
 paper_sha256="$(
     jq --raw-output --exit-status         'first(.[] | select(.channel == "STABLE") | .downloads."server:default".checksums.sha256)'         <<<"${builds_response}"
