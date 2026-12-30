@@ -37,7 +37,9 @@ The following candidates are planning inputs recorded from public release or dis
 | WeaponMechanics | 4.3.1 | Upstream GitHub release | Unknown; dependency pairing, schema, platform behavior, and fixture remain unverified |
 | WeaponMechanicsPlus | 2.0.2 | Public inactive/unavailable distribution listing | Unknown; upstream release provenance, dependency pairing, platform behavior, and paired fixture remain unverified |
 
-Candidate values must not be used to change the matrix's Unknown, Missing, or Not started states. See [source-plugin research status](sources.md) for the source links and unresolved checks.
+The Pluginify WMP product page separately reports 2.3.2 and 1.21.11 claims. They are time-sensitive product-page evidence only and do not add a v2.3.2 field-inventory scope or establish an exact artifact, release-pinned schema, WeaponMechanics/MechanicsCore pairing, AFS support, runtime behavior, or fixture coverage.
+
+Candidate values and product-page claims must not be used to change the matrix's Unknown, Missing, or Not started states. See [source-plugin research status](sources.md) for the source links and unresolved checks.
 
 ## Interpretation
 
