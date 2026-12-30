@@ -1,4 +1,5 @@
 import java.util.zip.ZipFile
+import org.gradle.api.file.DuplicatesStrategy
 import org.gradle.api.tasks.bundling.Jar
 import org.gradle.language.jvm.tasks.ProcessResources
 
@@ -28,6 +29,19 @@ val processResources = tasks.named<ProcessResources>("processResources") {
 
 val jar = tasks.named<Jar>("jar") {
     archiveBaseName.set(rootProject.name)
+    dependsOn(
+        project(":afs-api").tasks.named("jar"),
+        project(":afs-core").tasks.named("jar"),
+        project(":afs-platform-paper").tasks.named("jar"),
+        project(":afs-storage").tasks.named("jar")
+    )
+    from({
+        configurations.runtimeClasspath.get().map { file ->
+            if (file.isDirectory) file else zipTree(file)
+        }
+    })
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    exclude("META-INF/*.SF", "META-INF/*.DSA", "META-INF/*.RSA")
     manifest {
         attributes["Implementation-Version"] = project.version.toString()
     }
@@ -57,6 +71,12 @@ val verifyVersionConsistency = tasks.register("verifyVersionConsistency") {
                 ?.get(1)
             check(version == expectedVersion) {
                 "plugin.yml version ${version ?: "<missing>"} does not match ${expectedVersion}"
+            }
+            check(zipFile.getEntry("io/github/woxloi/afs/storage/AfsConfigurationFileStore.class") != null) {
+                "The distribution JAR does not include the AFS storage runtime dependency"
+            }
+            check(zipFile.getEntry("org/bukkit/plugin/java/JavaPlugin.class") == null) {
+                "The distribution JAR must not package the Paper API"
             }
         }
     }
