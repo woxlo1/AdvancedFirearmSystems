@@ -81,6 +81,24 @@ public final class AfsConfigurationCoordinatorTest {
     }
 
     @Test
+    void retainsPreviousSnapshotWhenReloadHitsFileIoFailure(@TempDir Path tempDir)
+            throws IOException {
+        Path path = tempDir.resolve("config.yml");
+        AfsConfigurationCoordinator coordinator = new AfsConfigurationCoordinator(
+                path,
+                () -> Files.writeString(path, validConfiguration("initial_carbine"))
+        );
+        AfsConfiguration initial = coordinator.loadInitial();
+        Files.delete(path);
+        Files.createDirectory(path);
+
+        assertThrows(IOException.class, coordinator::reload);
+
+        assertSame(initial, coordinator.currentConfiguration());
+        assertTrue(Files.isDirectory(path));
+    }
+
+    @Test
     void retainsPreviousSnapshotWhenReloadedYamlIsMalformed(@TempDir Path tempDir)
             throws IOException {
         Path path = tempDir.resolve("config.yml");
