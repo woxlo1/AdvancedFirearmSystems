@@ -15,6 +15,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 import org.bukkit.command.CommandSender;
+import org.bukkit.command.CommandSender;
 import org.junit.jupiter.api.Test;
 
 public final class AfsStatusCommandTest {
