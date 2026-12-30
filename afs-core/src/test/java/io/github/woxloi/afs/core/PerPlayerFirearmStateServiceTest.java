@@ -121,12 +121,13 @@ public final class PerPlayerFirearmStateServiceTest {
         PerPlayerFirearmStateService service =
                 new PerPlayerFirearmStateService(configuration());
         service.stateForPlayer(FIRST_PLAYER);
+        var before = service.snapshot();
 
         PlayerFirearmActionResult result =
                 service.fire(FIRST_PLAYER, new FirearmId("unknown"), 0);
 
         assertEquals(PlayerFirearmActionOutcome.UNKNOWN_FIREARM, result.outcome());
-        assertEquals(beforeSnapshot(service), service.snapshot());
+        assertEquals(before, service.snapshot());
     }
 
     @Test
@@ -177,15 +178,6 @@ public final class PerPlayerFirearmStateServiceTest {
                 IllegalArgumentException.class,
                 () -> service.fire(FIRST_PLAYER, new FirearmId("carbine"), -1)
         );
-    }
-
-    private static MapSnapshot beforeSnapshot(PerPlayerFirearmStateService service) {
-        return new MapSnapshot(service.snapshot());
-    }
-
-    private record MapSnapshot(
-            java.util.Map<UUID, java.util.Map<FirearmId, FirearmRuntimeState>> value
-    ) {
     }
 
     private static AfsConfiguration configuration() {
